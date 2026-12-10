@@ -1,4 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
+const versionedAssets = await Promise.all(['site.css', 'site.js'].map(async file => {
+  const contents = await readFile(new URL(`./assets/${file}`, import.meta.url));
+  const version = createHash('sha256').update(contents).digest('hex').slice(0, 12);
+  return `assets/${file}?v=${version}`;
+}));
+const [stylesheet, siteScript] = versionedAssets;
 
 const phone = { label: '+91 98630 22551', href: 'tel:+919863022551' };
 const instagram = 'https://www.instagram.com/pariatdecors/';
@@ -83,7 +91,7 @@ function photo(root, key, { priority = false, motion = false } = {}) {
   const { file, width, height, alt } = images[key];
   const source = `${root}assets/media/${file}`;
   const responsive = key === 'hero'
-    ? ` srcset="${source}-sm.webp 780w, ${source}.webp 1536w" sizes="(max-width: 700px) 100vw, 57vw"`
+    ? ` srcset="${source}-sm.webp 780w, ${source}.webp 1536w" sizes="100vw"`
     : '';
   return `<div class="crop${motion ? ' scroll-crop' : ''}"><img src="${source}.webp"${responsive} alt="${escape(alt)}" width="${width}" height="${height}" decoding="async"${priority ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`;
 }
@@ -131,10 +139,10 @@ function layout({ root, active, title, description, content }) {
   <title>${escape(title)}</title>
   <link rel="preload" href="${root}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${active === 'home' ? `<link rel="preload" href="${root}assets/media/pariat-decors-logo.webp" as="image">` : ''}
-  <link rel="stylesheet" href="${root}assets/site.css">
+  <link rel="stylesheet" href="${root}${stylesheet}">
   <script defer src="${root}assets/vendor/gsap.min.js"></script>
   <script defer src="${root}assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="${root}assets/site.js"></script>
+  <script defer src="${root}${siteScript}"></script>
 </head>
 <body id="top">
   ${active === 'home' ? `<div class="opening-mark" aria-hidden="true" hidden>
@@ -149,25 +157,37 @@ function layout({ root, active, title, description, content }) {
 }
 
 function hero(root) {
-  return `<section class="hero site-width" aria-labelledby="home-title">
-    <div class="hero-layout">
+  return `<section class="hero" aria-labelledby="home-title">
+    <div class="hero-layout site-width">
       <div class="hero-copy">
-        ${label('Event planning & décor')}
+        ${label('Shillong, Meghalaya · Since 1998')}
         <h1 class="hero-title" id="home-title">${masks(['Spaces made', 'for <em>celebration.</em>'])}</h1>
-        <p class="hero-description">We plan, dress and cater celebrations in Shillong. From the first conversation to the day itself.</p>
+        <p class="hero-description">Event planning, pandal & décor, and catering.</p>
         <div class="hero-actions">
           ${button(route(root, 'work'), 'Selected work')}
           ${inlineLink(route(root, 'inquiry'), 'Plan an event')}
         </div>
       </div>
-      <figure class="hero-figure">
-        ${photo(root, 'hero', { priority: true })}
-        <figcaption>Illustrative image</figcaption>
+      <figure class="hero-vignette hero-vignette-left">
+        ${photo(root, 'engagement')}
+        <figcaption>Pratik & Shalini</figcaption>
+      </figure>
+      <figure class="hero-vignette hero-vignette-right">
+        ${photo(root, 'oak')}
+        <figcaption>A wedding at The Oak</figcaption>
       </figure>
     </div>
-    <div class="hero-index">
-      <a href="#featured"><span class="down" aria-hidden="true">↓</span> Explore our work</a>
-      <span>Shillong, Meghalaya <span class="index-divider" aria-hidden="true"></span> Est. 1998</span>
+    <div class="hero-scene">
+      <figure class="hero-figure">
+        ${photo(root, 'hero', { priority: true })}
+        <div class="hero-scene-copy">
+          <a href="#featured" class="hero-scene-link">
+            <span>${masks(['Explore the', '<em>featured project.</em>'])}</span>
+            <span class="round-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <figcaption>Illustrative image</figcaption>
+      </figure>
     </div>
   </section>`;
 }
@@ -213,7 +233,7 @@ function gallery(root, home = false) {
   return `<section class="gallery site-width" aria-labelledby="gallery-heading">
     <div class="section-header">
       <div>${label(home ? 'Selected work' : 'Portfolio')}
-        <h2 id="gallery-heading">${home ? 'Gatherings<br><em>worth remembering.</em>' : 'The project <em>archive.</em>'}</h2>
+        <h2 id="gallery-heading"${home ? ' data-chapter-heading' : ''}>${home ? masks(['Gatherings', '<em>worth remembering.</em>']) : 'The project <em>archive.</em>'}</h2>
       </div>
       ${home ? inlineLink(route(root, 'work'), 'View all work') : ''}
     </div>
@@ -222,9 +242,9 @@ function gallery(root, home = false) {
 }
 
 function serviceList(root, home = false) {
-  return `<section class="services" aria-labelledby="services-heading"><div class="site-width">
+  return `<section class="services"${home ? ' data-service-chapter' : ''} aria-labelledby="services-heading"><div class="site-width">
     <div class="section-header">
-      <div>${label(home ? 'Services' : 'Planning, décor and food')}<h2 id="services-heading">How we can <em>help.</em></h2></div>
+      <div>${label(home ? 'Services' : 'Planning, décor and food')}<h2 id="services-heading"${home ? ' data-chapter-heading' : ''}>${home ? masks(['How we can <em>help.</em>']) : 'How we can <em>help.</em>'}</h2></div>
       ${home ? inlineLink(route(root, 'services'), 'Explore services') : ''}
     </div>
     <div class="service-list">${services.map(service => `<article class="service-row" id="${service.id}">
@@ -243,7 +263,7 @@ function about(root, home = false) {
     <figure>${photo(root, 'studio', { motion: true })}<figcaption class="image-credit">Illustrative image</figcaption></figure>
     <div class="about-copy">
       ${label('Shillong · Since 1998')}
-      <h2 id="about-heading" data-about-enter>${masks(['Rooted in', '<em>Shillong.</em>'])}</h2>
+      <h2 id="about-heading" data-chapter-heading>${masks(['Rooted in', '<em>Shillong.</em>'])}</h2>
       <p>Pariat Decors has been based in Shillong since 1998. We bring event planning, pandal and décor, and catering together for people gathering to celebrate.</p>
       ${home ? inlineLink(route(root, 'about'), 'About Pariat Decors') : '<p>Tell us what you have in mind, whether you need help with one part of the day or want to talk through the whole occasion.</p>'}
     </div>

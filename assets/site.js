@@ -38,6 +38,44 @@
   const media = gsap.matchMedia();
   let heroEntered = false;
 
+  function animateHeroScroll(hero, conditions) {
+    const scene = hero.querySelector('.hero-scene');
+    const figure = scene.querySelector('.hero-figure');
+    const inset = conditions.phone ? 0 : conditions.desktop ? 19 : 12;
+
+    // The window widens while the photograph pulls back inside it.
+    // Only the painted crop changes, so the document and pin positions stay stable.
+    const expansion = gsap.timeline({
+      defaults: { duration: 1, ease: 'none' },
+      scrollTrigger: {
+        id: 'hero-expansion',
+        trigger: scene,
+        start: 'clamp(top 68%)',
+        end: 'top 8%',
+        scrub: true,
+        invalidateOnRefresh: true
+      }
+    });
+
+    if (inset) {
+      expansion.fromTo(figure, { clipPath: `inset(0% ${inset}% 0% ${inset}%)` },
+        { clipPath: 'inset(0% 0% 0% 0%)' }, 0);
+    }
+
+    expansion
+      .fromTo(figure.querySelector('img'), { scale: conditions.phone ? 1.11 : 1.23, yPercent: 1.5 },
+        { scale: 1.015, yPercent: 0 }, 0)
+      .fromTo('.hero-scene-copy', { x: () => scene.clientWidth * inset / 100, y: conditions.phone ? 24 : 65, opacity: 0.6 },
+        { x: 0, y: 0, opacity: 1 }, 0);
+
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: hero.querySelector('.hero-layout'), start: 'top top', end: 'bottom 33%', scrub: true }
+    })
+      .to('.hero-vignette-left', { y: conditions.phone ? -17 : -95, opacity: 0.45 }, 0)
+      .to('.hero-vignette-right', { y: conditions.phone ? 12 : 108, opacity: 0.45 }, 0);
+  }
+
   function animateFeature(feature) {
     const stage = feature.querySelector('.feature-stage');
     const frames = [...feature.querySelectorAll('[data-feature-frame]')];
@@ -109,23 +147,11 @@
           .from('.hero-title .line-mask > span', { y: 30, opacity: 0.35, duration: 0.7, stagger: 0.08 }, revealAt)
           .from('.hero-description', { y: 14, opacity: 0.6, duration: 0.45 }, revealAt + 0.28)
           .from('.hero-actions', { y: 9, opacity: 0.45, duration: 0.4 }, revealAt + 0.48)
-          .fromTo('.hero-figure .crop', { clipPath: compact ? 'inset(4% 4% 4% 4%)' : 'inset(6% 11% 6% 11%)' },
-            { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.02, clearProps: 'clipPath' }, revealAt);
+          .fromTo('.hero-vignette .crop', { clipPath: 'inset(8% 7% 8% 7%)' },
+            { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.75, stagger: 0.13, clearProps: 'clipPath' }, revealAt);
       }
       heroEntered = true;
-
-      gsap.to('.hero-figure img', {
-        scale: compact ? 1.065 : 1.14,
-        yPercent: compact ? -1.4 : -3.4,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: hero,
-          start: 'top top',
-          end: 'bottom 40%',
-          scrub: true,
-          invalidateOnRefresh: true
-        }
-      });
+      animateHeroScroll(hero, conditions);
     }
 
     const unpin = feature && conditions.desktop ? animateFeature(feature) : null;
@@ -140,8 +166,8 @@
           invalidateOnRefresh: true
         }
       })
-        .fromTo('.feature-frames', { clipPath: 'inset(3% 12% 2% 12%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)' }, 0)
+        .fromTo('.feature-frames', { y: -68, clipPath: 'inset(7% 14% 6% 14%)' },
+          { y: 0, clipPath: 'inset(0% 0% 0% 0%)' }, 0)
         .from('.feature-copy .line-mask > span', { y: 32, opacity: 0.45, stagger: 0.1, duration: 0.75 }, 0.09);
     }
 
@@ -153,15 +179,11 @@
         scrollTrigger: { trigger: crop, start: 'top bottom', end: 'bottom top', scrub: true }
       });
 
-      if (!compact) {
-        gsap.fromTo(crop, { clipPath: 'inset(0% 0% 16% 0%)' }, {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.78,
-          ease: 'power3.out',
-          clearProps: 'clipPath',
-          scrollTrigger: { trigger: crop, start: 'top 91%', once: true }
-        });
-      }
+      gsap.fromTo(crop, { clipPath: compact ? 'inset(2% 3% 8% 3%)' : 'inset(5% 9% 13% 9%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        ease: 'none',
+        scrollTrigger: { trigger: crop, start: 'clamp(top 96%)', end: 'clamp(top 54%)', scrub: true }
+      });
     });
 
     gsap.utils.toArray('.service-row').forEach(row => {
@@ -175,15 +197,23 @@
       });
     });
 
-    const about = document.querySelector('[data-about-enter]');
-    if (about) {
-      gsap.from(about.querySelectorAll('.line-mask > span'), {
-        y: 26,
-        opacity: 0.28,
-        duration: 0.58,
-        stagger: 0.065,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: about, start: 'top 86%', once: true }
+    gsap.utils.toArray('[data-chapter-heading]').forEach(heading => {
+      gsap.from(heading.querySelectorAll('.line-mask > span'), {
+        y: compact ? 22 : 43,
+        opacity: 0.45,
+        stagger: 0.09,
+        ease: 'none',
+        scrollTrigger: { trigger: heading, start: 'top 96%', end: 'top 60%', scrub: true }
+      });
+    });
+
+    const serviceChapter = document.querySelector('[data-service-chapter]');
+    if (serviceChapter) {
+      const theme = getComputedStyle(document.documentElement);
+      gsap.fromTo(serviceChapter, { backgroundColor: theme.getPropertyValue('--paper').trim() }, {
+        backgroundColor: theme.getPropertyValue('--tint').trim(),
+        ease: 'none',
+        scrollTrigger: { trigger: serviceChapter, start: 'top 96%', end: 'top 27%', scrub: true }
       });
     }
 
