@@ -37,11 +37,48 @@
   gsap.registerPlugin(ScrollTrigger);
   gsap.ticker.lagSmoothing(0);
   const media = gsap.matchMedia();
+  const root = document.documentElement;
+  const systemReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motionControl = document.querySelector('.motion-control');
   const navigation = performance.getEntriesByType('navigation')[0]?.type;
   const savedScroll = history.state?.pariatScrollY;
   const restoreScroll = (navigation === 'reload' || navigation === 'back_forward') && Number.isFinite(savedScroll);
   if (restoreScroll) history.scrollRestoration = 'manual';
   let heroEntered = false;
+
+  function updateMotionControl() {
+    if (!motionControl) return;
+    motionControl.hidden = false;
+    motionControl.setAttribute('aria-pressed', String(root.dataset.motion === 'on'));
+    motionControl.querySelector('strong').textContent = root.dataset.motion;
+  }
+
+  function setMotion(enabled) {
+    const state = enabled ? 'on' : 'off';
+    if (root.dataset.motion === state) return;
+    root.dataset.motion = state;
+    if (!enabled) delete root.dataset.opening;
+    updateMotionControl();
+    gsap.matchMediaRefresh();
+  }
+
+  updateMotionControl();
+  motionControl?.addEventListener('click', () => {
+    const enabled = root.dataset.motion !== 'on';
+    const preference = enabled ? 'on' : 'off';
+    root.dataset.motionPreference = preference;
+    try { localStorage.setItem('pariat.motion', preference); } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('motion')) {
+      url.searchParams.delete('motion');
+      history.replaceState(history.state, '', url);
+    }
+    setMotion(enabled);
+  }, { signal });
+
+  systemReducedMotion.addEventListener('change', event => {
+    if (!root.dataset.motionPreference) setMotion(!event.matches);
+  }, { signal });
 
   function animateHeroScroll(hero, conditions) {
     const scene = hero.querySelector('.hero-scene');
@@ -145,17 +182,17 @@
   }
 
   media.add({
-    motion: '(prefers-reduced-motion: no-preference)',
+    all: 'all',
     desktop: '(min-width: 1024px) and (min-height: 620px) and (hover: hover) and (pointer: fine)',
     touch: '(pointer: coarse)',
     phone: '(max-width: 700px)'
   }, ({ conditions }) => {
-    if (!conditions.motion) return;
+    if (root.dataset.motion !== 'on') return;
     const compact = conditions.phone || conditions.touch;
     document.documentElement.classList.add('has-motion');
     document.documentElement.classList.toggle('is-compact', compact);
     const lenis = conditions.desktop && window.Lenis
-      ? new window.Lenis({ autoRaf: false, smoothWheel: true, lerp: 0.135, stopInertiaOnNavigate: true })
+      ? new window.Lenis({ autoRaf: false, smoothWheel: true, lerp: 0.135, stopInertiaOnNavigate: true, respectReducedMotion: false })
       : null;
     const scrollTick = time => lenis.raf(time * 1000);
     if (lenis) {
@@ -168,20 +205,10 @@
 
     if (hero) {
       if (!heroEntered && (!restoreScroll || savedScroll < 12) && window.scrollY < hero.offsetHeight * 0.4 && location.hash === '') {
-        const opening = document.querySelector('.opening-mark');
-        const logo = opening.querySelector('img');
         const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        const showOpening = window.scrollY < 12 && logo.complete && logo.naturalWidth > 0;
-        const revealAt = showOpening ? 0.46 : 0;
-
-        if (showOpening) {
-          opening.hidden = false;
-          entrance
-            .from(logo, { y: 9, autoAlpha: 0, clipPath: 'inset(0% 100% 0% 0%)', duration: 0.36 }, 0)
-            .from('.opening-signature > span', { scaleX: 0, transformOrigin: 'left center', duration: 0.36 }, 0.04)
-            .to(opening, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.56, ease: 'power3.inOut',
-              onComplete: () => { opening.hidden = true; } }, revealAt);
-        }
+        const revealAt = root.dataset.opening
+          ? Math.max(0, 0.95 - (performance.now() - Number(root.dataset.opening)) / 1000)
+          : 0;
 
         entrance
           .from('.hero-title .line-mask > span', { y: 30, opacity: 0.35, duration: 0.7, stagger: 0.08 }, revealAt)
@@ -294,8 +321,6 @@
         lenis.destroy();
       }
       unpin?.();
-      const opening = document.querySelector('.opening-mark');
-      if (opening) opening.hidden = true;
       document.documentElement.classList.remove('has-motion', 'is-compact');
     };
   });

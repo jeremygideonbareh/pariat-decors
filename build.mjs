@@ -7,6 +7,7 @@ const versionedAssets = await Promise.all(['site.css', 'site.js'].map(async file
   return `assets/${file}?v=${version}`;
 }));
 const [stylesheet, siteScript] = versionedAssets;
+const openingLogo = (await readFile(new URL('./assets/media/pariat-decors-logo.webp', import.meta.url))).toString('base64');
 
 const phone = { label: '+91 98630 22551', href: 'tel:+919863022551' };
 const instagram = 'https://www.instagram.com/pariatdecors/';
@@ -138,6 +139,26 @@ function layout({ root, active, title, description, content }) {
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="${escape(description)}">
   <title>${escape(title)}</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const requested = new URLSearchParams(location.search).get('motion');
+      let preference = requested === 'on' || requested === 'off' ? requested : null;
+      try {
+        if (preference) localStorage.setItem('pariat.motion', preference);
+        else preference = localStorage.getItem('pariat.motion');
+      } catch {}
+      if (preference === 'on' || preference === 'off') root.dataset.motionPreference = preference;
+      const enabled = root.dataset.motionPreference
+        ? root.dataset.motionPreference === 'on'
+        : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.motion = enabled ? 'on' : 'off';
+      if (${active === 'home'} && enabled && !location.hash && (history.state?.pariatScrollY ?? 0) < 12) {
+        root.dataset.opening = String(performance.now());
+        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 1860));
+      }
+    })();
+  </script>
   <link rel="preload" href="${root}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${active === 'home' ? `<link rel="preload" href="${root}assets/media/pariat-decors-logo.webp" as="image">` : ''}
   <link rel="stylesheet" href="${root}${stylesheet}">
@@ -149,7 +170,7 @@ function layout({ root, active, title, description, content }) {
 </head>
 <body id="top">
   ${active === 'home' ? `<div class="opening-mark" aria-hidden="true" hidden>
-    <div class="opening-signature"><img src="${root}assets/media/pariat-decors-logo.webp" width="150" height="54" alt=""><span></span></div>
+    <div class="opening-signature"><img src="data:image/webp;base64,${openingLogo}" width="150" height="54" alt=""><span></span></div>
   </div>` : ''}
   <a class="skip-link" href="#main">Skip to content</a>
   ${header(root, active)}
@@ -179,6 +200,9 @@ function hero(root) {
         ${photo(root, 'oak')}
         <figcaption>A wedding at The Oak</figcaption>
       </figure>
+      <button type="button" class="motion-control" aria-label="Motion" aria-pressed="false" hidden>
+        <span aria-hidden="true">Motion <strong>off</strong></span>
+      </button>
     </div>
     <div class="hero-scene">
       <figure class="hero-scene-detail">

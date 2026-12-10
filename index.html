@@ -6,18 +6,38 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Explore Pariat Decors’ work and enquire about event planning, pandal and décor, or catering in Shillong.">
   <title>Pariat Decors — Event Planning &amp; Décor, Shillong</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const requested = new URLSearchParams(location.search).get('motion');
+      let preference = requested === 'on' || requested === 'off' ? requested : null;
+      try {
+        if (preference) localStorage.setItem('pariat.motion', preference);
+        else preference = localStorage.getItem('pariat.motion');
+      } catch {}
+      if (preference === 'on' || preference === 'off') root.dataset.motionPreference = preference;
+      const enabled = root.dataset.motionPreference
+        ? root.dataset.motionPreference === 'on'
+        : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.motion = enabled ? 'on' : 'off';
+      if (true && enabled && !location.hash && (history.state?.pariatScrollY ?? 0) < 12) {
+        root.dataset.opening = String(performance.now());
+        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 1860));
+      }
+    })();
+  </script>
   <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/media/pariat-decors-logo.webp" as="image">
-  <link rel="stylesheet" href="./assets/site.css?v=0f8f9b1e1f21">
+  <link rel="stylesheet" href="./assets/site.css?v=190c9fd76bd7">
   <link rel="stylesheet" href="./assets/vendor/lenis.css">
   <script defer src="./assets/vendor/gsap.min.js"></script>
   <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="./assets/vendor/lenis.min.js"></script>
-  <script defer src="./assets/site.js?v=bce0914c414c"></script>
+  <script defer src="./assets/site.js?v=1919a5a43107"></script>
 </head>
 <body id="top">
   <div class="opening-mark" aria-hidden="true" hidden>
-    <div class="opening-signature"><img src="./assets/media/pariat-decors-logo.webp" width="150" height="54" alt=""><span></span></div>
+    <div class="opening-signature"><img src="data:image/webp;base64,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" width="150" height="54" alt=""><span></span></div>
   </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header site-width">
@@ -50,6 +70,9 @@
         <div class="crop"><img src="./assets/media/the-oak-wedding.webp" alt="Wedding guests gathered around the dance floor beneath string lights at The Oak" width="640" height="1136" decoding="async" loading="lazy"></div>
         <figcaption>A wedding at The Oak</figcaption>
       </figure>
+      <button type="button" class="motion-control" aria-label="Motion" aria-pressed="false" hidden>
+        <span aria-hidden="true">Motion <strong>off</strong></span>
+      </button>
     </div>
     <div class="hero-scene">
       <figure class="hero-scene-detail">

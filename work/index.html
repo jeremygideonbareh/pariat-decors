@@ -6,14 +6,34 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="See events and project stories from Pariat Decors.">
   <title>Selected Work — Pariat Decors</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const requested = new URLSearchParams(location.search).get('motion');
+      let preference = requested === 'on' || requested === 'off' ? requested : null;
+      try {
+        if (preference) localStorage.setItem('pariat.motion', preference);
+        else preference = localStorage.getItem('pariat.motion');
+      } catch {}
+      if (preference === 'on' || preference === 'off') root.dataset.motionPreference = preference;
+      const enabled = root.dataset.motionPreference
+        ? root.dataset.motionPreference === 'on'
+        : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.dataset.motion = enabled ? 'on' : 'off';
+      if (false && enabled && !location.hash && (history.state?.pariatScrollY ?? 0) < 12) {
+        root.dataset.opening = String(performance.now());
+        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 1860));
+      }
+    })();
+  </script>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="../assets/site.css?v=0f8f9b1e1f21">
+  <link rel="stylesheet" href="../assets/site.css?v=190c9fd76bd7">
   <link rel="stylesheet" href="../assets/vendor/lenis.css">
   <script defer src="../assets/vendor/gsap.min.js"></script>
   <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../assets/vendor/lenis.min.js"></script>
-  <script defer src="../assets/site.js?v=bce0914c414c"></script>
+  <script defer src="../assets/site.js?v=1919a5a43107"></script>
 </head>
 <body id="top">
   
