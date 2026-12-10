@@ -21,7 +21,8 @@ const images = {
   studio: { file: 'hands-at-work', width: 628, height: 620, alt: 'Illustration of hands arranging flowers on a workbench' },
   jowai: { file: 'lamsuk-dawanmi-wedding', width: 640, height: 1136, alt: 'Welcome sign for Lamsuk and Dawanmi, framed by drapery and flowers', credit: 'Pariat Decors · Instagram' },
   oak: { file: 'the-oak-wedding', width: 640, height: 1136, alt: 'Wedding guests gathered around the dance floor beneath string lights at The Oak', credit: 'The Oak · Instagram' },
-  engagement: { file: 'pratik-shalini-engagement', width: 900, height: 1371, alt: 'Pratik and Shalini celebrating in front of white flowers', credit: 'Pariat Decors · Instagram' }
+  engagement: { file: 'pratik-shalini-engagement', width: 900, height: 1371, alt: 'Pratik and Shalini celebrating in front of white flowers', credit: 'Pariat Decors · Instagram' },
+  floral: { file: 'engagement-floral-detail', width: 900, height: 900, alt: 'Cream draping and cascading flowers framing an engagement table', credit: 'Pariat Decors · Instagram' }
 };
 
 const projects = [
@@ -63,9 +64,9 @@ const projects = [
 ];
 
 const services = [
-  { id: 'planning', name: 'Event Planning', image: 'table',
+  { id: 'planning', name: 'Event Planning', image: 'table', companion: 'oak',
     copy: 'Bring the venue, guest count and order of the day into one plan. Start with your date, location and what you’re celebrating.' },
-  { id: 'decor', name: 'Pandal & Décor', image: 'garden',
+  { id: 'decor', name: 'Pandal & Décor', image: 'garden', companion: 'floral',
     copy: 'Set the scene with a pandal and décor suited to the venue and the occasion. Share the setting and the atmosphere you want to create.' },
   { id: 'catering', name: 'Catering', image: 'catering',
     copy: 'Plan food for your gathering. Tell us how many guests you expect, the service you have in mind and any dietary needs.' }
@@ -134,14 +135,16 @@ function layout({ root, active, title, description, content }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5ed">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="${escape(description)}">
   <title>${escape(title)}</title>
   <link rel="preload" href="${root}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${active === 'home' ? `<link rel="preload" href="${root}assets/media/pariat-decors-logo.webp" as="image">` : ''}
   <link rel="stylesheet" href="${root}${stylesheet}">
+  <link rel="stylesheet" href="${root}assets/vendor/lenis.css">
   <script defer src="${root}assets/vendor/gsap.min.js"></script>
   <script defer src="${root}assets/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="${root}assets/vendor/lenis.min.js"></script>
   <script defer src="${root}${siteScript}"></script>
 </head>
 <body id="top">
@@ -178,6 +181,10 @@ function hero(root) {
       </figure>
     </div>
     <div class="hero-scene">
+      <figure class="hero-scene-detail">
+        ${photo(root, 'floral')}
+        <figcaption>Engagement décor</figcaption>
+      </figure>
       <figure class="hero-figure">
         ${photo(root, 'hero', { priority: true })}
         <div class="hero-scene-copy">
@@ -220,6 +227,12 @@ function showcase(root) {
   </section>`;
 }
 
+function introBridge() {
+  return `<section class="intro-bridge" aria-label="Planning your occasion">
+    <p data-bridge-copy>Tell us where you’re gathering and what kind of day you have in mind. We’ll help work through the setting, the setup and what to serve.</p>
+  </section>`;
+}
+
 function projectCard(root, project) {
   return `<article class="project-card"><a href="${story(root, project)}">
     ${photo(root, project.cover, { motion: true })}
@@ -242,13 +255,16 @@ function gallery(root, home = false) {
 }
 
 function serviceList(root, home = false) {
-  return `<section class="services"${home ? ' data-service-chapter' : ''} aria-labelledby="services-heading"><div class="site-width">
+  return `<section class="services" aria-labelledby="services-heading"><div class="site-width">
     <div class="section-header">
       <div>${label(home ? 'Services' : 'Planning, décor and food')}<h2 id="services-heading"${home ? ' data-chapter-heading' : ''}>${home ? masks(['How we can <em>help.</em>']) : 'How we can <em>help.</em>'}</h2></div>
       ${home ? inlineLink(route(root, 'services'), 'Explore services') : ''}
     </div>
     <div class="service-list">${services.map(service => `<article class="service-row" id="${service.id}">
-      <figure>${photo(root, service.image, { motion: true })}<figcaption class="image-credit">Illustrative image</figcaption></figure>
+      <div class="service-media${service.companion ? ' has-inset' : ''}">
+        <figure class="service-lead">${photo(root, service.image, { motion: true })}<figcaption class="image-credit">${credit(service.image)}</figcaption></figure>${service.companion ? `
+        <figure class="service-inset">${photo(root, service.companion, { motion: true })}<figcaption class="image-credit">${credit(service.companion)}</figcaption></figure>` : ''}
+      </div>
       <div class="service-copy">
         <h3 data-service-enter>${escape(service.name)}</h3>
         <p data-service-enter>${escape(service.copy)}</p>
@@ -259,19 +275,21 @@ function serviceList(root, home = false) {
 }
 
 function about(root, home = false) {
-  return `<section class="about site-width" aria-labelledby="about-heading">
-    <figure>${photo(root, 'studio', { motion: true })}<figcaption class="image-credit">Illustrative image</figcaption></figure>
-    <div class="about-copy">
-      ${label('Shillong · Since 1998')}
-      <h2 id="about-heading" data-chapter-heading>${masks(['Rooted in', '<em>Shillong.</em>'])}</h2>
-      <p>Pariat Decors has been based in Shillong since 1998. We bring event planning, pandal and décor, and catering together for people gathering to celebrate.</p>
-      ${home ? inlineLink(route(root, 'about'), 'About Pariat Decors') : '<p>Tell us what you have in mind, whether you need help with one part of the day or want to talk through the whole occasion.</p>'}
+  return `<section class="about-chapter" aria-labelledby="about-heading">
+    <div class="about site-width">
+      <figure>${photo(root, 'studio', { motion: true })}<figcaption class="image-credit">Illustrative image</figcaption></figure>
+      <div class="about-copy">
+        ${label('Shillong · Since 1998')}
+        <h2 id="about-heading" data-chapter-heading>${masks(['Rooted in', '<em>Shillong.</em>'])}</h2>
+        <p>Pariat Decors has been based in Shillong since 1998. We bring event planning, pandal and décor, and catering together for people gathering to celebrate.</p>
+        ${home ? inlineLink(route(root, 'about'), 'About Pariat Decors') : '<p>Tell us what you have in mind, whether you need help with one part of the day or want to talk through the whole occasion.</p>'}
+      </div>
     </div>
   </section>`;
 }
 
 function contact(root, standalone = false) {
-  return `<section class="contact" aria-labelledby="contact-heading"><div class="site-width contact-grid">
+  return `<section class="contact${standalone ? ' contact-standalone' : ''}" aria-labelledby="contact-heading"><div class="site-width contact-grid">
     <div class="contact-heading">
       ${label(standalone ? 'Inquiry' : 'Get in touch')}
       <${standalone ? 'h1' : 'h2'} id="contact-heading">Let’s talk about<br><em>your occasion.</em></${standalone ? 'h1' : 'h2'}>
@@ -293,6 +311,20 @@ function pageIntro(heading, eyebrow, copy, extra = '') {
   </section>`;
 }
 
+function workIntro(root) {
+  return `<section class="work-intro site-width" aria-labelledby="work-title">
+    <div>
+      ${label('Pariat Decors')}
+      <h1 id="work-title" data-chapter-heading>${masks(['Selected', '<em>work.</em>'])}</h1>
+      <p>Weddings, receptions and institutional occasions, with links to the original coverage.</p>
+    </div>
+    <figure>
+      ${photo(root, 'engagement', { priority: true, motion: true })}
+      <figcaption class="image-credit">Pratik & Shalini · Pariat Decors</figcaption>
+    </figure>
+  </section>`;
+}
+
 function storyPage(root, project) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return `<article class="story">
@@ -307,8 +339,8 @@ function storyPage(root, project) {
 }
 
 const pages = [
-  { file: 'index.html', active: 'home', title: 'Pariat Decors — Event Planning & Décor, Shillong', description: 'Explore Pariat Decors’ work and enquire about event planning, pandal and décor, or catering in Shillong.', render: root => hero(root) + showcase(root) + gallery(root, true) + serviceList(root, true) + about(root, true) + contact(root) },
-  { file: 'work/index.html', active: 'work', title: 'Selected Work — Pariat Decors', description: 'See events and project stories from Pariat Decors.', render: root => pageIntro('Selected <em>work.</em>', 'Pariat Decors', 'Weddings, receptions and institutional occasions, with links to the original coverage.') + gallery(root) + contact(root) },
+  { file: 'index.html', active: 'home', title: 'Pariat Decors — Event Planning & Décor, Shillong', description: 'Explore Pariat Decors’ work and enquire about event planning, pandal and décor, or catering in Shillong.', render: root => hero(root) + introBridge() + showcase(root) + gallery(root, true) + serviceList(root, true) + about(root, true) + contact(root) },
+  { file: 'work/index.html', active: 'work', title: 'Selected Work — Pariat Decors', description: 'See events and project stories from Pariat Decors.', render: root => workIntro(root) + gallery(root) + contact(root) },
   { file: 'services/index.html', active: 'services', title: 'Services — Pariat Decors', description: 'Event planning, pandal and décor, and catering for celebrations in Shillong.', render: root => pageIntro('Services for <em>your occasion.</em>', 'Pariat Decors', 'Explore event planning, pandal and décor, and catering. Get in touch about the parts of your event you’d like help with.', `<nav class="section-links" aria-label="On this page">${services.map(service => inlineLink(`#${service.id}`, service.name)).join('')}</nav>`) + serviceList(root) + contact(root) },
   { file: 'about/index.html', active: 'about', title: 'About — Pariat Decors', description: 'About Pariat Decors, based in Shillong since 1998.', render: root => pageIntro('About <em>Pariat Decors.</em>', 'Our studio', 'Event planning, pandal and décor, and catering in Shillong, Meghalaya.') + about(root) + contact(root) },
   { file: 'inquiry/index.html', active: 'inquiry', title: 'Inquiry — Pariat Decors', description: 'Call Pariat Decors or message @pariatdecors about your event.', render: root => contact(root, true) + `<section class="inquiry-details site-width"><div>${label('Before you enquire')}<h2>What to <em>share.</em></h2></div><ul><li>The occasion and your preferred date</li><li>The venue or location you have in mind</li><li>Your approximate guest count</li><li>The services you’d like help with</li></ul></section>` },

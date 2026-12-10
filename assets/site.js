@@ -35,13 +35,18 @@
   if (!gsap || !ScrollTrigger) return;
 
   gsap.registerPlugin(ScrollTrigger);
+  gsap.ticker.lagSmoothing(0);
   const media = gsap.matchMedia();
+  const navigation = performance.getEntriesByType('navigation')[0]?.type;
+  const savedScroll = history.state?.pariatScrollY;
+  const restoreScroll = (navigation === 'reload' || navigation === 'back_forward') && Number.isFinite(savedScroll);
+  if (restoreScroll) history.scrollRestoration = 'manual';
   let heroEntered = false;
 
   function animateHeroScroll(hero, conditions) {
     const scene = hero.querySelector('.hero-scene');
     const figure = scene.querySelector('.hero-figure');
-    const inset = conditions.phone ? 0 : conditions.desktop ? 19 : 12;
+    const inset = conditions.phone ? 0 : conditions.desktop ? 29 : 12;
 
     // The window widens while the photograph pulls back inside it.
     // Only the painted crop changes, so the document and pin positions stay stable.
@@ -50,8 +55,8 @@
       scrollTrigger: {
         id: 'hero-expansion',
         trigger: scene,
-        start: 'clamp(top 68%)',
-        end: 'top 8%',
+        start: 'clamp(top 72%)',
+        end: conditions.desktop ? () => '+=' + Math.round(window.innerHeight * 0.96) : 'top 8%',
         scrub: true,
         invalidateOnRefresh: true
       }
@@ -59,7 +64,7 @@
 
     if (inset) {
       expansion.fromTo(figure, { clipPath: `inset(0% ${inset}% 0% ${inset}%)` },
-        { clipPath: 'inset(0% 0% 0% 0%)' }, 0);
+        { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power1.out' }, 0);
     }
 
     expansion
@@ -68,20 +73,42 @@
       .fromTo('.hero-scene-copy', { x: () => scene.clientWidth * inset / 100, y: conditions.phone ? 24 : 65, opacity: 0.6 },
         { x: 0, y: 0, opacity: 1 }, 0);
 
+    if (!conditions.phone) {
+      expansion.to('.hero-scene-detail', { y: -82, x: 18, autoAlpha: 0, duration: 0.78 }, 0.05);
+    }
+
     gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: hero.querySelector('.hero-layout'), start: 'top top', end: 'bottom 33%', scrub: true }
+      defaults: { ease: 'power1.out' },
+      scrollTrigger: { trigger: hero.querySelector('.hero-layout'), start: 'clamp(top 94%)', end: 'bottom 24%', scrub: true }
     })
-      .to('.hero-vignette-left', { y: conditions.phone ? -17 : -95, opacity: 0.45 }, 0)
-      .to('.hero-vignette-right', { y: conditions.phone ? 12 : 108, opacity: 0.45 }, 0);
+      .to('.hero-vignette-left', { x: conditions.phone ? -34 : -150, y: conditions.phone ? -22 : -108, opacity: 0.45 }, 0)
+      .to('.hero-vignette-right', { x: conditions.phone ? 30 : 155, y: conditions.phone ? 36 : 72, opacity: 0.45 }, 0);
+
+    if (conditions.desktop) {
+      gsap.to(figure, {
+        yPercent: -5,
+        ease: 'none',
+        scrollTrigger: {
+          id: 'hero-hold',
+          trigger: scene,
+          start: 'top top',
+          end: () => '+=' + Math.round(window.innerHeight * 0.34),
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true
+        }
+      });
+    }
   }
 
   function animateFeature(feature) {
     const stage = feature.querySelector('.feature-stage');
     const frames = [...feature.querySelectorAll('[data-feature-frame]')];
-    const photos = frames.map(frame => frame.querySelector('img'));
+    const crops = frames.map(frame => frame.querySelector('.crop'));
+    const photos = crops.map(crop => crop.querySelector('img'));
+    const captions = frames.map(frame => frame.querySelector('figcaption'));
     feature.classList.add('is-pinned');
-    gsap.set(frames.slice(1), { autoAlpha: 0 });
+    gsap.set([...crops.slice(1), ...captions.slice(1)], { autoAlpha: 0 });
 
     const timeline = gsap.timeline({
       defaults: { ease: 'none' },
@@ -96,8 +123,8 @@
       }
     });
 
-    // Each figure owns its photo and caption, so both share the same visibility.
-    // The transition windows sit between the three labeled reading positions.
+    // Crossfade the pictures and change the caption as the incoming image takes over.
+    // Swapping the caption on the same timeline keeps two lines from printing over each other.
     timeline
       .addLabel('room', 0)
       .addLabel('detail', 0.5)
@@ -105,10 +132,14 @@
       .fromTo(photos[0], { scale: 1.045, yPercent: 1 }, { scale: 1.095, yPercent: -1, duration: 0.38 }, 'room')
       .fromTo(photos[1], { scale: 1.09, yPercent: 1.5 }, { scale: 1.04, yPercent: -1.5, duration: 0.44 }, 0.28)
       .fromTo(photos[2], { scale: 1.045, yPercent: 1 }, { scale: 1.10, yPercent: -1, duration: 0.34 }, 0.66)
-      .to(frames[0], { autoAlpha: 0, duration: 0.11 }, 0.27)
-      .to(frames[1], { autoAlpha: 1, duration: 0.11 }, 0.27)
-      .to(frames[1], { autoAlpha: 0, duration: 0.11 }, 0.65)
-      .to(frames[2], { autoAlpha: 1, duration: 0.11 }, 0.65);
+      .to(crops[0], { autoAlpha: 0, duration: 0.11 }, 0.27)
+      .to(crops[1], { autoAlpha: 1, duration: 0.11 }, 0.27)
+      .set(captions[0], { autoAlpha: 0 }, 0.325)
+      .set(captions[1], { autoAlpha: 1 }, 0.325)
+      .to(crops[1], { autoAlpha: 0, duration: 0.11 }, 0.65)
+      .to(crops[2], { autoAlpha: 1, duration: 0.11 }, 0.65)
+      .set(captions[1], { autoAlpha: 0 }, 0.705)
+      .set(captions[2], { autoAlpha: 1 }, 0.705);
 
     return () => feature.classList.remove('is-pinned');
   }
@@ -123,11 +154,20 @@
     const compact = conditions.phone || conditions.touch;
     document.documentElement.classList.add('has-motion');
     document.documentElement.classList.toggle('is-compact', compact);
+    const lenis = conditions.desktop && window.Lenis
+      ? new window.Lenis({ autoRaf: false, smoothWheel: true, lerp: 0.135, stopInertiaOnNavigate: true })
+      : null;
+    const scrollTick = time => lenis.raf(time * 1000);
+    if (lenis) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(scrollTick);
+    }
+
     const hero = document.querySelector('.hero');
     const feature = document.querySelector('.feature');
 
     if (hero) {
-      if (!heroEntered && window.scrollY < hero.offsetHeight * 0.4 && location.hash === '') {
+      if (!heroEntered && (!restoreScroll || savedScroll < 12) && window.scrollY < hero.offsetHeight * 0.4 && location.hash === '') {
         const opening = document.querySelector('.opening-mark');
         const logo = opening.querySelector('img');
         const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -186,7 +226,8 @@
       });
     });
 
-    gsap.utils.toArray('.service-row').forEach(row => {
+    const rows = gsap.utils.toArray('.service-row');
+    rows.forEach((row, index) => {
       gsap.from(row.querySelectorAll('[data-service-enter]'), {
         y: 18,
         opacity: 0.25,
@@ -195,7 +236,38 @@
         ease: 'power2.out',
         scrollTrigger: { trigger: row.querySelector('.service-copy'), start: 'top 88%', once: true }
       });
+
+      const inset = row.querySelector('.service-inset');
+      if (inset) {
+        gsap.fromTo(inset, { y: compact ? 21 : 65 }, {
+          y: compact ? -12 : -36,
+          ease: 'none',
+          scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom 16%', scrub: true }
+        });
+      }
+
+      const nextRow = rows[index + 1];
+      if (nextRow) {
+        gsap.timeline({
+          defaults: { ease: 'none', duration: 1 },
+          scrollTrigger: { trigger: nextRow, start: 'top bottom', end: 'top 55%', scrub: true }
+        })
+          .to(row.querySelector('.service-media'), {
+            y: compact ? -12 : -32, scale: compact ? 0.97 : 0.94, '--outgoing-shade': 0.36
+          }, 0)
+          .fromTo(nextRow, { '--chapter-reveal': '8%' }, { '--chapter-reveal': '0%' }, 0);
+      }
     });
+
+    const bridge = document.querySelector('[data-bridge-copy]');
+    if (bridge) {
+      gsap.from(bridge, {
+        y: compact ? 24 : 54,
+        opacity: 0.42,
+        ease: 'none',
+        scrollTrigger: { trigger: bridge, start: 'top 93%', end: 'top 51%', scrub: true }
+      });
+    }
 
     gsap.utils.toArray('[data-chapter-heading]').forEach(heading => {
       gsap.from(heading.querySelectorAll('.line-mask > span'), {
@@ -207,23 +279,33 @@
       });
     });
 
-    const serviceChapter = document.querySelector('[data-service-chapter]');
-    if (serviceChapter) {
-      const theme = getComputedStyle(document.documentElement);
-      gsap.fromTo(serviceChapter, { backgroundColor: theme.getPropertyValue('--paper').trim() }, {
-        backgroundColor: theme.getPropertyValue('--tint').trim(),
+    const aboutChapter = document.querySelector('.about-chapter');
+    if (aboutChapter) {
+      gsap.fromTo(aboutChapter, { clipPath: 'inset(11% 0% 0% 0%)' }, {
+        clipPath: 'inset(0% 0% 0% 0%)',
         ease: 'none',
-        scrollTrigger: { trigger: serviceChapter, start: 'top 96%', end: 'top 27%', scrub: true }
+        scrollTrigger: { trigger: aboutChapter, start: 'top 90%', end: 'top 45%', scrub: true }
       });
     }
 
     return () => {
+      if (lenis) {
+        gsap.ticker.remove(scrollTick);
+        lenis.destroy();
+      }
       unpin?.();
       const opening = document.querySelector('.opening-mark');
       if (opening) opening.hidden = true;
       document.documentElement.classList.remove('has-motion', 'is-compact');
     };
   });
+
+  // Restore after the pins have reserved their space, before the next paint.
+  if (restoreScroll) {
+    ScrollTrigger.refresh();
+    window.scrollTo(0, savedScroll);
+    ScrollTrigger.update();
+  }
 
   const criticalPhotos = [...document.querySelectorAll('.hero-figure img, .feature img')];
   Promise.allSettled([document.fonts.ready, ...criticalPhotos.map(photo => photo.decode())])
@@ -237,6 +319,7 @@
 
   window.addEventListener('pagehide', event => {
     if (!event.persisted) {
+      history.replaceState({ ...history.state, pariatScrollY: window.scrollY }, '');
       media.revert();
       listeners.abort();
     }
