@@ -31,6 +31,39 @@
     inquiry.textContent = inquiryText[requestedService];
   }
 
+
+  // A native dialog keeps keyboard focus and returns it to the photo on close.
+  const photoButtons = [...document.querySelectorAll('[data-photo-open]')];
+  if (photoButtons.length && typeof HTMLDialogElement !== 'undefined') {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'viewer';
+    viewer.setAttribute('aria-label', 'Event photographs');
+    viewer.setAttribute('data-lenis-prevent', '');
+    viewer.innerHTML = '<button type="button" class="viewer-close" aria-label="Close photo">×</button><img alt=""><div class="viewer-footer"><button type="button" data-step="-1" aria-label="Previous photo">←</button><p class="viewer-caption" aria-live="polite"></p><button type="button" data-step="1" aria-label="Next photo">→</button></div>';
+    document.body.append(viewer);
+    let selected = 0;
+    function showPhoto(index) {
+      selected = (index + photoButtons.length) % photoButtons.length;
+      const source = photoButtons[selected].querySelector('img');
+      const full = viewer.querySelector('img');
+      full.src = source.src;
+      full.alt = source.alt;
+      const title = photoButtons[selected].closest('figure').querySelector('strong').textContent;
+      viewer.querySelector('.viewer-caption').textContent = title + ' · ' + (selected + 1) + ' / ' + photoButtons.length;
+    }
+    photoButtons.forEach((button, index) => {
+      button.disabled = false;
+      button.addEventListener('click', () => { showPhoto(index); viewer.showModal(); });
+    });
+    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+    viewer.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => showPhoto(selected + Number(button.dataset.step))));
+    viewer.addEventListener('keydown', event => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      showPhoto(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+  }
+
   const { gsap, ScrollTrigger } = window;
   if (!gsap || !ScrollTrigger) return;
 
@@ -136,12 +169,17 @@
     const photos = crops.map(crop => crop.querySelector('img'));
     const captions = frames.map(frame => frame.querySelector('figcaption'));
     feature.classList.add('is-pinned');
+    frames.forEach((frame, i) => { frame.inert = i !== 0; });
     gsap.set([...crops.slice(1), ...captions.slice(1)], { autoAlpha: 0 });
 
     const timeline = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         id: 'featured-project',
+        onUpdate: self => {
+          const active = self.progress < 0.325 ? 0 : self.progress < 0.705 ? 1 : 2;
+          frames.forEach((frame, i) => { frame.inert = i !== active; });
+        },
         trigger: stage,
         start: 'top top',
         end: () => '+=' + window.innerHeight,
@@ -169,7 +207,62 @@
       .set(captions[1], { autoAlpha: 0 }, 0.705)
       .set(captions[2], { autoAlpha: 1 }, 0.705);
 
-    return () => feature.classList.remove('is-pinned');
+    return () => {
+      feature.classList.remove('is-pinned');
+      frames.forEach(frame => { frame.inert = false; });
+    };
+  }
+
+
+  function animateGallery(section, desktop, lenis) {
+    const viewport = section.querySelector('.gallery-window');
+    const cards = [...section.querySelectorAll('.project-card')];
+    const controls = section.querySelector('.rail-controls');
+    const buttons = [...controls.querySelectorAll('button')];
+    const events = new AbortController();
+    const options = { signal: events.signal };
+    let trigger;
+    let current = 0;
+    section.classList.add('rail-ready');
+    controls.hidden = false;
+    const distance = () => viewport.scrollWidth - viewport.clientWidth;
+    const offset = index => cards[index].offsetLeft - cards[0].offsetLeft;
+    function sync() {
+      const x = viewport.scrollLeft;
+      const closest = cards.reduce((nearest, _, i) => Math.abs(x - offset(i)) < Math.abs(x - offset(nearest)) ? i : nearest, 0);
+      current = closest;
+      controls.querySelector('[data-rail-count]').textContent = (current + 1) + ' / ' + cards.length;
+      buttons[0].disabled = current === 0;
+      buttons[1].disabled = current === cards.length - 1;
+    }
+    function go(index, instant) {
+      const x = Math.min(distance(), offset(Math.max(0, Math.min(index, cards.length - 1))));
+      if (trigger) {
+        const y = trigger.start + x / distance() * (trigger.end - trigger.start);
+        if (lenis) lenis.scrollTo(y, {immediate: instant, duration: 0.55, force: true});
+        else window.scrollTo({top: y, behavior: instant ? 'instant' : 'smooth'});
+      } else viewport.scrollTo({left: x, behavior: instant ? 'instant' : 'smooth'});
+    }
+    if (desktop && section.offsetHeight <= innerHeight) {
+      section.classList.add('rail-pinned');
+      trigger = ScrollTrigger.create({
+        id: 'project-gallery', trigger: section, start: 'center center', end: () => '+=' + distance(),
+        pin: true, invalidateOnRefresh: true,
+        onUpdate: self => { viewport.scrollLeft = distance() * self.progress; sync(); }
+      });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => go(current + Number(button.dataset.step), false), options));
+    cards.forEach((card, i) => card.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) go(i, true);
+    }, options));
+    viewport.addEventListener('scroll', sync, options);
+    sync();
+    return () => {
+      events.abort();
+      section.classList.remove('rail-ready', 'rail-pinned');
+      controls.hidden = true;
+      viewport.scrollLeft = 0;
+    };
   }
 
   media.add({
@@ -198,7 +291,7 @@
       if (!heroEntered && (!restoreScroll || savedScroll < 12) && window.scrollY < hero.offsetHeight * 0.4 && location.hash === '') {
         const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
         const revealAt = root.dataset.opening
-          ? Math.max(0, 0.95 - (performance.now() - Number(root.dataset.opening)) / 1000)
+          ? Math.max(0, 1.53 - (performance.now() - Number(root.dataset.opening)) / 1000)
           : 0;
 
         entrance
@@ -229,6 +322,23 @@
         .from('.feature-copy .line-mask > span', { y: 32, opacity: 0.45, stagger: 0.1, duration: 0.75 }, 0.09);
     }
 
+    const gallery = document.querySelector('[data-rail]');
+    const resetGallery = gallery ? animateGallery(gallery, conditions.desktop, lenis) : null;
+    if (feature && !conditions.desktop) {
+      feature.querySelectorAll('.feature-frame').forEach(frame => {
+        gsap.fromTo(frame.querySelector('.frame-open'), {y: 44, clipPath: 'inset(9% 4% 0% 4%)'}, {
+          y: 0, clipPath: 'inset(0%)', ease: 'none',
+          scrollTrigger: {trigger: frame, start: 'top 95%', end: 'top 42%', scrub: true}
+        });
+      });
+    }
+    const contact = document.querySelector('.contact:not(.contact-standalone)');
+    if (contact) {
+      gsap.from(contact.querySelectorAll('.contact-heading, .contact-option'), {
+        y: compact ? 32 : 72, opacity: 0.45, stagger: 0.16, ease: 'none',
+        scrollTrigger: {id: 'contact-rise', trigger: contact, start: 'top 94%', end: 'top 35%', scrub: true}
+      });
+    }
     const travel = compact ? 17 : 34;
     gsap.utils.toArray('.scroll-crop').forEach(crop => {
       gsap.fromTo(crop.querySelector('img'), { y: -travel }, {
@@ -279,7 +389,8 @@
 
     const bridge = document.querySelector('[data-bridge-copy]');
     if (bridge) {
-      gsap.from(bridge, {
+      gsap.from(bridge.children, {
+        stagger: .2, color: "#999596",
         y: compact ? 24 : 54,
         opacity: 0.42,
         ease: 'none',
@@ -299,6 +410,10 @@
 
     const aboutChapter = document.querySelector('.about-chapter');
     if (aboutChapter) {
+      gsap.fromTo(aboutChapter.querySelector('.about-copy'), { y: compact ? 34 : 80 }, {
+        y: compact ? -12 : -32, ease: 'none',
+        scrollTrigger: { id: 'studio-rise', trigger: aboutChapter, start: 'top 92%', end: 'bottom 42%', scrub: true }
+      });
       gsap.fromTo(aboutChapter, { clipPath: 'inset(11% 0% 0% 0%)' }, {
         clipPath: 'inset(0% 0% 0% 0%)',
         ease: 'none',
@@ -312,6 +427,7 @@
         lenis.destroy();
       }
       unpin?.();
+      resetGallery?.();
       document.documentElement.classList.remove('has-motion', 'is-compact');
     };
   });

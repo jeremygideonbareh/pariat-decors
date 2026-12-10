@@ -6,7 +6,9 @@ Edit page templates, project details and media metadata in `build.mjs`. Run `nod
 
 Home uses a self-contained CSS logo opening. The opening and scroll animation are on by default at the normal site URL. The Home motion control remembers a visitor’s choice to turn motion off. Turning it on again clears that choice.
 
-The published work includes real images from Pariat Decors and The Oak. The hero, convocation scene, service images, and studio image use labeled, generated illustrations. The header and opening animation use the logo from the Pariat Decors public profile. A larger PNG or an SVG from Pariat would improve the wordmark on high-density displays. [Pariat Decors on Instagram](https://www.instagram.com/pariatdecors/)
+Every event photo comes from a post published by Pariat Decors. The engagement sequence and enlarged photos are from [Pratik and Shalini’s engagement](https://www.instagram.com/pariatdecors/p/DfTwQQlCYl5/). The site also features [the Jowai wedding welcome](https://www.instagram.com/pariatdecors/reel/DHiTJbSpezS/) and [an engagement backdrop](https://www.instagram.com/pariatdecors/p/De42g2lS3IH/). The NIT Meghalaya and Oak stories retain their source links as text records.
+
+The SVG in `assets/media/pariat-decors-logo.svg` recreates the studio’s public profile logo. The opening animates the leaves, script and descriptor separately. The homepage gallery links vertical desktop scrolling to horizontal project travel when its contents fit the viewport. Touch visitors can swipe or use the arrows. The featured photographs open in a keyboard-accessible viewer.
 
 Pages list the source of each featured event. Inquiry links open the published phone number or Instagram profile. [Business listing](https://www.google.com/travel/hotels/entity/CgsIgKGsjYq1hb2EARAB)
 

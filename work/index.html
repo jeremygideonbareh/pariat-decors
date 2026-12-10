@@ -14,24 +14,24 @@
       root.dataset.motion = enabled ? 'on' : 'off';
       if (false && enabled && !location.hash && (history.state?.pariatScrollY ?? 0) < 12) {
         root.dataset.opening = String(performance.now());
-        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 1860));
+        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 2210));
       }
     })();
   </script>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  
-  <link rel="stylesheet" href="../assets/site.css?v=198a33ae5ce6">
+
+  <link rel="stylesheet" href="../assets/site.css?v=c30f4682310a">
   <link rel="stylesheet" href="../assets/vendor/lenis.css">
   <script defer src="../assets/vendor/gsap.min.js"></script>
   <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../assets/vendor/lenis.min.js"></script>
-  <script defer src="../assets/site.js?v=5677e48cda67"></script>
+  <script defer src="../assets/site.js?v=aacc0aa8cd67"></script>
 </head>
 <body id="top">
-  
+
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header site-width">
-    <a class="wordmark" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/media/pariat-decors-logo.webp" width="150" height="54" alt=""></a>
+    <a class="wordmark" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/media/pariat-decors-logo.svg" width="150" height="54" alt=""></a>
     <nav class="desktop-nav" aria-label="Main navigation"><a href="../work/index.html" aria-current="page">Work</a><a href="../services/index.html">Services</a><a href="../about/index.html">About</a></nav>
     <div class="header-actions">
       <a class="button button-outline header-enquire" href="../inquiry/index.html">Enquire <span class="arrow" aria-hidden="true">↗</span></a>
@@ -56,25 +56,28 @@
       <div><p class="eyebrow"><span aria-hidden="true"></span>Portfolio</p>
         <h2 id="gallery-heading">The project <em>archive.</em></h2>
       </div>
-      
+
     </div>
-    <div class="project-grid"><article class="project-card"><a href="../work/lamsuk-and-dawanmi/index.html">
+    <div class="gallery-window"><div class="project-grid"><article class="project-card"><a href="../work/lamsuk-and-dawanmi/index.html">
     <div class="crop scroll-crop"><img src="../assets/media/lamsuk-dawanmi-wedding.webp" alt="Welcome sign for Lamsuk and Dawanmi, framed by drapery and flowers" width="640" height="1136" decoding="async" loading="lazy"></div>
     <div class="project-meta"><span>Wedding décor · Jowai</span><span>Pariat Decors · Instagram</span></div>
     <div class="project-title"><h3>Lamsuk &amp; Dawanmi</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
-  </a></article><article class="project-card"><a href="../work/wedding-at-the-oak/index.html">
-    <div class="crop scroll-crop"><img src="../assets/media/the-oak-wedding.webp" alt="Wedding guests gathered around the dance floor beneath string lights at The Oak" width="640" height="1136" decoding="async" loading="lazy"></div>
-    <div class="project-meta"><span>Wedding décor · Shillong</span><span>The Oak · Instagram</span></div>
-    <div class="project-title"><h3>A Wedding at The Oak</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
   </a></article><article class="project-card"><a href="../work/pratik-and-shalini/index.html">
     <div class="crop scroll-crop"><img src="../assets/media/pratik-shalini-engagement.webp" alt="Pratik and Shalini celebrating in front of white flowers" width="900" height="1371" decoding="async" loading="lazy"></div>
     <div class="project-meta"><span>Engagement · Shillong</span><span>Pariat Decors · Instagram</span></div>
     <div class="project-title"><h3>Pratik &amp; Shalini</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
-  </a></article><article class="project-card"><a href="../work/nit-meghalaya-convocation/index.html">
-    <div class="crop scroll-crop"><img src="../assets/media/convocation-room.webp" alt="Illustration of a wood-panelled auditorium with a clear view of the stage" width="1536" height="1024" decoding="async" loading="lazy"></div>
-    <div class="project-meta"><span>Institutional event · Laitumkhrah</span><span>Illustrative image</span></div>
+  </a></article><article class="project-card"><a href="../work/engagement-florals/index.html">
+    <div class="crop scroll-crop"><img src="../assets/media/engagement-floral-detail.webp" alt="Cream draping and cascading flowers framing an engagement table" width="900" height="900" decoding="async" loading="lazy"></div>
+    <div class="project-meta"><span>Floral décor · Engagement ceremony</span><span>Pariat Decors · Instagram</span></div>
+    <div class="project-title"><h3>An engagement in bloom</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
+  </a></article><article class="project-card archive-note"><a href="../work/nit-meghalaya-convocation/index.html">
+    <div class="project-meta">Institutional event · Laitumkhrah, Shillong</div>
     <div class="project-title"><h3>NIT Meghalaya’s 8th Convocation</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
-  </a></article></div>
+  </a></article><article class="project-card archive-note"><a href="../work/wedding-at-the-oak/index.html">
+    <div class="project-meta">Wedding décor · Shillong, Meghalaya</div>
+    <div class="project-title"><h3>A Wedding at The Oak</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
+  </a></article></div></div>
+
   </section><section class="contact" aria-labelledby="contact-heading"><div class="site-width contact-grid">
     <div class="contact-heading">
       <p class="eyebrow"><span aria-hidden="true"></span>Get in touch</p>
@@ -89,11 +92,11 @@
   </div></section></main>
   <footer class="footer"><div class="site-width">
     <div class="footer-main">
-      <a class="wordmark" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/media/pariat-decors-logo.webp" width="150" height="54" alt=""></a>
+      <a class="wordmark" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/media/pariat-decors-logo.svg" width="150" height="54" alt=""></a>
       <p>Event planning, pandal & décor, and catering<br>Shillong, Meghalaya</p>
       <nav aria-label="Footer navigation"><a href="../work/index.html">Work</a><a href="../services/index.html">Services</a><a href="../about/index.html">About</a><a href="../inquiry/index.html">Inquiry</a></nav>
     </div>
-    <div class="footer-end"><span>© Pariat Decors</span><span>Some imagery is illustrative.</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="footer-end"><span>© Pariat Decors</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
   </div></footer>
 </body>
 </html>

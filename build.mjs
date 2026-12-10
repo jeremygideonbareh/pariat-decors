@@ -7,21 +7,15 @@ const versionedAssets = await Promise.all(['site.css', 'site.js'].map(async file
   return `assets/${file}?v=${version}`;
 }));
 const [stylesheet, siteScript] = versionedAssets;
-const openingLogo = (await readFile(new URL('./assets/media/pariat-decors-logo.webp', import.meta.url))).toString('base64');
+const openingLogo = await readFile(new URL('./assets/media/pariat-decors-logo.svg', import.meta.url), 'utf8');
 
 const phone = { label: '+91 98630 22551', href: 'tel:+919863022551' };
 const instagram = 'https://www.instagram.com/pariatdecors/';
 const images = {
-  hero: { file: 'pandal-at-dusk', width: 1536, height: 1024, alt: 'Illustration of an ivory-draped pandal with flowers, lanterns and a carpeted aisle' },
-  room: { file: 'convocation-room', width: 1536, height: 1024, alt: 'Illustration of a wood-panelled auditorium with a clear view of the stage' },
-  detail: { file: 'convocation-detail', width: 1536, height: 1024, alt: 'Illustration of white flowers against dark plum drapery' },
-  celebration: { file: 'convocation-celebration', width: 1536, height: 1024, alt: 'Illustration of a camera recording a convocation ceremony' },
-  garden: { file: 'garden-pandal', width: 628, height: 620, alt: 'Illustration of an open garden pandal with marigolds and ivory fabric' },
-  table: { file: 'reception-table', width: 628, height: 620, alt: 'Illustration of a low-lit reception table with flowers and candles' },
-  catering: { file: 'catering', width: 628, height: 620, alt: 'Illustration of hands plating food for a gathering' },
-  studio: { file: 'hands-at-work', width: 628, height: 620, alt: 'Illustration of hands arranging flowers on a workbench' },
+  hero: { file: 'engagement-setting', width: 1496, height: 992, alt: 'Pratik and Shalini between two towers of white flowers overlooking the hills', credit: 'Pariat Decors · Instagram' },
+  rings: { file: 'engagement-rings', width: 940, height: 1590, alt: 'Shalini and Pratik exchanging rings between the flower arrangements', credit: 'Pariat Decors · Instagram' },
+  reception: { file: 'engagement-table', width: 1280, height: 918, alt: 'The couple’s lace-covered engagement table surrounded by white flowers', credit: 'Pariat Decors · Instagram' },
   jowai: { file: 'lamsuk-dawanmi-wedding', width: 640, height: 1136, alt: 'Welcome sign for Lamsuk and Dawanmi, framed by drapery and flowers', credit: 'Pariat Decors · Instagram' },
-  oak: { file: 'the-oak-wedding', width: 640, height: 1136, alt: 'Wedding guests gathered around the dance floor beneath string lights at The Oak', credit: 'The Oak · Instagram' },
   engagement: { file: 'pratik-shalini-engagement', width: 900, height: 1371, alt: 'Pratik and Shalini celebrating in front of white flowers', credit: 'Pariat Decors · Instagram' },
   floral: { file: 'engagement-floral-detail', width: 900, height: 900, alt: 'Cream draping and cascading flowers framing an engagement table', credit: 'Pariat Decors · Instagram' }
 };
@@ -30,16 +24,11 @@ const projects = [
   {
     slug: 'nit-meghalaya-convocation', name: 'NIT Meghalaya’s 8th Convocation',
     type: 'Institutional event', place: 'Laitumkhrah, Shillong', date: '1 October 2021',
-    cover: 'room', scope: 'Auditorium décor, furniture, lighting and sound',
+    scope: 'Auditorium décor, furniture, lighting and sound',
     intro: 'NIT Meghalaya commissioned Pariat Decors to dress its auditorium and provide furniture, lighting and sound for its eighth convocation at the Bijni Complex. The institute held the ceremony online on 1 October 2021.',
     source: 'https://nitm.ac.in/nitmeghalaya/ckfinder/userfiles/files/Purchase%20Record%20FY%202021-22.pdf#page=3',
     sourceLabel: 'Institute purchase record',
-    secondSource: 'https://nitm.ac.in/convocation2021/index.html',
-    frames: [
-      { image: 'room', title: 'The room', copy: 'Auditorium décor and furniture at the Bijni Complex.' },
-      { image: 'detail', title: 'The detail', copy: 'Lighting and sound were part of Pariat’s commission.' },
-      { image: 'celebration', title: 'The celebration', copy: 'NIT Meghalaya held its eighth convocation online.' }
-    ]
+    secondSource: 'https://nitm.ac.in/convocation2021/index.html'
   },
   {
     slug: 'lamsuk-and-dawanmi', name: 'Lamsuk & Dawanmi', type: 'Wedding décor', place: 'Jowai, Meghalaya',
@@ -50,7 +39,7 @@ const projects = [
   },
   {
     slug: 'wedding-at-the-oak', name: 'A Wedding at The Oak', type: 'Wedding décor', place: 'Shillong, Meghalaya',
-    cover: 'oak', scope: 'Reception décor',
+    scope: 'Reception décor',
     intro: 'The Oak Banquet Hall credited Pariat Decors for G & P’s wedding décor. See the venue’s reel for footage from the reception in Shillong.',
     source: 'https://www.instagram.com/theoak_shillong_/reel/DgkTugBSHb3/',
     sourceLabel: 'Watch The Oak’s original reel'
@@ -60,20 +49,31 @@ const projects = [
     cover: 'engagement', scope: 'Engagement décor',
     intro: 'Pariat shared Pratik and Shalini’s engagement from Shillong. In the original post, the couple celebrates in front of a backdrop of white flowers.',
     source: 'https://www.instagram.com/pariatdecors/p/DfTwQQlCYl5/',
-    sourceLabel: 'See Pariat’s original post'
+    sourceLabel: 'See Pariat’s original post',
+    frames: [
+      { image: 'hero', title: 'The setting', copy: 'White flowers frame the couple against the hills.' },
+      { image: 'rings', title: 'The exchange', copy: 'Pratik and Shalini exchange rings in front of the floral backdrop.' },
+      { image: 'reception', title: 'The table', copy: 'White blooms continue around the lace-covered table.' }
+    ]
+  },
+  {
+    slug: 'engagement-florals', name: 'An engagement in bloom', type: 'Floral décor', place: 'Engagement ceremony',
+    cover: 'floral', scope: 'Floral backdrop and table styling',
+    intro: 'Dusty pink roses and white blooms curve across an ivory backdrop. A second arrangement sits beside the lace-covered table.',
+    source: 'https://www.instagram.com/pariatdecors/p/De42g2lS3IH/', sourceLabel: 'See Pariat’s original post'
   }
 ];
 
 const services = [
-  { id: 'planning', name: 'Event Planning', image: 'table', companion: 'oak',
+  { id: 'planning', name: 'Event Planning', image: 'jowai',
     copy: 'Bring the venue, guest count and order of the day into one plan. Start with your date, location and what you’re celebrating.' },
-  { id: 'decor', name: 'Pandal & Décor', image: 'garden', companion: 'floral',
+  { id: 'decor', name: 'Pandal & Décor', image: 'floral', companion: 'reception',
     copy: 'Set the scene with a pandal and décor suited to the venue and the occasion. Share the setting and the atmosphere you want to create.' },
-  { id: 'catering', name: 'Catering', image: 'catering',
+  { id: 'catering', name: 'Catering',
     copy: 'Plan food for your gathering. Tell us how many guests you expect, the service you have in mind and any dietary needs.' }
 ];
 
-const [featured] = projects;
+const featured = projects.find(project => project.slug === 'pratik-and-shalini');
 const paths = { home: '', work: 'work/', services: 'services/', about: 'about/', inquiry: 'inquiry/' };
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -85,15 +85,15 @@ const label = value => `<p class="eyebrow"><span aria-hidden="true"></span>${esc
 const inlineLink = (href, title) => `<a class="text-link" href="${escape(href)}">${escape(title)} ${arrow}</a>`;
 const external = (href, title) => `<a class="text-link" href="${escape(href)}" target="_blank" rel="noopener">${escape(title)} ${arrow}</a>`;
 const button = (href, title, variant = '') => `<a class="button ${variant}" href="${escape(href)}">${escape(title)} ${arrow}</a>`;
-const wordmark = root => `<a class="wordmark" href="${route(root, 'home')}" aria-label="Pariat Decors home"><img src="${root}assets/media/pariat-decors-logo.webp" width="150" height="54" alt=""></a>`;
+const wordmark = root => `<a class="wordmark" href="${route(root, 'home')}" aria-label="Pariat Decors home"><img src="${root}assets/media/pariat-decors-logo.svg" width="150" height="54" alt=""></a>`;
 const masks = lines => lines.map(line => `<span class="line-mask"><span>${line}</span></span>`).join(' ');
-const credit = key => images[key].credit ?? 'Illustrative image';
+const credit = key => images[key].credit;
 
 function photo(root, key, { priority = false, motion = false } = {}) {
   const { file, width, height, alt } = images[key];
   const source = `${root}assets/media/${file}`;
   const responsive = key === 'hero'
-    ? ` srcset="${source}-sm.webp 780w, ${source}.webp 1536w" sizes="100vw"`
+    ? ` srcset="${source}-sm.webp 780w, ${source}.webp 1496w" sizes="100vw"`
     : '';
   return `<div class="crop${motion ? ' scroll-crop' : ''}"><img src="${source}.webp"${responsive} alt="${escape(alt)}" width="${width}" height="${height}" decoding="async"${priority ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`;
 }
@@ -126,7 +126,7 @@ function footer(root) {
       <p>Event planning, pandal & décor, and catering<br>Shillong, Meghalaya</p>
       <nav aria-label="Footer navigation">${nav(root, '')}<a href="${route(root, 'inquiry')}">Inquiry</a></nav>
     </div>
-    <div class="footer-end"><span>© Pariat Decors</span><span>Some imagery is illustrative.</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="footer-end"><span>© Pariat Decors</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
   </div></footer>`;
 }
 
@@ -147,12 +147,12 @@ function layout({ root, active, title, description, content }) {
       root.dataset.motion = enabled ? 'on' : 'off';
       if (${active === 'home'} && enabled && !location.hash && (history.state?.pariatScrollY ?? 0) < 12) {
         root.dataset.opening = String(performance.now());
-        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 1860));
+        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 2210));
       }
     })();
   </script>
   <link rel="preload" href="${root}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  ${active === 'home' ? `<link rel="preload" href="${root}assets/media/pariat-decors-logo.webp" as="image">` : ''}
+  ${active === 'home' ? `<link rel="preload" href="${root}assets/media/pariat-decors-logo.svg" as="image">` : ''}
   <link rel="stylesheet" href="${root}${stylesheet}">
   <link rel="stylesheet" href="${root}assets/vendor/lenis.css">
   <script defer src="${root}assets/vendor/gsap.min.js"></script>
@@ -162,7 +162,7 @@ function layout({ root, active, title, description, content }) {
 </head>
 <body id="top">
   ${active === 'home' ? `<div class="opening-mark" aria-hidden="true" hidden>
-    <div class="opening-signature"><img src="data:image/webp;base64,${openingLogo}" width="150" height="54" alt=""><span></span></div>
+    <div class="opening-signature">${openingLogo}</div>
   </div>` : ''}
   <a class="skip-link" href="#main">Skip to content</a>
   ${header(root, active)}
@@ -189,8 +189,8 @@ function hero(root) {
         <figcaption>Pratik & Shalini</figcaption>
       </figure>
       <figure class="hero-vignette hero-vignette-right">
-        ${photo(root, 'oak')}
-        <figcaption>A wedding at The Oak</figcaption>
+        ${photo(root, 'jowai')}
+        <figcaption>Lamsuk &amp; Dawanmi</figcaption>
       </figure>
       <button type="button" class="motion-control" aria-label="Motion" aria-pressed="false" hidden>
         <span aria-hidden="true">Motion <strong>off</strong></span>
@@ -209,7 +209,7 @@ function hero(root) {
             <span class="round-arrow" aria-hidden="true">↓</span>
           </a>
         </div>
-        <figcaption>Illustrative image</figcaption>
+        <figcaption>Pratik &amp; Shalini · Pariat Decors</figcaption>
       </figure>
     </div>
   </section>`;
@@ -217,11 +217,11 @@ function hero(root) {
 
 function frame(root, item, index) {
   return `<figure class="feature-frame" data-feature-frame>
-    ${photo(root, item.image)}
+    <button class="frame-open" type="button" data-photo-open aria-label="Enlarge photo: ${escape(item.title)}" disabled>${photo(root, item.image)}<span aria-hidden="true">⤢</span></button>
     <figcaption>
       <span class="frame-number" aria-hidden="true">0${index + 1} / 03</span>
       <div><strong>${item.title}</strong><p>${item.copy}</p></div>
-      <span class="image-credit">Illustrative image</span>
+      <span class="image-credit">${credit(item.image)}</span>
     </figcaption>
   </figure>`;
 }
@@ -232,9 +232,9 @@ function showcase(root) {
       <div class="feature-grid site-width">
         <div class="feature-copy">
           ${label('Featured project')}
-          <h2 id="feature-title">${masks(['A stage for', '<em>a milestone.</em>'])}</h2>
+          <h2 id="feature-title">${masks(['Among the', '<em>white blooms.</em>'])}</h2>
           <p class="project-name">${featured.name}</p>
-          <p class="feature-meta">Shillong <span aria-hidden="true">·</span> October 2021</p>
+          <p class="feature-meta">Shillong <span aria-hidden="true">·</span> Engagement décor</p>
           ${inlineLink(story(root, featured), 'Read the story')}
         </div>
         <div class="feature-frames">${featured.frames.map((item, index) => frame(root, item, index)).join('')}</div>
@@ -245,11 +245,15 @@ function showcase(root) {
 
 function introBridge() {
   return `<section class="intro-bridge" aria-label="Planning your occasion">
-    <p data-bridge-copy>Tell us where you’re gathering and what kind of day you have in mind. We’ll help work through the setting, the setup and what to serve.</p>
+    <p data-bridge-copy><span>Tell us where you’re gathering</span> <span>and what kind of day you have in mind.</span> <span>We’ll help work through the setting,</span> <span>the setup and what to serve.</span></p>
   </section>`;
 }
 
 function projectCard(root, project) {
+  if (!project.cover) return `<article class="project-card archive-note"><a href="${story(root, project)}">
+    <div class="project-meta">${escape(project.type)} · ${escape(project.place)}</div>
+    <div class="project-title"><h3>${escape(project.name)}</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
+  </a></article>`;
   return `<article class="project-card"><a href="${story(root, project)}">
     ${photo(root, project.cover, { motion: true })}
     <div class="project-meta"><span>${escape(project.type)} · ${escape(project.place.split(',')[0])}</span><span>${credit(project.cover)}</span></div>
@@ -258,15 +262,16 @@ function projectCard(root, project) {
 }
 
 function gallery(root, home = false) {
-  const cards = home ? projects.slice(1) : [...projects.slice(1), featured];
-  return `<section class="gallery site-width" aria-labelledby="gallery-heading">
+  const cards = home ? projects.filter(project => project.cover) : [...projects.filter(project => project.cover), ...projects.filter(project => !project.cover)];
+  return `<section class="gallery site-width"${home ? ' data-rail' : ''} aria-labelledby="gallery-heading">
     <div class="section-header">
       <div>${label(home ? 'Selected work' : 'Portfolio')}
         <h2 id="gallery-heading"${home ? ' data-chapter-heading' : ''}>${home ? masks(['Gatherings', '<em>worth remembering.</em>']) : 'The project <em>archive.</em>'}</h2>
       </div>
       ${home ? inlineLink(route(root, 'work'), 'View all work') : ''}
     </div>
-    <div class="project-grid">${cards.map(project => projectCard(root, project)).join('')}</div>
+    <div class="gallery-window"><div class="project-grid">${cards.map(project => projectCard(root, project)).join('')}</div></div>
+    ${home ? '<div class="rail-controls" hidden><button type="button" data-step="-1" aria-label="Previous project">←</button><span data-rail-count>1 / 3</span><button type="button" data-step="1" aria-label="Next project">→</button></div>' : ''}
   </section>`;
 }
 
@@ -276,11 +281,11 @@ function serviceList(root, home = false) {
       <div>${label(home ? 'Services' : 'Planning, décor and food')}<h2 id="services-heading"${home ? ' data-chapter-heading' : ''}>${home ? masks(['How we can <em>help.</em>']) : 'How we can <em>help.</em>'}</h2></div>
       ${home ? inlineLink(route(root, 'services'), 'Explore services') : ''}
     </div>
-    <div class="service-list">${services.map(service => `<article class="service-row" id="${service.id}">
-      <div class="service-media${service.companion ? ' has-inset' : ''}">
+    <div class="service-list">${services.map(service => `<article class="service-row${service.image ? '' : ' service-text'}" id="${service.id}">
+      ${service.image ? `<div class="service-media${service.companion ? ' has-inset' : ''}">
         <figure class="service-lead">${photo(root, service.image, { motion: true })}<figcaption class="image-credit">${credit(service.image)}</figcaption></figure>${service.companion ? `
         <figure class="service-inset">${photo(root, service.companion, { motion: true })}<figcaption class="image-credit">${credit(service.companion)}</figcaption></figure>` : ''}
-      </div>
+      </div>` : ''}
       <div class="service-copy">
         <h3 data-service-enter>${escape(service.name)}</h3>
         <p data-service-enter>${escape(service.copy)}</p>
@@ -293,7 +298,7 @@ function serviceList(root, home = false) {
 function about(root, home = false) {
   return `<section class="about-chapter" aria-labelledby="about-heading">
     <div class="about site-width">
-      <figure>${photo(root, 'studio', { motion: true })}<figcaption class="image-credit">Illustrative image</figcaption></figure>
+      <figure>${photo(root, 'engagement', { motion: true })}<figcaption class="image-credit">Pratik &amp; Shalini’s engagement · Pariat Decors</figcaption></figure>
       <div class="about-copy">
         ${label('Shillong · Since 1998')}
         <h2 id="about-heading" data-chapter-heading>${masks(['Rooted in', '<em>Shillong.</em>'])}</h2>
@@ -347,7 +352,7 @@ function storyPage(root, project) {
     ${pageIntro(escape(project.name), `${project.type} · ${project.place}`, project.intro,
       `<div class="story-links">${inlineLink(route(root, 'work'), 'All work')}${external(project.source, project.sourceLabel)}${project.secondSource ? external(project.secondSource, 'Convocation programme') : ''}</div>`)}
     <section class="story-visuals site-width" aria-label="Project preview images">
-      ${project.frames ? project.frames.map((item, index) => frame(root, item, index)).join('') : `<figure class="story-cover">${photo(root, project.cover, { priority: true })}<figcaption class="image-credit">${credit(project.cover)}</figcaption></figure>`}
+      ${project.frames ? project.frames.map((item, index) => frame(root, item, index)).join('') : project.cover ? `<figure class="story-cover">${photo(root, project.cover, { priority: true })}<figcaption class="image-credit">${credit(project.cover)}</figcaption></figure>` : ''}
       <dl class="story-facts"><div><dt>Setting</dt><dd>${escape(project.place)}</dd></div><div><dt>Pariat’s work</dt><dd>${escape(project.scope)}</dd></div>${project.date ? `<div><dt>Date</dt><dd>${project.date}</dd></div>` : ''}</dl>
     </section>
     <section class="story-next site-width" aria-label="Next project"><div>${label('Next project')}<h2>${escape(next.name)}</h2></div>${button(story(root, next), 'Read the story', 'button-outline')}</section>
@@ -367,5 +372,6 @@ for (const page of pages) {
   const root = '../'.repeat(page.file.split('/').length - 1) || './';
   const url = new URL(page.file, import.meta.url);
   await mkdir(new URL('./', url), { recursive: true });
-  await writeFile(url, layout({ ...page, root, content: page.render(root) }));
+  const html = layout({ ...page, root, content: page.render(root) });
+  await writeFile(url, html.replace(/[ \t]+$/gm, ''));
 }
