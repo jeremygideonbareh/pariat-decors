@@ -4,7 +4,7 @@ Static portfolio and inquiry site for Pariat Decors, Shillong. Open `index.html`
 
 Edit page templates, project details and media metadata in `build.mjs`. Run `node build.mjs` from this directory to regenerate the site. Styles and motion live in `assets/site.css` and `assets/site.js`. The generated pages use relative links so GitHub Pages can serve the site under its repository path.
 
-Home uses a self-contained CSS logo opening. Scroll motion follows the system preference by default. The Home motion control saves an override for this browser, and `?motion=on` opens the site with motion explicitly enabled.
+Home uses a self-contained CSS logo opening. The opening and scroll animation are on by default at the normal site URL. The Home motion control remembers a visitor’s choice to turn motion off. Turning it on again clears that choice.
 
 The published work includes real images from Pariat Decors and The Oak. The hero, convocation scene, service images, and studio image use labeled, generated illustrations. The header and opening animation use the logo from the Pariat Decors public profile. A larger PNG or an SVG from Pariat would improve the wordmark on high-density displays. [Pariat Decors on Instagram](https://www.instagram.com/pariatdecors/)
 

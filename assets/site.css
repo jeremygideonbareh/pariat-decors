@@ -401,10 +401,6 @@ h1 em, h2 em { color: var(--accent); font-weight: inherit; }
   transition: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="on"]) :where(*, *::before, *::after) { scroll-behavior: auto !important; transition: none !important; }
-}
-
 .has-motion :is(.page-intro h1, .work-intro h1, .contact-standalone h1) { animation: enter-page .38s ease-out both; }
 
 @keyframes enter-page {

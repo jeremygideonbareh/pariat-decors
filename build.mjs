@@ -142,16 +142,8 @@ function layout({ root, active, title, description, content }) {
   <script>
     (() => {
       const root = document.documentElement;
-      const requested = new URLSearchParams(location.search).get('motion');
-      let preference = requested === 'on' || requested === 'off' ? requested : null;
-      try {
-        if (preference) localStorage.setItem('pariat.motion', preference);
-        else preference = localStorage.getItem('pariat.motion');
-      } catch {}
-      if (preference === 'on' || preference === 'off') root.dataset.motionPreference = preference;
-      const enabled = root.dataset.motionPreference
-        ? root.dataset.motionPreference === 'on'
-        : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let enabled = true;
+      try { enabled = localStorage.getItem('pariat.motion') !== 'off'; } catch {}
       root.dataset.motion = enabled ? 'on' : 'off';
       if (${active === 'home'} && enabled && !location.hash && (history.state?.pariatScrollY ?? 0) < 12) {
         root.dataset.opening = String(performance.now());

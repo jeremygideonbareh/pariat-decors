@@ -38,7 +38,6 @@
   gsap.ticker.lagSmoothing(0);
   const media = gsap.matchMedia();
   const root = document.documentElement;
-  const systemReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motionControl = document.querySelector('.motion-control');
   const navigation = performance.getEntriesByType('navigation')[0]?.type;
   const savedScroll = history.state?.pariatScrollY;
@@ -65,19 +64,11 @@
   updateMotionControl();
   motionControl?.addEventListener('click', () => {
     const enabled = root.dataset.motion !== 'on';
-    const preference = enabled ? 'on' : 'off';
-    root.dataset.motionPreference = preference;
-    try { localStorage.setItem('pariat.motion', preference); } catch {}
-    const url = new URL(location.href);
-    if (url.searchParams.has('motion')) {
-      url.searchParams.delete('motion');
-      history.replaceState(history.state, '', url);
-    }
+    try {
+      if (enabled) localStorage.removeItem('pariat.motion');
+      else localStorage.setItem('pariat.motion', 'off');
+    } catch {}
     setMotion(enabled);
-  }, { signal });
-
-  systemReducedMotion.addEventListener('change', event => {
-    if (!root.dataset.motionPreference) setMotion(!event.matches);
   }, { signal });
 
   function animateHeroScroll(hero, conditions) {
