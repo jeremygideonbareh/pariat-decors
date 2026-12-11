@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
-const versionedAssets = await Promise.all(['site.css', 'site.js'].map(async file => {
+const versionedAssets = await Promise.all(['site.css', 'site.js', 'planning.js'].map(async file => {
   const contents = await readFile(new URL(`./assets/${file}`, import.meta.url));
   const version = createHash('sha256').update(contents).digest('hex').slice(0, 12);
   return `assets/${file}?v=${version}`;
 }));
-const [stylesheet, siteScript] = versionedAssets;
+const [stylesheet, siteScript, planningScript] = versionedAssets;
 const openingLogo = await readFile(new URL('./assets/media/pariat-decors-logo.svg', import.meta.url), 'utf8');
 
 const phone = { label: '+91 98630 22551', href: 'tel:+919863022551' };
@@ -159,6 +159,7 @@ function layout({ root, active, title, description, content }) {
   <script defer src="${root}assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="${root}assets/vendor/lenis.min.js"></script>
   <script defer src="${root}${siteScript}"></script>
+  ${active === 'work' || active === 'inquiry' ? `<script defer src="${root}${planningScript}"></script>` : ''}
 </head>
 <body id="top">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -245,22 +246,25 @@ function showcase(root) {
   </section>`;
 }
 
-function introBridge() {
+function introBridge(root) {
   return `<section class="intro-bridge" aria-label="Planning your occasion">
     <p data-bridge-copy><span>Tell us where you’re gathering</span> <span>and what kind of day you have in mind.</span> <span>We’ll help work through the setting,</span> <span>the setup and what to serve.</span></p>
+    <nav class="photo-ribbon" aria-label="Explore photographed projects">${projects.filter(project => project.cover).map(project =>
+      `<a href="${story(root, project)}">${photo(root, project.cover)}<span>${escape(project.name)} ${arrow}</span></a>`).join('')}</nav>
   </section>`;
 }
 
-function projectCard(root, project) {
-  if (!project.cover) return `<article class="project-card archive-note"><a href="${story(root, project)}">
-    <div class="project-meta">${escape(project.type)} · ${escape(project.place)}</div>
+function saveButton(project) {
+  return `<button type="button" data-save-project="${project.slug}" data-name="${escape(project.name)}" aria-pressed="false" hidden>Save project</button>`;
+}
+
+function projectCard(root, project, home) {
+  const category = project.type === 'Wedding décor' ? 'wedding' : project.type === 'Institutional event' ? 'institutional' : 'engagement';
+  return `<article class="project-card${project.cover ? '' : ' archive-note'}" data-category="${category}" data-project="${project.slug}"><a href="${story(root, project)}">
+    ${project.cover ? photo(root, project.cover, { motion: true }) : ''}
+    <div class="project-meta"><span>${escape(project.type)} · ${escape(project.place.split(',')[0])}</span>${project.cover ? `<span>${credit(project.cover)}</span>` : ''}</div>
     <div class="project-title"><h3>${escape(project.name)}</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
-  </a></article>`;
-  return `<article class="project-card"><a href="${story(root, project)}">
-    ${photo(root, project.cover, { motion: true })}
-    <div class="project-meta"><span>${escape(project.type)} · ${escape(project.place.split(',')[0])}</span><span>${credit(project.cover)}</span></div>
-    <div class="project-title"><h3>${escape(project.name)}</h3><span class="round-arrow" aria-hidden="true">↗</span></div>
-  </a></article>`;
+  </a>${home ? '' : saveButton(project)}</article>`;
 }
 
 function gallery(root, home = false) {
@@ -272,7 +276,12 @@ function gallery(root, home = false) {
       </div>
       ${home ? inlineLink(route(root, 'work'), 'View all work') : '<div class="archive-views" role="group" aria-label="Project layout" hidden><button aria-pressed="true" data-view="grid">Gallery</button><button aria-pressed="false" data-view="index">Index</button></div>'}
     </div>
-    <div class="gallery-window"><div class="project-grid">${cards.map(project => projectCard(root, project)).join('')}</div></div>
+    ${home ? '' : `<div class="archive-tools" hidden><label>Search projects<input type="search" placeholder="Name, location or occasion" data-project-search></label>
+      <label><span id="archive-type">Occasion</span><select aria-labelledby="archive-type" data-project-type><option value="">All occasions</option><option value="wedding">Weddings</option><option value="engagement">Engagements</option><option value="institutional">Institutional events</option></select></label>
+      <label class="saved-filter"><input type="checkbox" data-saved-filter> Saved only</label>
+      <button type="button" data-reset-search>Reset filters</button><p role="status" data-result-count></p></div>`}
+    <div class="gallery-window"><div class="project-grid">${cards.map(project => projectCard(root, project, home)).join('')}</div></div>
+    ${home ? '' : inlineLink(route(root, 'inquiry') + '#event-brief', 'Plan with saved projects')}
     ${home ? '<div class="rail-controls" hidden><button type="button" data-step="-1" aria-label="Previous project">←</button><span data-rail-count>1 / 3</span><button type="button" data-step="1" aria-label="Next project">→</button></div>' : ''}
   </section>`;
 }
@@ -314,14 +323,17 @@ function decorEdit(root) {
 }
 
 function inquiryBuilder() {
-  return `<section class="brief site-width" hidden aria-labelledby="brief-title"><div><h2 id="brief-title">Build your <em>inquiry.</em></h2>
+  return `<section class="brief site-width" id="event-brief" hidden aria-labelledby="brief-title"><div><h2 id="brief-title">Build your <em>inquiry.</em></h2>
     <p>Choose the details you know, then copy your message for Pariat.</p></div>
     <form class="brief-form"><label><span id="occasion-label">Occasion</span><select name="occasion" aria-labelledby="occasion-label"><option value="">Select an occasion</option><option>Wedding</option><option>Engagement</option><option>Institutional event</option><option>Other celebration</option></select></label>
     <label><span id="service-label">Service</span><select name="service" aria-labelledby="service-label"><option value="">Choose a service</option>${services.map(service => `<option value="${service.id}">${escape(service.name)}</option>`).join('')}</select></label>
     <label>Venue or town<input name="place" placeholder="e.g. Shillong" maxlength="120"></label>
     <label>Approximate guests<input type="number" name="guests" min="1" step="1" placeholder="Guest count"></label>
+    <label>Preferred date<input type="date" name="eventDate"></label>
+    <label>Other details<input name="notes" maxlength="600" placeholder="Venue access, colours or dietary needs"></label>
+    <fieldset class="brief-projects" hidden><legend>Include saved projects</legend>${projects.map(project => `<label hidden><input type="checkbox" name="inspiration" value="${project.slug}" data-name="${escape(project.name)}"> ${escape(project.name)}</label>`).join('')}</fieldset>
     <label class="brief-message">Your message<textarea name="message" rows="4" readonly></textarea></label>
-    <button class="button" type="submit">Copy inquiry</button><span role="status"></span></form></section>`;
+    <div class="brief-actions"><button class="button" type="submit">Copy inquiry</button><button type="button" data-save-draft>Save draft on device</button><button type="button" data-forget-draft hidden>Delete saved draft</button><button type="button" data-download-brief>Download text</button></div><span role="status"></span></form></section>`;
 }
 
 function about(root, home = false) {
@@ -379,7 +391,8 @@ function storyPage(root, project) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   return `<article class="story">
     ${pageIntro(escape(project.name), `${project.type} · ${project.place}`, project.intro,
-      `<div class="story-links">${inlineLink(route(root, 'work'), 'All work')}${external(project.source, project.sourceLabel)}${project.secondSource ? external(project.secondSource, 'Convocation programme') : ''}</div>`)}
+      `<div class="story-links">${inlineLink(route(root, 'work'), 'All work')}${external(project.source, project.sourceLabel)}${project.secondSource ? external(project.secondSource, 'Convocation programme') : ''}</div>
+      <div class="project-actions">${saveButton(project)}<button type="button" data-share-project="https://jeremygideonbareh.github.io/pariat-decors/work/${project.slug}/" hidden>Copy project link</button><p role="status"></p></div>`)}
     <section class="story-visuals site-width" aria-label="Project preview images">
       ${project.frames ? project.frames.map((item, index) => frame(root, item, index)).join('') : project.cover ? `<figure class="story-cover">${photo(root, project.cover, { priority: true })}<figcaption class="image-credit">${credit(project.cover)}</figcaption></figure>` : ''}
       <dl class="story-facts"><div><dt>Setting</dt><dd>${escape(project.place)}</dd></div><div><dt>Pariat’s work</dt><dd>${escape(project.scope)}</dd></div>${project.date ? `<div><dt>Date</dt><dd>${project.date}</dd></div>` : ''}</dl>
@@ -389,7 +402,7 @@ function storyPage(root, project) {
 }
 
 const pages = [
-  { file: 'index.html', active: 'home', title: 'Pariat Decors — Event Planning & Décor, Shillong', description: 'Explore Pariat Decors’ work and enquire about event planning, pandal and décor, or catering in Shillong.', render: root => hero(root) + introBridge() + showcase(root) + gallery(root, true) + serviceList(root, true) + decorEdit(root) + about(root, true) + contact(root) },
+  { file: 'index.html', active: 'home', title: 'Pariat Decors — Event Planning & Décor, Shillong', description: 'Explore Pariat Decors’ work and enquire about event planning, pandal and décor, or catering in Shillong.', render: root => hero(root) + introBridge(root) + showcase(root) + gallery(root, true) + serviceList(root, true) + decorEdit(root) + about(root, true) + contact(root) },
   { file: 'work/index.html', active: 'work', title: 'Selected Work — Pariat Decors', description: 'See events and project stories from Pariat Decors.', render: root => workIntro(root) + gallery(root) + contact(root) },
   { file: 'services/index.html', active: 'services', title: 'Services — Pariat Decors', description: 'Event planning, pandal and décor, and catering for celebrations in Shillong.', render: root => pageIntro('Services for <em>your occasion.</em>', 'Pariat Decors', 'Explore event planning, pandal and décor, and catering. Get in touch about the parts of your event you’d like help with.', `<nav class="section-links" aria-label="On this page">${services.map(service => inlineLink(`#${service.id}`, service.name)).join('')}</nav>`) + serviceList(root) + contact(root) },
   { file: 'about/index.html', active: 'about', title: 'About — Pariat Decors', description: 'About Pariat Decors, based in Shillong since 1998.', render: root => pageIntro('About <em>Pariat Decors.</em>', 'Our studio', 'Event planning, pandal and décor, and catering in Shillong, Meghalaya.') + about(root) + contact(root) },

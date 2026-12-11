@@ -49,7 +49,11 @@
     const plates = [...edit.querySelectorAll('.edit-plate')];
     const controls = edit.querySelector('.edit-controls');
     const picks = [...controls.querySelectorAll('button')];
+    const deck = edit.querySelector('.edit-deck');
+    let current = 0;
+    let touchStart;
     function selectPlate(index) {
+      current = index;
       plates.forEach((plate, i) => {
         plate.dataset.depth = (i - index + plates.length) % plates.length;
         plate.inert = i !== index;
@@ -57,6 +61,36 @@
       });
     }
     picks.forEach((button, i) => button.addEventListener('click', () => selectPlate(i)));
+    function turn(direction) {
+      selectPlate((current + direction + plates.length) % plates.length);
+    }
+    controls.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      turn(event.key === 'ArrowRight' ? 1 : -1);
+      picks[current].focus();
+    });
+    deck.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'mouse' && !event.target.closest('a')) {
+        touchStart = {x: event.clientX, y: event.clientY};
+      }
+    });
+    deck.addEventListener('pointerup', event => {
+      if (!touchStart) return;
+      const dx = event.clientX - touchStart.x;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(event.clientY - touchStart.y) * 1.3) turn(dx < 0 ? 1 : -1);
+      touchStart = null;
+    });
+    deck.addEventListener('pointercancel', () => { touchStart = null; });
+    deck.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !motionOn()) return;
+      const rect = deck.getBoundingClientRect();
+      deck.style.setProperty('--look-x', (0.5 - (event.clientX - rect.left) / rect.width) * 6 + '%');
+      deck.style.setProperty('--look-y', (0.5 - (event.clientY - rect.top) / rect.height) * 6 + '%');
+    });
+    deck.addEventListener('pointerleave', () => {
+      deck.style.removeProperty('--look-x'); deck.style.removeProperty('--look-y');
+    });
     edit.classList.add('edit-ready');
     controls.hidden = false;
     selectPlate(0);
@@ -95,8 +129,13 @@
       const parts = ['Hello Pariat Decors, I’m planning ' + (occasions[occasion.value] || 'an event')];
       if (place.value.trim()) parts.push('in ' + place.value.trim());
       if (guests.value && guests.validity.valid) parts.push('for around ' + guests.value + ' guests');
+      const day = form.elements.eventDate.value;
+      if (day) parts.push('on ' + new Intl.DateTimeFormat('en-IN', {dateStyle: 'long'}).format(new Date(day + 'T12:00:00')));
       const topic = service.value ? service.selectedOptions[0].text.toLowerCase() : 'your services';
-      message.value = parts.join(' ') + '. Could we discuss ' + topic + '?';
+      const saved = [...form.querySelectorAll('[name=inspiration]:checked')].map(input => input.dataset.name);
+      const details = form.elements.notes.value.trim();
+      message.value = [parts.join(' ') + '. Could we discuss ' + topic + '?',
+        saved.length ? 'Projects I liked: ' + saved.join(', ') + '.' : '', details].filter(Boolean).join('\n\n');
       form.querySelector('[role="status"]').textContent = '';
     }
     updateBrief();
@@ -436,6 +475,17 @@
 
     const gallery = document.querySelector('[data-rail]');
     const resetGallery = gallery ? animateGallery(gallery, conditions.desktop, lenis) : null;
+    const ribbon = document.querySelector('.photo-ribbon');
+    if (ribbon) {
+      const track = gsap.timeline({defaults: {ease: 'none', duration: 1},
+        scrollTrigger: {id: 'photo-ribbon', trigger: ribbon, start: 'top bottom', end: 'bottom top', scrub: true}});
+      track.fromTo(ribbon, {xPercent: compact ? 6 : 11}, {xPercent: compact ? -6 : -11}, 0);
+      [...ribbon.children].forEach((link, index) => {
+        const direction = index % 2 ? -1 : 1;
+        track.fromTo(link, {y: direction * (compact ? 18 : 45), rotation: direction * 6},
+          {y: -direction * (compact ? 18 : 45), rotation: -direction * 3}, 0);
+      });
+    }
     gsap.fromTo('.reading-progress', {scaleX: 0}, {scaleX: 1, ease: 'none',
       scrollTrigger: {id: 'reading-progress', start: 0, end: 'max', scrub: true}});
 
@@ -457,6 +507,8 @@
     }
     const contact = document.querySelector('.contact:not(.contact-standalone)');
     if (contact) {
+      gsap.fromTo(contact, {'--curtain': '0%'}, {'--curtain': '101%', ease: 'power1.inOut',
+        scrollTrigger: {id: 'contact-curtain', trigger: contact, start: 'top 97%', end: 'clamp(top 64%)', scrub: true}});
       gsap.from(contact.querySelectorAll('.contact-heading, .contact-option'), {
         y: compact ? 32 : 72, opacity: 0.45, stagger: 0.16, ease: 'none',
         scrollTrigger: {id: 'contact-rise', trigger: contact, start: 'top 94%', end: 'top 35%', scrub: true}
@@ -496,6 +548,11 @@
       });
 
       const inset = row.querySelector('.service-inset');
+      const lead = row.querySelector('.service-lead');
+      if (lead) gsap.fromTo(lead, {xPercent: index % 2 ? 9 : -9, rotation: index % 2 ? 4 : -4}, {
+        xPercent: 0, rotation: 0, ease: 'power1.out',
+        scrollTrigger: {trigger: row, start: 'top 94%', end: 'center 52%', scrub: true}
+      });
       if (inset) {
         gsap.fromTo(inset, { y: compact ? 21 : 65 }, {
           y: compact ? -12 : -36,

@@ -533,3 +533,43 @@ html:has(.viewer[open]) { overflow: hidden; }
 .feature-strip .crop { height: 46px; }
 .feature-strip button:hover, .feature-strip button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .is-pinned .feature-strip::after { content: ""; position: absolute; height: 2px; background: var(--light); width: calc((100% - 14px) / 3); bottom: 0; left: calc(var(--film-progress,0) * (66.6667% + 4.667px)); }
+.intro-bridge { overflow: clip; }
+.photo-ribbon { display: grid; width: min(90%,1090px); grid-template-columns: .87fr 1.32fr .92fr; align-items: center; gap: clamp(12px,3vw,48px); margin-top: clamp(48px,7vw,104px); text-align: left; }
+.photo-ribbon a { display: block; min-width: 0; transform-origin: center; }
+.photo-ribbon .crop { aspect-ratio: .91; }
+.photo-ribbon a:nth-child(2) .crop { aspect-ratio: 1.22; }
+.photo-ribbon img[src*=lamsuk] { object-position: 50% 65%; }
+.photo-ribbon a > span { display: block; padding-top: 8px; font: 500 clamp(15px,1.9vw,30px)/1.05 var(--serif); }
+.photo-ribbon .arrow { color: var(--accent); font-size: .75em; }
+.archive-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 0 0 32px; border-block: 1px solid var(--line); padding: 20px 0; }
+.archive-tools label { display: grid; gap: 5px; color: var(--muted); font-size: 13px; }
+.archive-tools input[type=search], .archive-tools select, .project-actions input { width: 100%; min-height: 44px; padding: 8px 12px; background: white; color: var(--ink); border: 1px solid var(--line); font: inherit; }
+.archive-tools .saved-filter, .brief-projects label { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+.archive-tools button, [data-save-project], [data-share-project], .brief-actions button:not(.button) { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 25px; background: white; color: var(--ink); font: 600 13px var(--sans); cursor: pointer; }
+[data-save-project][aria-pressed=true] { color: var(--accent); border-color: currentColor; }
+.project-card > [data-save-project] { margin-top: 10px; }
+.archive-tools p, .project-actions p { color: var(--muted); font-size: 13px; align-self: center; }
+.archive-tools p { flex-basis: 100%; }
+.gallery:not([data-rail]) > .text-link { margin-top: 32px; }
+.project-actions, .brief-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.brief-actions, .brief-projects, .brief-form [role=status] { grid-column: 1 / -1; }
+.brief-projects { border: 1px solid var(--line); padding: 10px 14px; margin: 0; min-width: 0; }
+.brief-projects legend { font-size: 13px; font-weight: 600; }
+.brief-projects input { width: auto; }
+.archive-tools[hidden], .project-card[hidden], .brief-projects[hidden], .brief-projects label[hidden], .brief-actions button[hidden] { display: none; }
+@media(max-width:700px) {
+  .photo-ribbon { width: 100%; gap: 10px; }
+  .photo-ribbon .crop { aspect-ratio: .64; }
+  .photo-ribbon a:nth-child(2) .crop { aspect-ratio: .84; }
+  .archive-tools label:has(input[type=search]) { width: 100%; }
+}
+.edit-ready .edit-deck { touch-action: pan-y pinch-zoom; }
+@media (hover:hover) and (pointer:fine) {
+  [data-motion=on] .edit-ready .edit-plate[data-depth="0"] img { transition: transform .24s ease-out; }
+  [data-motion=on] .edit-ready .edit-deck:hover .edit-plate[data-depth="0"] img { transform: scale(1.09) translate(var(--look-x,0%),var(--look-y,0%)); }
+}
+.contact:not(.contact-standalone) { position: relative; overflow: clip; }
+.has-motion .contact:not(.contact-standalone)::before, .has-motion .contact:not(.contact-standalone)::after { content: ""; position: absolute; inset: 0 50% 0 0; z-index: 1; pointer-events: none; background: var(--paper); transform: translateX(calc(-1 * var(--curtain,101%))); }
+.has-motion .contact:not(.contact-standalone)::after { inset: 0 0 0 50%; transform: translateX(var(--curtain,101%)); }
+.has-motion .about-chapter + .contact::before, .has-motion .about-chapter + .contact::after { background: var(--accent); }
+.has-motion .contact:focus-within::before, .has-motion .contact:focus-within::after { visibility: hidden; }

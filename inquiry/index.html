@@ -20,12 +20,13 @@
   </script>
   <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="../assets/site.css?v=dffbcbb24675">
+  <link rel="stylesheet" href="../assets/site.css?v=c9bfade19ae4">
   <link rel="stylesheet" href="../assets/vendor/lenis.css">
   <script defer src="../assets/vendor/gsap.min.js"></script>
   <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="../assets/vendor/lenis.min.js"></script>
-  <script defer src="../assets/site.js?v=b14108dc6e7f"></script>
+  <script defer src="../assets/site.js?v=203fb765c55a"></script>
+  <script defer src="../assets/planning.js?v=96d7dc762082"></script>
 </head>
 <body id="top">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -53,14 +54,17 @@
       <a class="contact-option" href="https://www.instagram.com/pariatdecors/" target="_blank" rel="noopener"><span><small>Message on Instagram</small><strong>@pariatdecors</strong></span><span class="round-arrow" aria-hidden="true">↗</span></a>
 
     </div>
-  </div></section><section class="brief site-width" hidden aria-labelledby="brief-title"><div><h2 id="brief-title">Build your <em>inquiry.</em></h2>
+  </div></section><section class="brief site-width" id="event-brief" hidden aria-labelledby="brief-title"><div><h2 id="brief-title">Build your <em>inquiry.</em></h2>
     <p>Choose the details you know, then copy your message for Pariat.</p></div>
     <form class="brief-form"><label><span id="occasion-label">Occasion</span><select name="occasion" aria-labelledby="occasion-label"><option value="">Select an occasion</option><option>Wedding</option><option>Engagement</option><option>Institutional event</option><option>Other celebration</option></select></label>
     <label><span id="service-label">Service</span><select name="service" aria-labelledby="service-label"><option value="">Choose a service</option><option value="planning">Event Planning</option><option value="decor">Pandal &amp; Décor</option><option value="catering">Catering</option></select></label>
     <label>Venue or town<input name="place" placeholder="e.g. Shillong" maxlength="120"></label>
     <label>Approximate guests<input type="number" name="guests" min="1" step="1" placeholder="Guest count"></label>
+    <label>Preferred date<input type="date" name="eventDate"></label>
+    <label>Other details<input name="notes" maxlength="600" placeholder="Venue access, colours or dietary needs"></label>
+    <fieldset class="brief-projects" hidden><legend>Include saved projects</legend><label hidden><input type="checkbox" name="inspiration" value="nit-meghalaya-convocation" data-name="NIT Meghalaya’s 8th Convocation"> NIT Meghalaya’s 8th Convocation</label><label hidden><input type="checkbox" name="inspiration" value="lamsuk-and-dawanmi" data-name="Lamsuk &amp; Dawanmi"> Lamsuk &amp; Dawanmi</label><label hidden><input type="checkbox" name="inspiration" value="wedding-at-the-oak" data-name="A Wedding at The Oak"> A Wedding at The Oak</label><label hidden><input type="checkbox" name="inspiration" value="pratik-and-shalini" data-name="Pratik &amp; Shalini"> Pratik &amp; Shalini</label><label hidden><input type="checkbox" name="inspiration" value="engagement-florals" data-name="An engagement in bloom"> An engagement in bloom</label></fieldset>
     <label class="brief-message">Your message<textarea name="message" rows="4" readonly></textarea></label>
-    <button class="button" type="submit">Copy inquiry</button><span role="status"></span></form></section><section class="inquiry-details site-width"><div><p class="eyebrow"><span aria-hidden="true"></span>Before you enquire</p><h2>What to <em>share.</em></h2></div><ul><li>The occasion and your preferred date</li><li>The venue or location you have in mind</li><li>Your approximate guest count</li><li>The services you’d like help with</li></ul></section></main>
+    <div class="brief-actions"><button class="button" type="submit">Copy inquiry</button><button type="button" data-save-draft>Save draft on device</button><button type="button" data-forget-draft hidden>Delete saved draft</button><button type="button" data-download-brief>Download text</button></div><span role="status"></span></form></section><section class="inquiry-details site-width"><div><p class="eyebrow"><span aria-hidden="true"></span>Before you enquire</p><h2>What to <em>share.</em></h2></div><ul><li>The occasion and your preferred date</li><li>The venue or location you have in mind</li><li>Your approximate guest count</li><li>The services you’d like help with</li></ul></section></main>
   <footer class="footer"><div class="site-width">
     <div class="footer-main">
       <a class="wordmark" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/media/pariat-decors-logo.svg" width="150" height="54" alt=""></a>
