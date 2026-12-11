@@ -119,14 +119,14 @@ function header(root, active) {
   </header>`;
 }
 
-function footer(root) {
+function footer(root, active) {
   return `<footer class="footer"><div class="site-width">
     <div class="footer-main">
       ${wordmark(root)}
       <p>Event planning, pandal & décor, and catering<br>Shillong, Meghalaya</p>
       <nav aria-label="Footer navigation">${nav(root, '')}<a href="${route(root, 'inquiry')}">Inquiry</a></nav>
     </div>
-    <div class="footer-end"><span>© Pariat Decors</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    <div class="footer-end"><span>© Pariat Decors</span>${active === 'home' ? '' : '<button class="motion-control" aria-label="Motion" aria-pressed="false" hidden>Motion <strong>off</strong></button>'}<a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
   </div></footer>`;
 }
 
@@ -161,13 +161,14 @@ function layout({ root, active, title, description, content }) {
   <script defer src="${root}${siteScript}"></script>
 </head>
 <body id="top">
+  <div class="reading-progress" aria-hidden="true"></div>
   ${active === 'home' ? `<div class="opening-mark" aria-hidden="true" hidden>
     <div class="opening-signature">${openingLogo}</div>
   </div>` : ''}
   <a class="skip-link" href="#main">Skip to content</a>
   ${header(root, active)}
   <main id="main" tabindex="-1">${content}</main>
-  ${footer(root)}
+  ${footer(root, active)}
 </body>
 </html>`;
 }
@@ -236,6 +237,7 @@ function showcase(root) {
           <p class="project-name">${featured.name}</p>
           <p class="feature-meta">Shillong <span aria-hidden="true">·</span> Engagement décor</p>
           ${inlineLink(story(root, featured), 'Read the story')}
+          <div class="feature-strip" role="group" aria-label="Jump to a featured photograph" hidden>${featured.frames.map(item => `<button type="button" aria-label="Show ${escape(item.title.toLowerCase())}">${photo(root, item.image)}</button>`).join('')}</div>
         </div>
         <div class="feature-frames">${featured.frames.map((item, index) => frame(root, item, index)).join('')}</div>
       </div>
@@ -268,7 +270,7 @@ function gallery(root, home = false) {
       <div>${label(home ? 'Selected work' : 'Portfolio')}
         <h2 id="gallery-heading"${home ? ' data-chapter-heading' : ''}>${home ? masks(['Gatherings', '<em>worth remembering.</em>']) : 'The project <em>archive.</em>'}</h2>
       </div>
-      ${home ? inlineLink(route(root, 'work'), 'View all work') : ''}
+      ${home ? inlineLink(route(root, 'work'), 'View all work') : '<div class="archive-views" role="group" aria-label="Project layout" hidden><button aria-pressed="true" data-view="grid">Gallery</button><button aria-pressed="false" data-view="index">Index</button></div>'}
     </div>
     <div class="gallery-window"><div class="project-grid">${cards.map(project => projectCard(root, project)).join('')}</div></div>
     ${home ? '<div class="rail-controls" hidden><button type="button" data-step="-1" aria-label="Previous project">←</button><span data-rail-count>1 / 3</span><button type="button" data-step="1" aria-label="Next project">→</button></div>' : ''}
@@ -287,12 +289,39 @@ function serviceList(root, home = false) {
         <figure class="service-inset">${photo(root, service.companion, { motion: true })}<figcaption class="image-credit">${credit(service.companion)}</figcaption></figure>` : ''}
       </div>` : ''}
       <div class="service-copy">
-        <h3 data-service-enter>${escape(service.name)}</h3>
+        <h3 data-service-enter aria-label="${escape(service.name)}">${service.name.split(' ').map(word => `<span class="service-word" aria-hidden="true">${escape(word)}</span>`).join(' ')}</h3>
         <p data-service-enter>${escape(service.copy)}</p>
         ${inlineLink(`${route(root, 'inquiry')}?service=${service.id}`, `Enquire about ${service.name.toLowerCase()}`)}
       </div>
     </article>`).join('')}</div>
   </div></section>`;
+}
+
+function decorEdit(root) {
+  const details = [
+    { image: 'floral', title: 'Florals', caption: 'Blush roses and ivory draping', project: 'engagement-florals' },
+    { image: 'jowai', title: 'Signage', caption: 'A wedding welcome in Jowai', project: 'lamsuk-and-dawanmi' },
+    { image: 'reception', title: 'Tables', caption: 'Lace and white blooms for Pratik & Shalini', project: featured.slug }
+  ];
+  return `<section class="decor-edit" aria-labelledby="edit-title"><div class="edit-layout site-width">
+    <div class="edit-intro"><h2 id="edit-title">The décor <em>edit.</em></h2>
+      <div class="edit-controls" role="group" aria-label="Choose a décor detail" hidden>${details.map((item, i) => `<button type="button" aria-controls="edit-plate-${i}" aria-pressed="${i === 0}">${item.title}</button>`).join('')}</div>
+    </div>
+    <div class="edit-deck">${details.map((item, i) => `<figure class="edit-plate" id="edit-plate-${i}" data-depth="${i}">
+      ${photo(root, item.image)}<figcaption><span>${escape(item.caption)}</span>${inlineLink(story(root, projects.find(project => project.slug === item.project)), 'View project')}</figcaption>
+    </figure>`).join('')}</div>
+  </div></section>`;
+}
+
+function inquiryBuilder() {
+  return `<section class="brief site-width" hidden aria-labelledby="brief-title"><div><h2 id="brief-title">Build your <em>inquiry.</em></h2>
+    <p>Choose the details you know, then copy your message for Pariat.</p></div>
+    <form class="brief-form"><label><span id="occasion-label">Occasion</span><select name="occasion" aria-labelledby="occasion-label"><option value="">Select an occasion</option><option>Wedding</option><option>Engagement</option><option>Institutional event</option><option>Other celebration</option></select></label>
+    <label><span id="service-label">Service</span><select name="service" aria-labelledby="service-label"><option value="">Choose a service</option>${services.map(service => `<option value="${service.id}">${escape(service.name)}</option>`).join('')}</select></label>
+    <label>Venue or town<input name="place" placeholder="e.g. Shillong" maxlength="120"></label>
+    <label>Approximate guests<input type="number" name="guests" min="1" step="1" placeholder="Guest count"></label>
+    <label class="brief-message">Your message<textarea name="message" rows="4" readonly></textarea></label>
+    <button class="button" type="submit">Copy inquiry</button><span role="status"></span></form></section>`;
 }
 
 function about(root, home = false) {
@@ -360,11 +389,11 @@ function storyPage(root, project) {
 }
 
 const pages = [
-  { file: 'index.html', active: 'home', title: 'Pariat Decors — Event Planning & Décor, Shillong', description: 'Explore Pariat Decors’ work and enquire about event planning, pandal and décor, or catering in Shillong.', render: root => hero(root) + introBridge() + showcase(root) + gallery(root, true) + serviceList(root, true) + about(root, true) + contact(root) },
+  { file: 'index.html', active: 'home', title: 'Pariat Decors — Event Planning & Décor, Shillong', description: 'Explore Pariat Decors’ work and enquire about event planning, pandal and décor, or catering in Shillong.', render: root => hero(root) + introBridge() + showcase(root) + gallery(root, true) + serviceList(root, true) + decorEdit(root) + about(root, true) + contact(root) },
   { file: 'work/index.html', active: 'work', title: 'Selected Work — Pariat Decors', description: 'See events and project stories from Pariat Decors.', render: root => workIntro(root) + gallery(root) + contact(root) },
   { file: 'services/index.html', active: 'services', title: 'Services — Pariat Decors', description: 'Event planning, pandal and décor, and catering for celebrations in Shillong.', render: root => pageIntro('Services for <em>your occasion.</em>', 'Pariat Decors', 'Explore event planning, pandal and décor, and catering. Get in touch about the parts of your event you’d like help with.', `<nav class="section-links" aria-label="On this page">${services.map(service => inlineLink(`#${service.id}`, service.name)).join('')}</nav>`) + serviceList(root) + contact(root) },
   { file: 'about/index.html', active: 'about', title: 'About — Pariat Decors', description: 'About Pariat Decors, based in Shillong since 1998.', render: root => pageIntro('About <em>Pariat Decors.</em>', 'Our studio', 'Event planning, pandal and décor, and catering in Shillong, Meghalaya.') + about(root) + contact(root) },
-  { file: 'inquiry/index.html', active: 'inquiry', title: 'Inquiry — Pariat Decors', description: 'Call Pariat Decors or message @pariatdecors about your event.', render: root => contact(root, true) + `<section class="inquiry-details site-width"><div>${label('Before you enquire')}<h2>What to <em>share.</em></h2></div><ul><li>The occasion and your preferred date</li><li>The venue or location you have in mind</li><li>Your approximate guest count</li><li>The services you’d like help with</li></ul></section>` },
+  { file: 'inquiry/index.html', active: 'inquiry', title: 'Inquiry — Pariat Decors', description: 'Call Pariat Decors or message @pariatdecors about your event.', render: root => contact(root, true) + inquiryBuilder() + `<section class="inquiry-details site-width"><div>${label('Before you enquire')}<h2>What to <em>share.</em></h2></div><ul><li>The occasion and your preferred date</li><li>The venue or location you have in mind</li><li>Your approximate guest count</li><li>The services you’d like help with</li></ul></section>` },
   ...projects.map(project => ({ file: `work/${project.slug}/index.html`, active: 'work', title: `${project.name} — Pariat Decors`, description: project.intro, render: root => storyPage(root, project) }))
 ];
 

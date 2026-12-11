@@ -20,14 +20,15 @@
   </script>
   <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/media/pariat-decors-logo.svg" as="image">
-  <link rel="stylesheet" href="./assets/site.css?v=c30f4682310a">
+  <link rel="stylesheet" href="./assets/site.css?v=dffbcbb24675">
   <link rel="stylesheet" href="./assets/vendor/lenis.css">
   <script defer src="./assets/vendor/gsap.min.js"></script>
   <script defer src="./assets/vendor/ScrollTrigger.min.js"></script>
   <script defer src="./assets/vendor/lenis.min.js"></script>
-  <script defer src="./assets/site.js?v=aacc0aa8cd67"></script>
+  <script defer src="./assets/site.js?v=b14108dc6e7f"></script>
 </head>
 <body id="top">
+  <div class="reading-progress" aria-hidden="true"></div>
   <div class="opening-mark" aria-hidden="true" hidden>
     <div class="opening-signature"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 8 908 291" role="img" aria-label="Pariat Decors">
   <title>Pariat Decors</title>
@@ -109,6 +110,7 @@
           <p class="project-name">Pratik & Shalini</p>
           <p class="feature-meta">Shillong <span aria-hidden="true">·</span> Engagement décor</p>
           <a class="text-link" href="./work/pratik-and-shalini/index.html">Read the story <span class="arrow" aria-hidden="true">↗</span></a>
+          <div class="feature-strip" role="group" aria-label="Jump to a featured photograph" hidden><button type="button" aria-label="Show the setting"><div class="crop"><img src="./assets/media/engagement-setting.webp" srcset="./assets/media/engagement-setting-sm.webp 780w, ./assets/media/engagement-setting.webp 1496w" sizes="100vw" alt="Pratik and Shalini between two towers of white flowers overlooking the hills" width="1496" height="992" decoding="async" loading="lazy"></div></button><button type="button" aria-label="Show the exchange"><div class="crop"><img src="./assets/media/engagement-rings.webp" alt="Shalini and Pratik exchanging rings between the flower arrangements" width="940" height="1590" decoding="async" loading="lazy"></div></button><button type="button" aria-label="Show the table"><div class="crop"><img src="./assets/media/engagement-table.webp" alt="The couple’s lace-covered engagement table surrounded by white flowers" width="1280" height="918" decoding="async" loading="lazy"></div></button></div>
         </div>
         <div class="feature-frames"><figure class="feature-frame" data-feature-frame>
     <button class="frame-open" type="button" data-photo-open aria-label="Enlarge photo: The setting" disabled><div class="crop"><img src="./assets/media/engagement-setting.webp" srcset="./assets/media/engagement-setting-sm.webp 780w, ./assets/media/engagement-setting.webp 1496w" sizes="100vw" alt="Pratik and Shalini between two towers of white flowers overlooking the hills" width="1496" height="992" decoding="async" loading="lazy"></div><span aria-hidden="true">⤢</span></button>
@@ -165,7 +167,7 @@
         <figure class="service-lead"><div class="crop scroll-crop"><img src="./assets/media/lamsuk-dawanmi-wedding.webp" alt="Welcome sign for Lamsuk and Dawanmi, framed by drapery and flowers" width="640" height="1136" decoding="async" loading="lazy"></div><figcaption class="image-credit">Pariat Decors · Instagram</figcaption></figure>
       </div>
       <div class="service-copy">
-        <h3 data-service-enter>Event Planning</h3>
+        <h3 data-service-enter aria-label="Event Planning"><span class="service-word" aria-hidden="true">Event</span> <span class="service-word" aria-hidden="true">Planning</span></h3>
         <p data-service-enter>Bring the venue, guest count and order of the day into one plan. Start with your date, location and what you’re celebrating.</p>
         <a class="text-link" href="./inquiry/index.html?service=planning">Enquire about event planning <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
@@ -175,18 +177,29 @@
         <figure class="service-inset"><div class="crop scroll-crop"><img src="./assets/media/engagement-table.webp" alt="The couple’s lace-covered engagement table surrounded by white flowers" width="1280" height="918" decoding="async" loading="lazy"></div><figcaption class="image-credit">Pariat Decors · Instagram</figcaption></figure>
       </div>
       <div class="service-copy">
-        <h3 data-service-enter>Pandal &amp; Décor</h3>
+        <h3 data-service-enter aria-label="Pandal &amp; Décor"><span class="service-word" aria-hidden="true">Pandal</span> <span class="service-word" aria-hidden="true">&amp;</span> <span class="service-word" aria-hidden="true">Décor</span></h3>
         <p data-service-enter>Set the scene with a pandal and décor suited to the venue and the occasion. Share the setting and the atmosphere you want to create.</p>
         <a class="text-link" href="./inquiry/index.html?service=decor">Enquire about pandal &amp; décor <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </article><article class="service-row service-text" id="catering">
 
       <div class="service-copy">
-        <h3 data-service-enter>Catering</h3>
+        <h3 data-service-enter aria-label="Catering"><span class="service-word" aria-hidden="true">Catering</span></h3>
         <p data-service-enter>Plan food for your gathering. Tell us how many guests you expect, the service you have in mind and any dietary needs.</p>
         <a class="text-link" href="./inquiry/index.html?service=catering">Enquire about catering <span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </article></div>
+  </div></section><section class="decor-edit" aria-labelledby="edit-title"><div class="edit-layout site-width">
+    <div class="edit-intro"><h2 id="edit-title">The décor <em>edit.</em></h2>
+      <div class="edit-controls" role="group" aria-label="Choose a décor detail" hidden><button type="button" aria-controls="edit-plate-0" aria-pressed="true">Florals</button><button type="button" aria-controls="edit-plate-1" aria-pressed="false">Signage</button><button type="button" aria-controls="edit-plate-2" aria-pressed="false">Tables</button></div>
+    </div>
+    <div class="edit-deck"><figure class="edit-plate" id="edit-plate-0" data-depth="0">
+      <div class="crop"><img src="./assets/media/engagement-floral-detail.webp" alt="Cream draping and cascading flowers framing an engagement table" width="900" height="900" decoding="async" loading="lazy"></div><figcaption><span>Blush roses and ivory draping</span><a class="text-link" href="./work/engagement-florals/index.html">View project <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
+    </figure><figure class="edit-plate" id="edit-plate-1" data-depth="1">
+      <div class="crop"><img src="./assets/media/lamsuk-dawanmi-wedding.webp" alt="Welcome sign for Lamsuk and Dawanmi, framed by drapery and flowers" width="640" height="1136" decoding="async" loading="lazy"></div><figcaption><span>A wedding welcome in Jowai</span><a class="text-link" href="./work/lamsuk-and-dawanmi/index.html">View project <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
+    </figure><figure class="edit-plate" id="edit-plate-2" data-depth="2">
+      <div class="crop"><img src="./assets/media/engagement-table.webp" alt="The couple’s lace-covered engagement table surrounded by white flowers" width="1280" height="918" decoding="async" loading="lazy"></div><figcaption><span>Lace and white blooms for Pratik &amp; Shalini</span><a class="text-link" href="./work/pratik-and-shalini/index.html">View project <span class="arrow" aria-hidden="true">↗</span></a></figcaption>
+    </figure></div>
   </div></section><section class="about-chapter" aria-labelledby="about-heading">
     <div class="about site-width">
       <figure><div class="crop scroll-crop"><img src="./assets/media/pratik-shalini-engagement.webp" alt="Pratik and Shalini celebrating in front of white flowers" width="900" height="1371" decoding="async" loading="lazy"></div><figcaption class="image-credit">Pratik &amp; Shalini’s engagement · Pariat Decors</figcaption></figure>

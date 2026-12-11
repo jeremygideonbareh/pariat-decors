@@ -458,3 +458,78 @@ html:has(.viewer[open]) { overflow: hidden; }
   .service-text .service-copy { display: block; }
   .service-text .service-copy p { margin-top: 12px; }
 }
+
+.reading-progress { position: fixed; top: 0; left: 0; z-index: 10; width: 100%; height: 3px; pointer-events: none; transform: scaleX(0); transform-origin: left; background: var(--accent); }
+.footer .motion-control { position: static; color: inherit; }
+.footer .motion-control[aria-pressed=true] strong { color: var(--light); }
+.rail-ready .project-card a { perspective: 1100px; }
+.rail-ready .project-card .crop { transform: rotateY(var(--turn, 0deg)); transform-origin: center; }
+.service-row::after { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--accent); transform: scaleX(var(--service-rule, 0)); transform-origin: left; pointer-events: none; }
+.service-row:nth-child(even)::after { transform-origin: right; }
+.service-copy h3 { perspective: 520px; }
+.service-word { display: inline-block; }
+.decor-edit { padding: clamp(64px,9vw,144px) 0; background: #f4f1ea; overflow: clip; }
+.edit-layout { display: grid; grid-template-columns: 1fr 1.2fr; align-items: center; gap: clamp(32px,7vw,110px); perspective: 1100px; }
+.edit-intro h2 { max-width: 7ch; font-size: clamp(62px,8vw,128px); }
+.edit-controls { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 30px; }
+.edit-controls button, .archive-views button { border: 1px solid #c9c3b8; border-radius: 40px; padding: 9px 18px; min-height: 44px; font: 600 13px var(--sans); background: transparent; color: var(--ink); cursor: pointer; }
+.edit-controls button[aria-pressed=true], .archive-views button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: white; }
+.edit-deck { display: grid; gap: 18px; width: 89%; justify-self: center; }
+.edit-plate { margin: 0; padding: clamp(7px,1.1vw,15px); border: 1px solid #d7d1c5; background: #fffdf9; box-shadow: 0 12px 32px #32250f14; }
+.edit-plate .crop { height: clamp(245px,32vw,520px); }
+.edit-plate img[src*=lamsuk] { object-position: 50% 65%; }
+.edit-plate figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 12px; font: 500 clamp(19px,2vw,31px)/1.06 var(--serif); }
+.edit-plate figcaption a { flex: none; font: 600 12px var(--sans); }
+.edit-ready .edit-deck { isolation: isolate; }
+.edit-ready .edit-plate { grid-area: 1 / 1; transform-origin: 50% 90%; }
+.edit-ready .edit-plate[data-depth="0"] { z-index: 3; transform: rotate(-2deg); }
+.edit-ready .edit-plate[data-depth="1"] { z-index: 2; transform: translate(4%,-3%) rotate(5deg) scale(.97); }
+.edit-ready .edit-plate[data-depth="2"] { z-index: 1; transform: translate(7%,-4%) rotate(9deg) scale(.94); }
+[data-motion=on] .edit-ready .edit-plate { transition: transform .62s cubic-bezier(.22,.8,.2,1); }
+[data-motion=on] .edit-ready .edit-plate[data-depth="0"] { animation: lift-print .66s cubic-bezier(.2,.78,.25,1); }
+@keyframes lift-print { 0% { transform: translate(6%,-4%) rotate(6deg) scale(.95); } 42% { transform: translate(-8%,-8%) rotate(-5deg) scale(1.025); } 100% { transform: rotate(-2deg); } }
+.archive-views { display: flex; gap: 4px; }
+.archive-index .project-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+.archive-index .project-grid .project-card { width: 100%; margin: 0; grid-column: 1; border-top: 1px solid var(--line); }
+.archive-index .project-card a { display: grid; grid-template-columns: minmax(110px,18%) minmax(130px,1fr) 2fr; gap: 20px; align-items: center; padding-block: 12px; }
+.archive-index .project-card .crop { height: 84px; aspect-ratio: auto; }
+.archive-index .project-meta { grid-column: 2; display: block; margin: 0; }
+.archive-index .project-meta span + span { display: none; }
+.archive-index .project-title { border: 0; grid-column: 3; padding: 0; }
+.archive-index .project-title h3 { font-size: clamp(25px,3.1vw,50px); }
+.viewer .viewer-canvas { display: block; width: 100%; height: 100%; min-height: 0; border: 0; border-radius: 0; overflow: hidden; cursor: zoom-in; }
+.viewer-canvas[aria-pressed=true] { cursor: zoom-out; }
+.viewer-canvas img { transform-origin: var(--aim, 50% 50%); }
+.viewer-canvas[aria-pressed=true] img { transform: scale(2); }
+[data-motion=on] .viewer-canvas img { transition: transform .38s cubic-bezier(.2,.8,.25,1); }
+.brief { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 6vw; padding-block: var(--section-space); border-bottom: 1px solid var(--line); }
+.brief h2 { max-width: 9ch; }
+.brief p { margin-top: 18px; max-width: 37ch; color: var(--muted); }
+.brief-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.brief-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; min-width: 0; }
+.brief-form :is(input,select,textarea) { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 0; padding: 12px; color: var(--ink); background: white; font: 400 16px/1.5 var(--sans); }
+.brief-message { grid-column: 1 / -1; }
+.brief-message textarea { resize: vertical; background: #f7f5f0; }
+.brief-form .button { justify-self: start; cursor: pointer; }
+.brief-form [role=status] { align-self: center; font-size: 13px; }
+.archive-views[hidden], .edit-controls[hidden], .brief[hidden] { display: none; }
+@media (max-width: 700px) {
+  .edit-layout, .brief { grid-template-columns: 1fr; }
+  .edit-intro h2 { max-width: none; }
+  .edit-controls { margin-top: 16px; }
+  .edit-layout { gap: 48px; }
+  .edit-plate figcaption { font-size: 18px; }
+  .edit-plate .crop { height: clamp(230px,70vw,410px); }
+  .archive-index .project-card a { grid-template-columns: 68px 1fr; gap: 4px 14px; }
+  .archive-index .project-card .crop { grid-row: 1 / 3; height: 74px; }
+  .archive-index .project-title { grid-column: 2; }
+  .archive-index .project-title .round-arrow { display: none; }
+  .brief-form { gap: 14px 10px; }
+}
+
+.feature-strip { position: relative; display: flex; gap: 7px; width: max-content; max-width: 100%; margin-top: 24px; padding-bottom: 9px; }
+.feature-strip[hidden] { display: none; }
+.feature-strip button { width: clamp(50px,5vw,76px); padding: 0; border: 1px solid #898989; background: transparent; cursor: pointer; }
+.feature-strip .crop { height: 46px; }
+.feature-strip button:hover, .feature-strip button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.is-pinned .feature-strip::after { content: ""; position: absolute; height: 2px; background: var(--light); width: calc((100% - 14px) / 3); bottom: 0; left: calc(var(--film-progress,0) * (66.6667% + 4.667px)); }

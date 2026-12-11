@@ -32,6 +32,92 @@
   }
 
 
+  const motionOn = () => document.documentElement.dataset.motion === 'on';
+  const strip = document.querySelector('.feature-strip');
+  if (strip) {
+    strip.hidden = false;
+    const frames = [...document.querySelectorAll('.feature-frame')];
+    [...strip.children].forEach((button, index) => button.addEventListener('click', () => {
+      const trigger = window.ScrollTrigger?.getById('featured-project');
+      if (trigger) {
+        window.scrollTo({top: trigger.start + 1 + (trigger.end - trigger.start - 2) * index / (frames.length - 1), behavior: 'instant'});
+      } else frames[index].scrollIntoView({block: 'center', behavior: motionOn() ? 'smooth' : 'instant'});
+    }));
+  }
+  const edit = document.querySelector('.decor-edit');
+  if (edit) {
+    const plates = [...edit.querySelectorAll('.edit-plate')];
+    const controls = edit.querySelector('.edit-controls');
+    const picks = [...controls.querySelectorAll('button')];
+    function selectPlate(index) {
+      plates.forEach((plate, i) => {
+        plate.dataset.depth = (i - index + plates.length) % plates.length;
+        plate.inert = i !== index;
+        picks[i].setAttribute('aria-pressed', String(i === index));
+      });
+    }
+    picks.forEach((button, i) => button.addEventListener('click', () => selectPlate(i)));
+    edit.classList.add('edit-ready');
+    controls.hidden = false;
+    selectPlate(0);
+  }
+
+  const views = document.querySelector('.archive-views');
+  if (views) {
+    views.hidden = false;
+    const gallery = views.closest('.gallery');
+    const cards = [...gallery.querySelectorAll('.project-card')];
+    views.querySelectorAll('button').forEach(button => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      cards.forEach(card => card.getAnimations().forEach(animation => animation.cancel()));
+      const before = cards.map(card => card.getBoundingClientRect());
+      gallery.classList.toggle('archive-index', button.dataset.view === 'index');
+      views.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      if (motionOn()) cards.forEach((card, i) => {
+        const after = card.getBoundingClientRect();
+        card.animate([
+          { transform: `translate(${before[i].left - after.left}px, ${before[i].top - after.top}px)`, opacity: .45 },
+          { transform: 'none', opacity: 1 }
+        ], { duration: 460, easing: 'cubic-bezier(.2,.8,.25,1)' });
+      });
+      window.ScrollTrigger?.refresh();
+    }));
+  }
+
+  const brief = document.querySelector('.brief');
+  if (brief) {
+    brief.hidden = false;
+    const form = brief.querySelector('form');
+    const { occasion, service, place, guests, message } = form.elements;
+    if (Object.hasOwn(inquiryText, requestedService)) service.value = requestedService;
+    function updateBrief() {
+      const occasions = {Wedding: 'a wedding', Engagement: 'an engagement', 'Institutional event': 'an institutional event', 'Other celebration': 'a celebration'};
+      const parts = ['Hello Pariat Decors, I’m planning ' + (occasions[occasion.value] || 'an event')];
+      if (place.value.trim()) parts.push('in ' + place.value.trim());
+      if (guests.value && guests.validity.valid) parts.push('for around ' + guests.value + ' guests');
+      const topic = service.value ? service.selectedOptions[0].text.toLowerCase() : 'your services';
+      message.value = parts.join(' ') + '. Could we discuss ' + topic + '?';
+      form.querySelector('[role="status"]').textContent = '';
+    }
+    updateBrief();
+    form.addEventListener('input', updateBrief);
+    form.addEventListener('change', event => {
+      if (motionOn() && event.target.matches('select')) message.animate([{ backgroundColor: '#f5d9d9' }, { backgroundColor: '#f7f5f0' }], 480);
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const status = form.querySelector('[role="status"]');
+      try {
+        await navigator.clipboard.writeText(message.value);
+        status.textContent = 'Message copied.';
+      } catch {
+        message.focus();
+        message.select();
+        status.textContent = 'Your message is selected. Use Copy to share it.';
+      }
+    });
+  }
+
   // A native dialog keeps keyboard focus and returns it to the photo on close.
   const photoButtons = [...document.querySelectorAll('[data-photo-open]')];
   if (photoButtons.length && typeof HTMLDialogElement !== 'undefined') {
@@ -39,17 +125,36 @@
     viewer.className = 'viewer';
     viewer.setAttribute('aria-label', 'Event photographs');
     viewer.setAttribute('data-lenis-prevent', '');
-    viewer.innerHTML = '<button type="button" class="viewer-close" aria-label="Close photo">×</button><img alt=""><div class="viewer-footer"><button type="button" data-step="-1" aria-label="Previous photo">←</button><p class="viewer-caption" aria-live="polite"></p><button type="button" data-step="1" aria-label="Next photo">→</button></div>';
+    viewer.innerHTML = '<button type="button" class="viewer-close" aria-label="Close photo">×</button><button type="button" class="viewer-canvas" aria-label="Zoom photo" aria-pressed="false"><img alt=""></button><div class="viewer-footer"><button type="button" data-step="-1" aria-label="Previous photo">←</button><p class="viewer-caption" aria-live="polite"></p><button type="button" data-step="1" aria-label="Next photo">→</button></div>';
     document.body.append(viewer);
     let selected = 0;
+    const canvas = viewer.querySelector('.viewer-canvas');
+    function aim(event) {
+      const rect = canvas.getBoundingClientRect();
+      canvas.style.setProperty('--aim', event.detail === 0 && event.type === 'click' ? '50% 50%' :
+        `${(event.clientX - rect.left) / rect.width * 100}% ${(event.clientY - rect.top) / rect.height * 100}%`);
+    }
+    canvas.addEventListener('click', event => {
+      aim(event);
+      canvas.setAttribute('aria-pressed', String(canvas.getAttribute('aria-pressed') !== 'true'));
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (canvas.getAttribute('aria-pressed') === 'true') aim(event);
+    });
     function showPhoto(index) {
       selected = (index + photoButtons.length) % photoButtons.length;
       const source = photoButtons[selected].querySelector('img');
       const full = viewer.querySelector('img');
+      canvas.setAttribute('aria-pressed', 'false');
       full.src = source.src;
       full.alt = source.alt;
       const title = photoButtons[selected].closest('figure').querySelector('strong').textContent;
       viewer.querySelector('.viewer-caption').textContent = title + ' · ' + (selected + 1) + ' / ' + photoButtons.length;
+      if (motionOn()) {
+        canvas.getAnimations().forEach(animation => animation.cancel());
+        canvas.animate([{ clipPath: 'inset(40% 14% 40% 14%)' }, { clipPath: 'inset(0%)' }],
+          { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
     }
     photoButtons.forEach((button, index) => {
       button.disabled = false;
@@ -178,6 +283,7 @@
         id: 'featured-project',
         onUpdate: self => {
           const active = self.progress < 0.325 ? 0 : self.progress < 0.705 ? 1 : 2;
+            strip.style.setProperty('--film-progress', self.progress);
           frames.forEach((frame, i) => { frame.inert = i !== active; });
         },
         trigger: stage,
@@ -209,6 +315,7 @@
 
     return () => {
       feature.classList.remove('is-pinned');
+      strip.style.removeProperty('--film-progress');
       frames.forEach(frame => { frame.inert = false; });
     };
   }
@@ -230,6 +337,10 @@
     function sync() {
       const x = viewport.scrollLeft;
       const closest = cards.reduce((nearest, _, i) => Math.abs(x - offset(i)) < Math.abs(x - offset(nearest)) ? i : nearest, 0);
+      cards.forEach((card, i) => {
+        const position = Math.max(-1, Math.min(1, (offset(i) - x) / viewport.clientWidth));
+        card.style.setProperty('--turn', (position * -14).toFixed(2) + 'deg');
+      });
       current = closest;
       controls.querySelector('[data-rail-count]').textContent = (current + 1) + ' / ' + cards.length;
       buttons[0].disabled = current === 0;
@@ -260,6 +371,7 @@
     return () => {
       events.abort();
       section.classList.remove('rail-ready', 'rail-pinned');
+      cards.forEach(card => card.style.removeProperty('--turn'));
       controls.hidden = true;
       viewport.scrollLeft = 0;
     };
@@ -324,6 +436,17 @@
 
     const gallery = document.querySelector('[data-rail]');
     const resetGallery = gallery ? animateGallery(gallery, conditions.desktop, lenis) : null;
+    gsap.fromTo('.reading-progress', {scaleX: 0}, {scaleX: 1, ease: 'none',
+      scrollTrigger: {id: 'reading-progress', start: 0, end: 'max', scrub: true}});
+
+    if (edit) {
+      gsap.fromTo(edit.querySelector('.edit-deck'), {
+        rotationX: 27, rotationZ: compact ? -6 : -12, y: compact ? 54 : 112, scale: .86
+      }, {rotationX: 0, rotationZ: 0, y: 0, scale: 1, ease: 'none',
+        scrollTrigger: {id: 'decor-deck', trigger: edit, start: 'top 95%', end: 'center 56%', scrub: true}});
+    }
+    const interiorTitle = document.querySelector('.page-intro h1, .work-intro h1, .contact-standalone h1');
+    if (interiorTitle) gsap.from(interiorTitle, {clipPath: 'inset(0 0 88% 0)', y: 32, duration: .72, ease: 'power3.out', clearProps: 'clipPath,transform'});
     if (feature && !conditions.desktop) {
       feature.querySelectorAll('.feature-frame').forEach(frame => {
         gsap.fromTo(frame.querySelector('.frame-open'), {y: 44, clipPath: 'inset(9% 4% 0% 4%)'}, {
@@ -356,6 +479,13 @@
 
     const rows = gsap.utils.toArray('.service-row');
     rows.forEach((row, index) => {
+      const slide = gsap.timeline({ defaults: {ease: 'none'}, scrollTrigger: {
+        id: 'service-unfold-' + row.id, trigger: row, start: 'top 92%', end: 'top 38%', scrub: true
+      }});
+      slide.fromTo(row, {'--service-rule': 0}, {'--service-rule': 1}, 0)
+        .from(row.querySelectorAll('.service-word'), {
+          rotationX: -68, x: index % 2 ? 35 : -35, y: 15, stagger: .11, transformOrigin: '50% 100%'
+        }, 0);
       gsap.from(row.querySelectorAll('[data-service-enter]'), {
         y: 18,
         opacity: 0.25,
@@ -410,6 +540,8 @@
 
     const aboutChapter = document.querySelector('.about-chapter');
     if (aboutChapter) {
+      gsap.fromTo(aboutChapter.querySelector('.about img'), {filter: 'grayscale(1)'}, {filter: 'grayscale(0)', ease: 'none',
+        scrollTrigger: {id: 'studio-color', trigger: aboutChapter, start: 'top 72%', end: 'center 45%', scrub: true}});
       gsap.fromTo(aboutChapter.querySelector('.about-copy'), { y: compact ? 34 : 80 }, {
         y: compact ? -12 : -32, ease: 'none',
         scrollTrigger: { id: 'studio-rise', trigger: aboutChapter, start: 'top 92%', end: 'bottom 42%', scrub: true }
