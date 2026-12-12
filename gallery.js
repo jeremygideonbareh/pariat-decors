@@ -206,17 +206,10 @@
       grid.classList.toggle('tight',i===1)
     }))
     tiles.forEach(tile=>tile.onclick=()=>open(Number(tile.dataset.item)))
-    if(params.has('photo')) open(Number(params.get('photo')))
-    if('IntersectionObserver' in window){
-      const reveal=new IntersectionObserver(entries=>{
-        entries.forEach(({target,isIntersecting})=>{
-          if(isIntersecting) animate($('span',target),[
-            {clipPath:'inset(17% 8% 0 8%)',opacity:.24,transform:'translateY(34px)'},
-            {clipPath:'inset(0)',opacity:1,transform:'none'}
-          ],820,Number(target.dataset.item)%4*50)
-        })
-      },{threshold:.12})
-      tiles.forEach(tile=>reveal.observe(tile))
+    if(params.has('photo')){
+      const linked=()=>open(Number(params.get('photo')))
+      if(document.documentElement.matches('.opening,.unfold')) window.addEventListener('pariat:entered',linked,{once:true})
+      else linked()
     }
   }
   const fan=$('.fan')

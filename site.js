@@ -47,27 +47,66 @@ matchMedia('(min-width:768px)').addEventListener('change',()=>setMenu(false))
 window.addEventListener('pageshow',()=>setMenu(false))
 
 const hero = $('.hero')
-if (hero) {
-  const first = $('.frame img')
-  const signature = $('.signature')
-  if(root.classList.contains('opening')){
-    function placeBloom(){
-      const box = $('.hero-copy').getBoundingClientRect()
-      signature.style.setProperty('--offset', (hero.clientHeight/2-box.top-signature.offsetHeight/2)+'px')
-    }
-    placeBloom()
-    document.fonts.ready.then(placeBloom)
-    const ready = Promise.all([first.decode().catch(()=>{}),document.fonts.ready,delay(1150)])
-    Promise.race([ready,delay(2600)]).then(()=>{
-      if(!root.classList.contains('opening')) return
-      root.classList.replace('opening','unfold')
-      setTimeout(()=>root.classList.remove('unfold'),3250)
-    })
-    const skip = () => root.classList.remove('opening','unfold')
-    for(const event of ['pointerdown','keydown','wheel','touchstart']){
-      window.addEventListener(event,skip,{once:true,passive:true})
-    }
+// A single fixed opening works even when the browser restores a deep scroll position.
+const passage = $('.passage')
+let sequence = 0
+function finishPassage(){
+  sequence++
+  clearTimeout(window.openingGuard)
+  root.classList.remove('opening','unfold','quick','at-top')
+  if (passage.parentElement !== document.body) document.body.prepend(passage)
+  window.dispatchEvent(new Event('pariat:entered'))
+}
+async function openPassage(short=false){
+  clearTimeout(window.openingGuard)
+  if(!moving())return finishPassage()
+  const run = ++sequence
+  // Back navigation can restore a modal in the browser's top layer.
+  const restoredDialog = $('dialog[open]')
+  if(restoredDialog) restoredDialog.append(passage)
+  else if(passage.parentElement !== document.body) document.body.prepend(passage)
+  root.classList.remove('unfold','at-top')
+  root.classList.toggle('quick',short)
+  if(short){
+    root.classList.remove('opening')
+    void passage.offsetWidth
   }
+  root.classList.add('opening')
+  window.openingGuard=setTimeout(finishPassage,3800)
+  const cover=hero?$('.frame.active img'):$('main img:not([loading="lazy"])')
+  const hold = reduced.matches ? 390 : short ? 470 : hero ? 1110 : 760
+  const prepared = short ? Promise.resolve() : Promise.all([
+    document.fonts.ready,
+    cover?.decode?.().catch(()=>{})
+  ])
+  await Promise.all([delay(hold),Promise.race([prepared,delay(1600)])])
+  if(run!==sequence || !moving())return
+  root.classList.toggle('at-top',scrollY<12)
+  root.classList.replace('opening','unfold')
+  window.dispatchEvent(new Event('pariat:reveal'))
+  await delay(reduced.matches?330:short?840:hero?1830:1380)
+  if(run===sequence)finishPassage()
+}
+openPassage()
+window.addEventListener('pageshow', e=>{if(e.persisted)openPassage(true)})
+window.addEventListener('pagehide',()=>{
+  sequence++
+  clearTimeout(window.openingGuard)
+  root.classList.remove('opening','unfold','quick','at-top')
+})
+const sectionLink = hash => hash && hash!=='#main' && document.getElementById(hash.slice(1))
+window.addEventListener('hashchange',()=>{if(sectionLink(location.hash)||!location.hash)openPassage(true)})
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]')
+  if(a && a.hash===location.hash && sectionLink(a.hash) &&
+    !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey)openPassage(true)
+})
+document.addEventListener('keydown', e=>{
+  if((e.key==='Escape'||e.key==='Tab') && root.matches('.opening,.unfold'))finishPassage()
+})
+passage.addEventListener('click',finishPassage)
+motion.addEventListener('click',()=>{if(!moving())finishPassage()})
+if (hero) {
   const frames=all('.frame')
   let current=0
   let wipe

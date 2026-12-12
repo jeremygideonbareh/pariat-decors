@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17271f">
-<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<style>html.opening{background:#14271f}.passage{display:none}</style>
 <title>About | Pariat Decors</title>
 <meta name="description" content="Meet the Shillong event studio behind Pariat Decors, established in 1998.">
 <link rel="icon" href="../assets/monogram.svg">
@@ -13,18 +13,48 @@
 const el=document.documentElement
 el.classList.add('js')
 try{if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')}catch{}
-if(false && !location.hash && !el.classList.contains('still')){
+if(!el.classList.contains('still')){
  el.classList.add('opening')
- setTimeout(()=>el.classList.remove('opening'),3500)
+ window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
-<link href="../style.css?v=3" rel="stylesheet">
-<script src="../site.js?v=3" defer></script>
-<script src="../scroll.js?v=3" defer></script>
-<link href="../gallery.css?v=3" rel="stylesheet">
-<script src="../gallery.js?v=3" defer></script>
+<link href="../style.css?v=4" rel="stylesheet">
+<link href="../gallery.css?v=4" rel="stylesheet">
+<link href="../motion.css?v=4" rel="stylesheet">
+<script src="../site.js?v=4" defer></script>
+<script src="../scroll.js?v=4" defer></script>
+<script src="../gallery.js?v=4" defer></script>
 </head>
 <body id="top" class="inner">
+<div class="passage" aria-hidden="true">
+  <div class="curtain"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="seal">
+    <svg viewBox="0 0 150 164" fill="none" class="seal-ring">
+      <ellipse pathLength="1" cx="75" cy="82" rx="63" ry="78"/>
+      <ellipse pathLength="1" cx="75" cy="82" rx="59" ry="74"/>
+      <path d="M75 15l2 6-2 6-2-6zM75 137l2 6-2 6-2-6z" fill="currentColor"/>
+    </svg>
+    <svg class="branch" viewBox="0 0 320 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M0 63C61 1 94 69 155 48S243 19 317 53M23 44Q62 26 94 49M133 53Q163 44 184 19M213 33Q245 24 259 10M170 44C198 37 212 64 254 51M57 36Q87 14 120 36"/>
+<path pathLength="1" d="M40 38Q48 14 67 13Q56 32 40 38ZM60 36Q71 41 82 61Q65 57 60 36ZM83 28Q97 16 106 20Q95 29 83 28ZM103 50Q133 67 146 56Q122 54 103 50ZM155 43Q153 25 161 16Q166 31 155 43ZM181 23Q182 11 202 5Q197 18 181 23ZM212 33Q212 14 227 7Q226 24 212 33ZM203 48Q209 66 232 70Q226 53 203 48ZM237 54Q257 60 275 42Q258 43 237 54ZM247 36Q266 19 291 31Q263 31 247 36Z"/>
+<path pathLength="1" d="M16 50Q36 42 53 58Q32 61 16 50ZM125 53Q133 33 120 21Q113 39 125 53ZM174 42Q192 38 203 63Q186 55 174 42ZM94 49Q113 42 107 36T94 49ZM278 41Q298 42 285 62Q286 49 278 41Z"/>
+</svg><svg class="flower" viewBox="0 0 130 98" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M69 95C61 78 77 62 60 47M65 94C70 83 91 74 98 63M66 83C57 68 32 73 18 55"/>
+<path pathLength="1" d="M67 86C55 72 36 81 25 69C48 68 57 70 67 86ZM56 71C41 64 30 74 14 51Q22 55 27 55C44 55 43 63 56 71ZM52 69C47 58 32 53 32 42C41 48 51 50 52 69Z"/>
+<path pathLength="1" d="M69 86C74 77 86 75 89 73C100 70 108 63 112 56C107 57 97 56 93 59C77 65 81 76 69 86ZM72 87C86 79 102 86 111 71Q108 73 99 73C90 73 81 78 72 87ZM73 81C78 74 71 69 85 54C84 69 81 73 73 81Z"/>
+<path pathLength="1" d="M71 69Q88 51 97 44M93 47C95 39 101 39 104 33C106 41 99 45 93 47ZM89 51Q99 46 112 47Q100 54 89 51ZM86 54Q86 44 91 38Q92 45 86 54ZM43 58Q24 44 26 31Q31 44 36 50M24 36Q14 30 22 24Q28 27 24 36M28 41Q19 42 13 34Q23 34 28 41Z"/>
+<path pathLength="1" d="M66 55C52 55 47 48 45 39C41 36 35 33 38 26Q40 21 44 20Q41 12 52 12Q59 4 66 10C71 8 82 9 82 16Q93 20 85 30Q90 35 81 42Q76 53 66 55Z"/>
+<path pathLength="1" d="M45 39C51 39 65 39 67 54C57 52 48 46 45 39ZM68 54Q66 42 77 35Q84 31 85 28M81 42Q73 44 68 54M39 25Q48 33 57 32Q63 33 67 46M85 21Q73 21 65 38M45 20C57 18 59 25 65 35M77 20C69 14 61 20 59 24M51 13Q57 14 60 20Q69 7 81 17M47 24C49 30 58 28 63 35M73 23Q66 22 64 29M57 42C61 47 65 47 66 53"/>
+<path pathLength="1" d="M64 72C60 61 52 60 56 55Q60 65 64 72ZM77 77Q89 63 101 61M44 75L32 72M25 58L43 65M85 81L101 77M94 46L100 40M51 32Q56 35 61 36M70 44Q73 41 78 39"/>
+</svg>
+<svg class="branch" viewBox="0 0 320 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M0 63C61 1 94 69 155 48S243 19 317 53M23 44Q62 26 94 49M133 53Q163 44 184 19M213 33Q245 24 259 10M170 44C198 37 212 64 254 51M57 36Q87 14 120 36"/>
+<path pathLength="1" d="M40 38Q48 14 67 13Q56 32 40 38ZM60 36Q71 41 82 61Q65 57 60 36ZM83 28Q97 16 106 20Q95 29 83 28ZM103 50Q133 67 146 56Q122 54 103 50ZM155 43Q153 25 161 16Q166 31 155 43ZM181 23Q182 11 202 5Q197 18 181 23ZM212 33Q212 14 227 7Q226 24 212 33ZM203 48Q209 66 232 70Q226 53 203 48ZM237 54Q257 60 275 42Q258 43 237 54ZM247 36Q266 19 291 31Q263 31 247 36Z"/>
+<path pathLength="1" d="M16 50Q36 42 53 58Q32 61 16 50ZM125 53Q133 33 120 21Q113 39 125 53ZM174 42Q192 38 203 63Q186 55 174 42ZM94 49Q113 42 107 36T94 49ZM278 41Q298 42 285 62Q286 49 278 41Z"/>
+</svg>
+    <strong>Pariat <em>Decors</em></strong>
+  </div>
+</div>
 <a href="#main" class="skip">Skip to content</a>
 <header>
 <a class="brand" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/monogram.svg" alt=""  ></a>

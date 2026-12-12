@@ -8,6 +8,12 @@ The gallery has 31 still images and 7 reel covers from the public [Pariat Decors
 
 The event index is at `work/index.html` and the gallery is at `gallery/index.html`. Edit the photo order, credits and event references in `gallery.json`, then run `node build.mjs`. Use a regular WebP and a matching `-sm.webp` preview in `assets/gallery/` for each entry. The gallery script and styles are in `gallery.js` and `gallery.css`.
 
+## Motion
+
+The floral opening plays by default on each page load. Section links and history navigation replay a shorter version. A tap, Escape or Tab skips the opening. While scrolling, each section draws its own details and visitors keep control of the scroll position. The footer switch remembers a visitor’s motion preference. Devices requesting reduced motion use shorter fades and line drawing.
+
+The entrance timing and navigation events are in `site.js`. The curtain, seal and section styling are in `motion.css`. The scroll progress for individual elements is in `scroll.js`.
+
 ## Publishing
 
 Upload the contents of this folder to a static web host, keeping the folders together. For the existing GitHub Pages site, place them in the publishing directory of the pariat-decors repository. The home, work, services, about, inquiry and individual project paths match the previous site.
@@ -24,5 +30,5 @@ Visitors can mark favourites in Work and include those projects in a message. Fa
 - The floral crop comes from [the engagement post](https://www.instagram.com/pariatdecors/p/De42g2lS3IH/). The reel covers come from [the Jowai wedding](https://www.instagram.com/pariatdecors/reel/DHiTJbSpezS/) and [The Oak](https://www.instagram.com/theoak_shillong_/reel/DgkTugBSHb3/).
 - The garden aisle and lantern dinner in `assets/garden.webp` and `assets/dinner.webp` are AI-generated design concepts. They are separate from the project archive. Replace them with wide photographs of your own for an entirely documentary presentation.
 - The site uses an original PD monogram and line drawing alongside the studio’s original wordmark in the footer. Cormorant and Manrope licenses are in `fonts/`.
-- Edit the templates in `build.mjs` and the flower in `assets/flower.svg`, then run `node build.mjs` to regenerate all HTML files. The shared layout and motion styles are in `style.css`. Scroll effects live in `scroll.js` and follow native scrolling in both directions. The footer motion switch remembers opt-outs. Reduced-motion devices use stationary text fades and line drawing. The gallery, sound, saved projects, filters and enquiry builder are in `site.js`. The audio is generated on demand and starts only after a visitor turns it on.
+- Edit the templates in `build.mjs` and the flower in `assets/flower.svg`, then run `node build.mjs` to regenerate all HTML files. The shared layout is in `style.css`. The sound, saved projects, filters and enquiry builder are in `site.js`. The audio is generated on demand and starts only after a visitor turns it on.
 - The GitHub repository retains the original asset URLs for compatibility with older links.

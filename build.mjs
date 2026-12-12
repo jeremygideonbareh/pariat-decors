@@ -51,7 +51,7 @@ function page(slug,title,desc,content){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17271f">
-<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<style>html.opening{background:#14271f}.passage{display:none}</style>
 <title>${home?'Pariat Decors | Event Planning & Décor in Shillong':title+' | Pariat Decors'}</title>
 <meta name="description" content="${desc}">
 <link rel="icon" href="${root}assets/monogram.svg">
@@ -60,18 +60,31 @@ ${home?'<link rel="preload" as="image" href="assets/garden.webp" fetchpriority="
 const el=document.documentElement
 el.classList.add('js')
 try{if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')}catch{}
-if(${home} && !location.hash && !el.classList.contains('still')){
+if(!el.classList.contains('still')){
  el.classList.add('opening')
- setTimeout(()=>el.classList.remove('opening'),3500)
+ window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
-<link href="${root}style.css?v=3" rel="stylesheet">
-<script src="${root}site.js?v=3" defer></script>
-<script src="${root}scroll.js?v=3" defer></script>
-<link href="${root}gallery.css?v=3" rel="stylesheet">
-<script src="${root}gallery.js?v=3" defer></script>
+<link href="${root}style.css?v=4" rel="stylesheet">
+<link href="${root}gallery.css?v=4" rel="stylesheet">
+<link href="${root}motion.css?v=4" rel="stylesheet">
+<script src="${root}site.js?v=4" defer></script>
+<script src="${root}scroll.js?v=4" defer></script>
+<script src="${root}gallery.js?v=4" defer></script>
 </head>
 <body id="top" class="${home?'home':'inner'}">
+<div class="passage" aria-hidden="true">
+  <div class="curtain"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="seal">
+    <svg viewBox="0 0 150 164" fill="none" class="seal-ring">
+      <ellipse pathLength="1" cx="75" cy="82" rx="63" ry="78"/>
+      <ellipse pathLength="1" cx="75" cy="82" rx="59" ry="74"/>
+      <path d="M75 15l2 6-2 6-2-6zM75 137l2 6-2 6-2-6z" fill="currentColor"/>
+    </svg>
+    ${branch}${flower}${branch}
+    <strong>Pariat <em>Decors</em></strong>
+  </div>
+</div>
 <a href="#main" class="skip">Skip to content</a>
 <header>
 <a class="brand" href="${root}index.html" aria-label="Pariat Decors home">${photo('monogram.svg','','')}</a>
@@ -105,7 +118,6 @@ function hero(){
 <div class="scenery">
 ${[['garden.webp','Garden ceremony concept with flowing drapery and a white flower arch'],['engagement-table.webp','Pratik and Shalini’s engagement table in Shillong'],['dinner.webp','Woodland dinner concept with lanterns and flowers']].map(([src,alt],i)=>`<div class="frame ${i?'':'active'}" aria-hidden="${!!i}">${photo(src,alt,i?'fetchpriority="low"':'fetchpriority="high"')}</div>`).join('')}
 </div>
-<div class="curtain" aria-hidden="true"><i></i><i></i></div>
 <div class="hero-copy">
 <div class="signature">${flower}</div>
 <h1 aria-label="Pariat Decors"><span aria-hidden="true">Pariat</span> <em aria-hidden="true">Decors</em></h1>
@@ -140,10 +152,10 @@ page('','Home','Wedding and event planning, pandal, décor and catering in Shill
 <small>Shillong, Meghalaya &nbsp; / &nbsp; Est. 1998</small>
 <h2>From the arch at the end of the aisle to the flowers on your table, we design the spaces where you <em>celebrate.</em></h2>
 ${link('about/index.html','About the studio')}</section>
-<section class="selection"><h2>Selected <em>events</em></h2>
+<section class="selection" id="events"><h2>Selected <em>events</em></h2>
 <div class="folio">${projects.slice(0,3).map((p,i)=>card(p,i)).join('')}</div>
 ${link('work/index.html','All events')}</section>`+serviceList(false)+`
-<section class="album-intro">
+<section class="album-intro" id="photos">
 <h2>Photo <em>gallery</em></h2>
 <div class="fan">${[0,1,2,3,4].map(i=>`<button data-slot="${i}" style="--slot:${i-2};z-index:${3-Math.abs(i-2)}">${photo(thumb(album[i]),album[i].alt)}</button>`).join('')}</div>
 <div class="fan-nav"><button class="round" aria-label="Previous set of images">${arrow(180)}</button>${link('gallery/index.html','Full gallery')}<button class="round" aria-label="Next set of images">${arrow(0)}</button></div>

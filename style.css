@@ -79,24 +79,11 @@ header nav a{position:relative;padding:10px 0}
 .curtain{display:none;pointer-events:none;z-index:2}
 .opening .curtain,.unfold .curtain{display:flex}
 .curtain i{position:absolute;inset:0;background:#17271f;clip-path:polygon(0 0,50.1% 0%,50.1% 5%,50.1% 10%,50.1% 15%,50.1% 20%,50.1% 25%,50.1% 30%,50.1% 35%,50.1% 40%,50.1% 45%,50.1% 50%,50.1% 55%,50.1% 60%,50.1% 65%,50.1% 70%,50.1% 75%,50.1% 80%,50.1% 85%,50.1% 90%,50.1% 95%,50.1% 100%,0 100%)}
-.curtain i+i{transform:scaleX(-1)}
-.opening .signature{transform:translateY(var(--offset,12vh)) scale(1.5)}
-.opening .signature path{stroke-dasharray:1;animation:ink 1s ease-in-out both}
-.opening .signature path:nth-child(n+3){animation-delay:.09s}
-.opening .signature path:nth-child(n+5){animation-delay:.2s}
 @keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.opening .hero-copy h1,.opening .hero-copy p,.opening header,.opening .hero-base{opacity:0}
 .opening .frame img{transform:scale(1.13)}
-.unfold .curtain i{animation:part 1.2s cubic-bezier(.68,.02,.22,1) forwards}
 @keyframes part{46%{clip-path:polygon(0 0,49% 0%,48% 5%,46.5% 10%,44% 15%,41% 20%,37.5% 25%,33.5% 30%,29% 35%,25% 40%,22% 45%,20% 50%,18.5% 55%,18% 60%,18.3% 65%,19% 70%,20.4% 75%,22% 80%,24% 85%,26% 90%,28% 95%,30% 100%,0 100%)}100%{clip-path:polygon(0 0,0% 0%,0% 5%,0% 10%,0% 15%,0% 20%,0% 25%,0% 30%,0% 35%,0% 40%,0% 45%,0% 50%,0% 55%,0% 60%,0% 65%,0% 70%,0% 75%,0% 80%,0% 85%,0% 90%,0% 95%,0% 100%,0 100%)}}
-.unfold .signature{transition:transform 1s var(--ease)}
 .unfold .frame img{transition-duration:3.2s}
-.unfold .hero-copy h1 span,.unfold .hero-copy em,.unfold .hero-copy p,.unfold header,.unfold .hero-base{animation:arrive 1s var(--ease) both;animation-delay:.56s}
-.unfold .hero-copy em{animation-delay:.66s}
-.unfold .hero-copy p{animation-delay:.72s}
-.unfold header,.unfold .hero-base{animation-delay:.86s}
 @keyframes arrive{from{opacity:0;translate:0 26px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
-::view-transition-new(root){animation:arrive .55s var(--ease) both}
 /* Portfolio */
 .intro,.selection,.closing,.archive{text-align:center}
 .intro{padding:clamp(90px,11vw,220px) var(--pad)}
@@ -335,7 +322,6 @@ fieldset input[type=checkbox]{height:16px;width:16px}
  .counter{display:none}
  .controls{gap:10px}
  .scroll .arrow{height:25px}
- .opening .signature{transform:translateY(var(--offset,18vh)) scale(1.5)}
  .form-buttons{gap:16px}
  .form-buttons .pill{padding:0 17px}
  form{grid-template-columns:1fr;gap:23px}
@@ -353,11 +339,8 @@ fieldset input[type=checkbox]{height:16px;width:16px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after,::view-transition-new(root),::view-transition-old(root){scroll-behavior:auto!important;transition:none!important;animation:none!important}
- .opening .signature{transform:none}
- .opening .signature path{animation:ink .9s ease-out both!important}
  .opening .frame img{transform:scale(1.015)}
  .unfold .curtain{display:none}
- .unfold .scenery,.unfold .hero-copy h1,.unfold .hero-copy p,.unfold header,.unfold .hero-base{animation:softFade .5s ease both!important}
 }
 @keyframes softFade{from{opacity:0}to{opacity:1}}
 .still,.still *,.still *:before,.still *:after,.still::view-transition-new(root),.still::view-transition-old(root){scroll-behavior:auto!important;transition:none!important;animation:none!important}
