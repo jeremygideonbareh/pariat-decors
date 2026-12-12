@@ -65,12 +65,14 @@ if(!el.classList.contains('still')){
  window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
-<link href="${root}style.css?v=4" rel="stylesheet">
-<link href="${root}gallery.css?v=4" rel="stylesheet">
-<link href="${root}motion.css?v=4" rel="stylesheet">
-<script src="${root}site.js?v=4" defer></script>
-<script src="${root}scroll.js?v=4" defer></script>
-<script src="${root}gallery.js?v=4" defer></script>
+<link href="${root}style.css?v=5" rel="stylesheet">
+<link href="${root}gallery.css?v=5" rel="stylesheet">
+<link href="${root}motion.css?v=5" rel="stylesheet">
+<link href="${root}prints.css?v=5" rel="stylesheet">
+<script src="${root}site.js?v=5" defer></script>
+<script src="${root}prints.js?v=5" defer></script>
+<script src="${root}scroll.js?v=5" defer></script>
+<script src="${root}gallery.js?v=5" defer></script>
 </head>
 <body id="top" class="${home?'home':'inner'}">
 <div class="passage" aria-hidden="true">
@@ -152,19 +154,30 @@ page('','Home','Wedding and event planning, pandal, décor and catering in Shill
 <small>Shillong, Meghalaya &nbsp; / &nbsp; Est. 1998</small>
 <h2>From the arch at the end of the aisle to the flowers on your table, we design the spaces where you <em>celebrate.</em></h2>
 ${link('about/index.html','About the studio')}</section>
-<section class="selection" id="events"><h2>Selected <em>events</em></h2>
-<div class="folio">${projects.slice(0,3).map((p,i)=>card(p,i)).join('')}</div>
-${link('work/index.html','All events')}</section>`+serviceList(false)+`
+<section class="selection" id="events" aria-labelledby="events-title">
+<div class="ev-pin">
+<div class="ev-heading"><h2 id="events-title">Selected <em>events</em></h2>
+${link('work/index.html','All events')}</div>
+<div class="folio" id="event-prints">${[projects[0],{...projects[1],img:getShot(27).file,alt:getShot(27).alt},projects[2],projects[4],oak].map((p,i)=>card(p,i)).join('')}</div>
+<div class="ev-controls">
+<button class="round" aria-controls="event-prints" aria-label="Previous event">${arrow(180)}</button>
+<span class="ev-index" aria-live="polite" aria-atomic="true">01</span><div class="ev-rule"></div><span>05</span>
+<button class="round" aria-controls="event-prints" aria-label="Next event">${arrow(0)}</button>
+</div>
+</div></section>`+serviceList(false)+`
 <section class="album-intro" id="photos">
 <h2>Photo <em>gallery</em></h2>
 <div class="fan">${[0,1,2,3,4].map(i=>`<button data-slot="${i}" style="--slot:${i-2};z-index:${3-Math.abs(i-2)}">${photo(thumb(album[i]),album[i].alt)}</button>`).join('')}</div>
 <div class="fan-nav"><button class="round" aria-label="Previous set of images">${arrow(180)}</button>${link('gallery/index.html','Full gallery')}<button class="round" aria-label="Next set of images">${arrow(0)}</button></div>
 </section>
+<div class="portrait-stage">
 <a class="panorama" href="work/pratik-and-shalini/index.html">
   <picture><source media="(max-width: 520px)" srcset="assets/engagement-setting-sm.webp">
   ${photo('engagement-setting.webp','Pratik and Shalini with the hills of Shillong behind them')}</picture>
+  <div class="wing wing-left" aria-hidden="true">${photo(getShot(2).file,'','loading="lazy"')}</div>
+  <div class="wing wing-right" aria-hidden="true">${photo(getShot(4).file,'','loading="lazy"')}</div>
   <span>Pratik & Shalini ${arrow()}</span>
-</a>`)
+</a></div>`)
 page('services','Services','Explore planning, pandal and décor, and catering for your event in Meghalaya.',()=>serviceList(true))
 page('about','About','Meet the Shillong event studio behind Pariat Decors, established in 1998.',()=>`
 <section class="about"><div><small>Meghalaya, India</small><h1>In Shillong<br><em>since 1998.</em></h1>

@@ -1,0 +1,108 @@
+/* The heading and the print rail remain in normal reading order on short
+   screens, in print, without scripts, and when motion is switched off. */
+.ev-controls{display:none}
+.ev-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:4vw}
+.ev-heading .line-link{flex:none}
+.ev-heading #events-title{margin:0;font-size:clamp(42px,6.4vw,132px)}
+.ev-pin .folio .project:nth-child(4){margin-top:-6vw}
+.ev-pin .folio .project:last-child{margin-top:3vw}
+@media(max-width:767px){
+  .ev-heading{flex-direction:column;margin-bottom:36px}
+  .ev-pin .folio .project:nth-child(4){margin:0}
+  .ev-heading #events-title{font-size:clamp(39px,10.5vw,65px)}
+}
+.ev-running.selection{
+  height:325svh;padding:0;
+  --ev-gap:clamp(25px,2.6vw,70px);
+  --ev-w:min(37vw,49svh);
+  --ev-h:53svh;
+}
+.ev-running .ev-pin{
+  position:sticky;top:0;height:100svh;overflow:clip;display:flex;flex-direction:column;
+  justify-content:space-between;padding:4svh var(--pad) 4.8svh;isolation:isolate
+}
+.ev-running .ev-heading{margin:0}
+.ev-running #events-title{font-size:min(6.4vw,9.8svh)}
+.ev-running .folio{
+  display:flex;position:relative;align-items:start;gap:var(--ev-gap);touch-action:pan-y pinch-zoom;
+  user-select:none;will-change:transform;cursor:grab
+}
+.ev-running .folio .project:nth-child(n){
+  flex:none;width:var(--ev-w);margin:0;transform-origin:50% 54%;
+  transform:perspective(1400px) translateY(calc(var(--ev-away,0) * 1.4svh))
+    rotateY(calc(var(--ev-off,0) * -12deg)) rotateZ(calc(var(--ev-off,0) * 2.5deg))
+    scale(calc(1 - var(--ev-away,0) * .123))
+}
+.ev-running .folio .project:nth-child(n) .crop{
+  height:var(--ev-h);aspect-ratio:auto;
+  box-shadow:0 20px 37px -24px rgb(16 32 22 / .4)
+}
+.ev-running .crop img{
+  transform:translate3d(calc(-5% * var(--ev-off,0)),var(--pan,0%),0) scale(calc(var(--magnify,1) + .07 * var(--ev-away,0)));
+}
+.ev-running .crop:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:#182e25;opacity:calc(.23 * var(--ev-away,0))
+}
+.ev-running .project a:is(:hover,:focus-visible) .crop:before{opacity:0}
+.ev-running .caption{padding:clamp(10px,1.9svh,24px) 44px 0 0}
+.ev-running .caption small{font-size:clamp(9px,.78vw,13px);letter-spacing:.12em}
+.ev-running h3{font-size:clamp(24px,min(3.05vw,4.7svh),64px);margin-top:.14em}
+.ev-running .project [data-save]{width:44px;height:44px;bottom:0}
+.ev-running .project:not(:focus-within) .caption{opacity:calc(var(--lift,1) * var(--ev-label,1))}
+.ev-running .project:not(:focus-within) [data-save]{opacity:var(--ev-label,1)}
+.ev-running .project.ev-edge:not(:focus-within) :is([data-save],.caption){visibility:hidden}
+.ev-running .ev-controls{
+  display:flex;align-items:center;gap:clamp(16px,2.1vw,44px);
+  font-size:13px;letter-spacing:.09em;font-variant-numeric:tabular-nums
+}
+.ev-controls .round{width:clamp(44px,5.5svh,62px);height:clamp(44px,5.5svh,62px)}
+.ev-controls button[aria-disabled=true]{opacity:.38;cursor:default;background:none;color:var(--ink)}
+.ev-rule{height:1px;flex:1;background:var(--rule)}
+.ev-rule:before{content:"";display:block;height:100%;background:var(--ink);transform-origin:left;scale:calc(.2 + .8 * var(--ev-progress,0)) 1}
+.ev-running .folio.ev-held,.ev-running .ev-held a{cursor:grabbing}
+.ev-running .ev-held .view{opacity:0}
+.ev-running .view{z-index:3}
+@media(max-aspect-ratio:1/1){
+  .ev-running.selection{--ev-w:min(79vw,52svh);--ev-h:min(110vw,55svh);--ev-gap:4vw;height:345svh}
+  .ev-running .ev-pin{padding-block:6svh}
+  .ev-running .ev-heading{flex-direction:column;gap:4px}
+  .ev-running #events-title{font-size:clamp(38px,11vw,76px)}
+  .ev-running .caption small{font-size:10px}
+  .ev-running h3{font-size:clamp(25px,7.1vw,42px)}
+}
+@media(max-height:700px) and (min-height:560px){
+  .ev-running.selection{--ev-h:46svh}
+  .ev-running .ev-pin{padding-block:3svh}
+  .ev-running .ev-heading{gap:0}
+  .ev-running .caption small{font-size:9px}
+  .ev-running h3{font-size:min(5.6vw,26px)}
+}
+@media(min-aspect-ratio:21/10){
+  .ev-running.selection{--ev-w:30vw;--ev-h:50svh;--ev-gap:3vw}
+}
+
+/* A spring acts on the face of a print. The link and its focus ring stay put. */
+.pp{perspective:1100px;isolation:isolate}
+.pp-face{
+  --pp-x:0;--pp-y:0;--pp-press:0;--pp-light:0;
+  rotate:calc(-1 * var(--pp-y)) var(--pp-x) 0 calc(5deg * hypot(var(--pp-y),var(--pp-x)));
+  translate:0 calc(-6px * var(--pp-light) + 6px * var(--pp-press));
+  scale:calc(1 - .038 * var(--pp-press))
+}
+.pp-face:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse 65% 64% at calc(50% + 50% * var(--pp-x)) calc(50% + 50% * var(--pp-y)),#fffc,transparent);
+  opacity:calc(.23 * var(--pp-light))
+}
+.pp:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.pp:active .pp-face,.pp.pp-face:active{filter:brightness(.91)}
+.event-strip .pp-face{position:relative}
+@media(hover:none),(pointer:coarse){
+  .project:hover .view,.tile:hover:not(:focus-visible) i{opacity:0}
+  .pp:hover img,.project:hover .pp img{scale:1}
+}
+@media print{
+  .ev-controls{display:none!important}
+  .ev-pin .folio{display:grid;transform:none!important}
+}

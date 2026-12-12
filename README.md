@@ -14,6 +14,10 @@ The floral opening plays by default on each page load. Section links and history
 
 The entrance timing and navigation events are in `site.js`. The curtain, seal and section styling are in `motion.css`. The scroll progress for individual elements is in `scroll.js`.
 
+On the homepage, the five prints in Selected events move across the page as you scroll. Drag sideways, use the arrow buttons or press the arrow keys to browse them. Home and End reach the first and last photographs. Short windows and reduced motion use a grid. The closing sequence combines two details and a wide view of the same engagement.
+
+`prints.js` and `prints.css` handle the event reel and the interactive surfaces on project and gallery photographs. They share the scroll clock and inherit the existing Cormorant and Manrope fonts. The prints fill their parent with up to 6px of lift on hover. The four `--pp-` properties control the horizontal and vertical tilt, light and press. Adjust the reel dimensions with `--ev-w`, `--ev-h` and `--ev-gap`. There are no additional runtime dependencies.
+
 ## Publishing
 
 Upload the contents of this folder to a static web host, keeping the folders together. For the existing GitHub Pages site, place them in the publishing directory of the pariat-decors repository. The home, work, services, about, inquiry and individual project paths match the previous site.

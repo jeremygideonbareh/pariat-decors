@@ -21,6 +21,7 @@
   const initial = []
   let pending = false
   const media = matchMedia('(hover:hover) and (pointer:fine)')
+  const prints = window.createPrints?.({full,queue,cap,set,number,smooth})
 
   // A staggered mask on each word keeps the line breaks responsive.
   function composeHeading(heading) {
@@ -50,7 +51,7 @@
     })
     at(heading, ({top, height, enter, vh}) => {
       const amount = heading === title ? 1 : enter(ink ? .62 : .39, .98)
-      const leave = full() ? smooth(cap((vh * .16 - top) / (height + vh * .14))) : 0
+      const leave = full() && !heading.closest('.ev-running') ? smooth(cap((vh * .16 - top) / (height + vh * .14))) : 0
       set(heading, 'reveal', number(amount))
       set(heading, 'leave', number(leave))
     })
@@ -65,7 +66,7 @@
   // A smaller version of the entrance seal opens locally at each chapter.
   // Its progress is independent of the text below it, including on the return trip.
   const seal=document.querySelector('.seal')
-  const chapterNodes=find('main > section, main > .panorama, .story-grid, .event-strip, .next-project, .closing')
+  const chapterNodes=find('main > section, .panorama, .story-grid, .event-strip, .next-project, .closing')
   chapterNodes.forEach(node=>{
     node.classList.add('chapter')
     const decorate=node.matches('.intro, .selection, .services:not(.full), .album-intro, .panorama, .story-grid, .event-strip, .next-project')
@@ -135,12 +136,20 @@
       set(hero, 'dissolve', number(1 - smooth(cap(exit * 1.85))))
     })
     const panorama = document.querySelector('.panorama')
-    at(panorama, ({enter, vw}) => {
-      const open = full() ? smooth(enter(.76, 1)) : 1
-      set(panorama, 'side', number((1 - open) * (vw < 768 ? 15 : 29)) + '%')
-      set(panorama, 'arch', number((1 - open) * 48) + '%')
-      set(panorama, 'zoom', number(1 + (1 - open) * .22))
-      set(panorama, 'visible', number(cap(open * 4 - 3)))
+    const portraitStage=panorama.parentElement
+    portraitStage.classList.add('triptych')
+    // Enter as three separate prints. The details part, then the central
+    // arch opens to reveal the original full-width setting.
+    at(portraitStage, ({enter, top, height, vh}) => {
+      const active=full() && height>vh*1.18
+      const p=active?cap(-top/Math.max(1,height-vh)):1
+      const arrival=active?smooth(enter(.72,.9)):1
+      const part=smooth(cap((p-.035)/.69))
+      const open=smooth(cap((p-.08)/.82))
+      set(panorama,'arrival',number(arrival))
+      set(panorama,'parting',number(part))
+      set(panorama,'open',number(open))
+      set(panorama,'visible',number(smooth(cap((p-.62)/.34))))
     })
   }
 
@@ -195,18 +204,20 @@
     const elapsed=Math.max(1,time-previousTime)
     previousTime=time
     // Ease only the artwork. Native wheel, touch and keyboard scroll are untouched.
-    if(!full() || elapsed>210 || Math.abs(y-follow)>vh*.6 || Math.abs(y-follow)<.45)follow=y
+    if(!full() || prints?.direct() || elapsed>210 || Math.abs(y-follow)>vh*.6 || Math.abs(y-follow)<.45)follow=y
     else follow += (y-follow)*(1-Math.exp(-elapsed/72))
     const offset=y-follow
     if(offset)queue()
     const remaining = Math.max(0, doc.scrollHeight - vh - follow)
     const motion = enabled()
+    const reelBounds=prints?.measure()
     const boxes = tracks.map(({node}) => node.getBoundingClientRect())
     if (galleryBar && mosaic) {
       const rect = mosaic.getBoundingClientRect()
       const travel = Math.max(1, rect.height + galleryBar.offsetHeight - vh)
       set(galleryBar,'position',motion ? number(cap((galleryBar.offsetHeight - rect.top - offset)/travel)) : 0)
     }
+    prints?.paint(reelBounds,offset,elapsed)
     tracks.forEach(({render}, i) => {
       const {height} = boxes[i],top=boxes[i].top+offset
       if (!height) return
@@ -243,6 +254,7 @@
     }
   }
   function refresh() {
+    prints?.refresh()
     if (!full()) introAnimations.forEach(animation => animation.cancel())
     queue()
   }

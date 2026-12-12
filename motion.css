@@ -179,3 +179,44 @@
   .services .seam{top:34px}
 }
 @media print{.seam{display:none}.tile>span,.tile small,.event-strip a{opacity:1}}
+
+/* Frames from the same engagement part around an expanding arch. */
+.panorama .wing{display:none}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:560px){
+  html:not(.still) .portrait-stage.triptych{height:192svh;background:var(--paper)}
+  html:not(.still) .triptych .panorama{
+    position:sticky;top:0;height:100svh;min-height:0;isolation:isolate;background:var(--paper);
+    --closed:calc(1 - var(--open,1));--rim:calc(30% * var(--closed));
+    --rim-y:calc(11% * var(--closed));--arc:calc(22vw * var(--closed));
+    --mat:inset(var(--rim-y) var(--rim) round var(--arc) var(--arc) 0 0)
+  }
+  .triptych .panorama picture,.triptych .panorama:after{clip-path:var(--mat);translate:none}
+  .triptych .panorama:after{background:linear-gradient(0deg,rgba(8,22,15,calc(.64 * var(--visible,1))),transparent 36%)}
+  .triptych .panorama picture img{
+    transform-origin:50% 60%;
+    transform:scale(calc(1 + .13 * var(--closed,0) + .09 * (1 - var(--arrival,1))))
+  }
+  .triptych .panorama .wing{
+    display:block;position:absolute;top:20%;width:23%;height:60%;overflow:hidden;
+    --fly:calc(1 - var(--arrival,1));--depart:var(--parting,1);
+    transform:translate3d(calc(var(--sign) * (var(--fly) * 45% + var(--depart) * 138%)),
+      calc(var(--sign) * (var(--fly) * 28% + var(--depart) * 17%)),0)
+      rotate(calc(var(--sign) * (var(--fly) * 14deg + var(--depart) * 9deg)));
+  }
+  .triptych .wing-left{left:4%;--sign:-1}
+  .triptych .wing-right{right:4%;--sign:1}
+  .triptych .wing img{transform:scale(calc(1.1 + .22 * var(--fly) + .1 * var(--depart)))}
+  .triptych .wing-left img{scale:1.29}
+  .triptych .panorama .seam{top:50%;color:var(--cream)}
+  .still .triptych .wing{display:none}
+}
+@media screen and (prefers-reduced-motion:no-preference) and (min-height:560px) and (max-aspect-ratio:1/1){
+  html:not(.still) .triptych .panorama{
+    --rim:calc(20% * var(--closed));--rim-y:calc(18% * var(--closed));--arc:calc(32vw * var(--closed))
+  }
+  .triptych .panorama .wing{width:30%;height:42%;top:29%}
+  .triptych .wing-left{left:-13%}
+  .triptych .wing-right{right:-13%}
+  .triptych .wing-right img{object-position:72% center}
+  .triptych .wing-left img{object-position:42% center}
+}
