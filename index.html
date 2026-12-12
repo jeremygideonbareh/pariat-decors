@@ -18,20 +18,21 @@ if(true && !location.hash && !el.classList.contains('still')){
  setTimeout(()=>el.classList.remove('opening'),3500)
 }
 </script>
-<link href="style.css?v=2" rel="stylesheet">
-<script src="site.js?v=2" defer></script>
+<link href="style.css?v=3" rel="stylesheet">
+<script src="site.js?v=3" defer></script>
+<script src="scroll.js?v=3" defer></script>
 </head>
 <body id="top" class="home">
 <a href="#main" class="skip">Skip to content</a>
 <header>
-<a class="brand" href="index.html" aria-label="Pariat Decors home"><img src="assets/monogram.svg" alt="" ></a>
+<a class="brand" href="index.html" aria-label="Pariat Decors home"><img src="assets/monogram.svg" alt=""  ></a>
 <nav aria-label="Main" id="nav"><a  href="work/index.html">Work</a><a  href="services/index.html">Services</a><a  href="about/index.html">About</a></nav>
 <a class="enquire pill" href="inquiry/index.html" >Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
 <button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main id="main" tabindex="-1"><section class="hero" aria-label="Pariat Decors">
 <div class="scenery">
-<div class="frame active" aria-hidden="false"><img src="assets/garden.webp" alt="Garden ceremony concept with flowing drapery and a white flower arch" fetchpriority="high"></div><div class="frame " aria-hidden="true"><img src="assets/engagement-table.webp" alt="Pratik and Shalini’s engagement table in Shillong" fetchpriority="low"></div><div class="frame " aria-hidden="true"><img src="assets/dinner.webp" alt="Woodland dinner concept with lanterns and flowers" fetchpriority="low"></div>
+<div class="frame active" aria-hidden="false"><img src="assets/garden.webp" alt="Garden ceremony concept with flowing drapery and a white flower arch"  fetchpriority="high"></div><div class="frame " aria-hidden="true"><img src="assets/engagement-table.webp" alt="Pratik and Shalini’s engagement table in Shillong" width="1280" height="918" fetchpriority="low"></div><div class="frame " aria-hidden="true"><img src="assets/dinner.webp" alt="Woodland dinner concept with lanterns and flowers"  fetchpriority="low"></div>
 </div>
 <div class="curtain" aria-hidden="true"><i></i><i></i></div>
 <div class="hero-copy">
@@ -56,33 +57,38 @@ if(true && !location.hash && !el.classList.contains('still')){
 <button class="round next" aria-label="Next photograph"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:0deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></button></div>
 <span class="sr" id="announcement" aria-live="polite"></span>
 </div></section>
-<section id="featured" class="intro" data-rise>
+<section id="featured" class="intro">
 <small>Shillong, Meghalaya &nbsp; / &nbsp; Est. 1998</small>
 <h2>From the arch at the end of the aisle to the flowers on your table, we design the spaces where you <em>celebrate.</em></h2>
 <a class="line-link" href="about/index.html" >About the studio<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></section>
-<section class="selection"><h2 data-rise>Selected <em>work</em></h2>
-<div class="folio"><article class="project " data-type="Engagement" data-rise>
+<section class="selection"><h2>Selected <em>work</em></h2>
+<div class="folio"><article class="project " data-type="Engagement">
 <a href="work/pratik-and-shalini/index.html">
-<div class="crop" style="view-transition-name:photo-pratik-and-shalini"><img src="assets/pratik-shalini-engagement.webp" alt="Pratik and Shalini raising their joined hands against a backdrop of white flowers" loading="lazy"><span class="view"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span></div>
-<div class="caption"><small>Engagement / Shillong</small><h3>Pratik & Shalini</h3></div></a><button data-save="pratik-and-shalini" aria-label="Save Pratik & Shalini" title="Save project" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z" stroke="currentColor" stroke-width="1.4"/></svg><span>Save project</span></button></article><article class="project " data-type="Wedding" data-rise>
+<div class="crop" style="view-transition-name:photo-pratik-and-shalini"><img src="assets/pratik-shalini-engagement.webp" alt="Pratik and Shalini raising their joined hands against a backdrop of white flowers"  loading="lazy"><span class="view"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span></div>
+<div class="caption"><small>Engagement / Shillong</small><h3>Pratik & Shalini</h3></div></a><button data-save="pratik-and-shalini" aria-label="Save Pratik & Shalini" title="Save project" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z" stroke="currentColor" stroke-width="1.4"/></svg><span>Save project</span></button></article><article class="project " data-type="Wedding">
 <a href="work/lamsuk-and-dawanmi/index.html">
-<div class="crop" style="view-transition-name:photo-lamsuk-and-dawanmi"><img src="assets/lamsuk-dawanmi-wedding.webp" alt="Wedding welcome sign with soft drapes and trailing greenery" loading="lazy"><span class="view"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span></div>
-<div class="caption"><small>Wedding / Jowai</small><h3>Lamsuk & Dawanmi</h3></div></a><button data-save="lamsuk-and-dawanmi" aria-label="Save Lamsuk & Dawanmi" title="Save project" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z" stroke="currentColor" stroke-width="1.4"/></svg><span>Save project</span></button></article><article class="project " data-type="Engagement" data-rise>
+<div class="crop" style="view-transition-name:photo-lamsuk-and-dawanmi"><img src="assets/lamsuk-dawanmi-wedding.webp" alt="Wedding welcome sign with soft drapes and trailing greenery"  loading="lazy"><span class="view"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span></div>
+<div class="caption"><small>Wedding / Jowai</small><h3>Lamsuk & Dawanmi</h3></div></a><button data-save="lamsuk-and-dawanmi" aria-label="Save Lamsuk & Dawanmi" title="Save project" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z" stroke="currentColor" stroke-width="1.4"/></svg><span>Save project</span></button></article><article class="project " data-type="Engagement">
 <a href="work/engagement-florals/index.html">
-<div class="crop" style="view-transition-name:photo-engagement-florals"><img src="assets/roses.jpg" alt="Blush roses cascading over ivory drapery" loading="lazy"><span class="view"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span></div>
+<div class="crop" style="view-transition-name:photo-engagement-florals"><img src="assets/roses.jpg" alt="Blush roses cascading over ivory drapery"  loading="lazy"><span class="view"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span></div>
 <div class="caption"><small>Engagement / Floral décor</small><h3>An engagement in bloom</h3></div></a><button data-save="engagement-florals" aria-label="Save An engagement in bloom" title="Save project" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z" stroke="currentColor" stroke-width="1.4"/></svg><span>Save project</span></button></article></div>
 <a class="line-link" href="work/index.html" >All work<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></section><section class="services ">
-<div class="changing" data-rise><img src="assets/engagement-rings.webp" alt="Pratik and Shalini exchanging rings" class="active" data-service="planning"><img src="assets/roses.jpg" alt="A cascade of pink and white flowers" class="" data-service="decor"><img src="assets/dinner.webp" alt="An imagined outdoor dinner beneath paper lanterns" class="" data-service="catering"></div>
-<div class="offer" data-rise><h2>Our <em>services</em></h2>
+<div class="changing"><img src="assets/engagement-rings.webp" alt="Pratik and Shalini exchanging rings" width="940" height="1590" class="active" data-service="planning"><img src="assets/roses.jpg" alt="A cascade of pink and white flowers"  class="" data-service="decor"><img src="assets/dinner.webp" alt="An imagined outdoor dinner beneath paper lanterns"  class="" data-service="catering"></div>
+<div class="offer"><h2>Our <em>services</em></h2>
 <div class="service" id="planning"><button aria-expanded="true" aria-controls="planning-text">Event Planning<i></i></button><div id="planning-text"><div><p>From the first guest’s arrival to the last toast, we plan the timing and layout around your venue and guest list.</p><a class="line-link" href="inquiry/index.html?service=planning" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="decor"><button aria-expanded="false" aria-controls="decor-text">Pandal & Décor<i></i></button><div id="decor-text"><div><p>We design the pandal, lighting and floral arrangements to suit the setting, from a garden aisle to a banquet hall.</p><a class="line-link" href="inquiry/index.html?service=decor" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="catering"><button aria-expanded="false" aria-controls="catering-text">Catering<i></i></button><div id="catering-text"><div><p>Tell us who’s coming and how you’d like to serve the meal. We’ll help you plan the menu, portions and dietary options.</p><a class="line-link" href="inquiry/index.html?service=catering" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div>
 </div></section>
 <a class="panorama" href="work/pratik-and-shalini/index.html">
   <picture><source media="(max-width: 520px)" srcset="assets/engagement-setting-sm.webp">
-  <img src="assets/engagement-setting.webp" alt="Pratik and Shalini with the hills of Shillong behind them" loading="lazy"></picture>
+  <img src="assets/engagement-setting.webp" alt="Pratik and Shalini with the hills of Shillong behind them" width="1496" height="992" loading="lazy"></picture>
   <span>Pratik & Shalini <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span>
 </a></main>
 <footer>
-<div class="closing" data-rise><svg class="flower" viewBox="0 0 130 98" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<div class="closing">
+<div class="flourish"><svg class="branch" viewBox="0 0 320 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M0 63C61 1 94 69 155 48S243 19 317 53M23 44Q62 26 94 49M133 53Q163 44 184 19M213 33Q245 24 259 10M170 44C198 37 212 64 254 51M57 36Q87 14 120 36"/>
+<path pathLength="1" d="M40 38Q48 14 67 13Q56 32 40 38ZM60 36Q71 41 82 61Q65 57 60 36ZM83 28Q97 16 106 20Q95 29 83 28ZM103 50Q133 67 146 56Q122 54 103 50ZM155 43Q153 25 161 16Q166 31 155 43ZM181 23Q182 11 202 5Q197 18 181 23ZM212 33Q212 14 227 7Q226 24 212 33ZM203 48Q209 66 232 70Q226 53 203 48ZM237 54Q257 60 275 42Q258 43 237 54ZM247 36Q266 19 291 31Q263 31 247 36Z"/>
+<path pathLength="1" d="M16 50Q36 42 53 58Q32 61 16 50ZM125 53Q133 33 120 21Q113 39 125 53ZM174 42Q192 38 203 63Q186 55 174 42ZM94 49Q113 42 107 36T94 49ZM278 41Q298 42 285 62Q286 49 278 41Z"/>
+</svg><svg class="flower" viewBox="0 0 130 98" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path pathLength="1" d="M69 95C61 78 77 62 60 47M65 94C70 83 91 74 98 63M66 83C57 68 32 73 18 55"/>
 <path pathLength="1" d="M67 86C55 72 36 81 25 69C48 68 57 70 67 86ZM56 71C41 64 30 74 14 51Q22 55 27 55C44 55 43 63 56 71ZM52 69C47 58 32 53 32 42C41 48 51 50 52 69Z"/>
 <path pathLength="1" d="M69 86C74 77 86 75 89 73C100 70 108 63 112 56C107 57 97 56 93 59C77 65 81 76 69 86ZM72 87C86 79 102 86 111 71Q108 73 99 73C90 73 81 78 72 87ZM73 81C78 74 71 69 85 54C84 69 81 73 73 81Z"/>
@@ -91,8 +97,14 @@ if(true && !location.hash && !el.classList.contains('still')){
 <path pathLength="1" d="M45 39C51 39 65 39 67 54C57 52 48 46 45 39ZM68 54Q66 42 77 35Q84 31 85 28M81 42Q73 44 68 54M39 25Q48 33 57 32Q63 33 67 46M85 21Q73 21 65 38M45 20C57 18 59 25 65 35M77 20C69 14 61 20 59 24M51 13Q57 14 60 20Q69 7 81 17M47 24C49 30 58 28 63 35M73 23Q66 22 64 29M57 42C61 47 65 47 66 53"/>
 <path pathLength="1" d="M64 72C60 61 52 60 56 55Q60 65 64 72ZM77 77Q89 63 101 61M44 75L32 72M25 58L43 65M85 81L101 77M94 46L100 40M51 32Q56 35 61 36M70 44Q73 41 78 39"/>
 </svg>
-<h2>Tell us about <em>your day.</em></h2><a href="inquiry/index.html" class="pill">Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
-<div class="footline"><a class="wordmark" href="index.html"><img src="assets/pariat-decors-logo.svg" alt="Pariat Decors" loading="lazy"></a>
+<svg class="branch" viewBox="0 0 320 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M0 63C61 1 94 69 155 48S243 19 317 53M23 44Q62 26 94 49M133 53Q163 44 184 19M213 33Q245 24 259 10M170 44C198 37 212 64 254 51M57 36Q87 14 120 36"/>
+<path pathLength="1" d="M40 38Q48 14 67 13Q56 32 40 38ZM60 36Q71 41 82 61Q65 57 60 36ZM83 28Q97 16 106 20Q95 29 83 28ZM103 50Q133 67 146 56Q122 54 103 50ZM155 43Q153 25 161 16Q166 31 155 43ZM181 23Q182 11 202 5Q197 18 181 23ZM212 33Q212 14 227 7Q226 24 212 33ZM203 48Q209 66 232 70Q226 53 203 48ZM237 54Q257 60 275 42Q258 43 237 54ZM247 36Q266 19 291 31Q263 31 247 36Z"/>
+<path pathLength="1" d="M16 50Q36 42 53 58Q32 61 16 50ZM125 53Q133 33 120 21Q113 39 125 53ZM174 42Q192 38 203 63Q186 55 174 42ZM94 49Q113 42 107 36T94 49ZM278 41Q298 42 285 62Q286 49 278 41Z"/>
+</svg></div>
+<h2>Tell us about <em>your day.</em></h2><a href="inquiry/index.html" class="pill">Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
+</div>
+<div class="footline"><a class="wordmark" href="index.html"><img src="assets/pariat-decors-logo.svg" alt="Pariat Decors"  loading="lazy"></a>
 <div><a href="tel:+919863022551">+91 98630 22551</a><a href="https://www.instagram.com/pariatdecors/" target="_blank" rel="noopener noreferrer">@pariatdecors <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
 <nav aria-label="Footer"><a  href="work/index.html">Work</a><a  href="services/index.html">Services</a><a  href="about/index.html">About</a><a href="inquiry/index.html">Enquire</a></nav></div>
 <div class="footbase"><span>© Pariat Decors</span><button id="motion">Motion on</button><a href="#top">Back to top <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-90deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>

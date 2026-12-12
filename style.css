@@ -12,6 +12,7 @@ button,a{cursor:pointer;touch-action:manipulation}
 button{background:none;padding:0;border:0}
 a{text-decoration:none}
 img{display:block;width:100%;object-fit:cover}
+img:where([width][height]){height:auto}
 h1,h2,h3{font:400 clamp(58px,7.5vw,155px)/1.01 var(--serif);letter-spacing:-.055em}
 em{font-weight:400}
 small,.pill,header nav,.hero-copy p,.hero-base,.line-link,.return{font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;line-height:1.5}
@@ -95,10 +96,6 @@ header nav a{position:relative;padding:10px 0}
 .unfold .hero-copy p{animation-delay:.72s}
 .unfold header,.unfold .hero-base{animation-delay:.86s}
 @keyframes arrive{from{opacity:0;translate:0 26px;filter:blur(6px)}to{opacity:1;translate:0 0;filter:blur(0)}}
-.js.ready [data-rise]{transition:opacity 1s var(--ease),translate 1.2s var(--ease),clip-path 1.2s var(--ease)}
-.js.ready [data-rise]:not(.seen){opacity:0;translate:0 36px}
-.js.ready .project[data-rise]:not(.seen){clip-path:inset(14% 0 0)}
-.js.ready .project.seen{clip-path:inset(-5px)}
 ::view-transition-new(root){animation:arrive .55s var(--ease) both}
 /* Portfolio */
 .intro,.selection,.closing,.archive{text-align:center}
@@ -361,9 +358,60 @@ fieldset input[type=checkbox]{height:16px;width:16px}
  .opening .frame img{transform:scale(1.015)}
  .unfold .curtain{display:none}
  .unfold .scenery,.unfold .hero-copy h1,.unfold .hero-copy p,.unfold header,.unfold .hero-base{animation:softFade .5s ease both!important}
- .js.ready [data-rise]{translate:none!important;clip-path:none!important;transition:opacity .4s ease!important}
 }
 @keyframes softFade{from{opacity:0}to{opacity:1}}
 .still,.still *,.still *:before,.still *:after,.still::view-transition-new(root),.still::view-transition-old(root){scroll-behavior:auto!important;transition:none!important;animation:none!important}
 .still .scenery{transform:none}
-.still [data-rise]{opacity:1!important;translate:none!important;clip-path:none!important}
+/* Scroll choreography. The unenhanced layout remains fully readable. */
+.hero-copy{opacity:var(--dissolve,1)}
+.hero-copy h1 span{transform:translateX(calc(-13vw * var(--part,0)))}
+.hero-copy h1 em{transform:translateX(calc(13vw * var(--part,0)))}
+.hero-copy .signature{scale:calc(1 - .4 * var(--part,0))}
+.home .hero{background:var(--paper)}
+.scenery{clip-path:inset(0 calc(10% * var(--part,0)) var(--shift,0px) round 0 0 calc(30% * var(--part,0)) calc(30% * var(--part,0)))}
+.hero-base{opacity:clamp(0,calc(1 - var(--part,0) * 5),1)}
+.word{
+  --show:clamp(0,calc((var(--reveal,1) - var(--stagger,0) * .5) * 2),1);
+  display:inline-block;
+  opacity:calc((.13 + .87 * var(--show)) * (1 - var(--leave,0) * .8));
+  transform:translateY(calc((1 - var(--show)) * .55em - var(--leave,0) * .28em));
+  clip-path:inset(-30% -28% calc(105% - 138% * var(--show)) -28%);
+  vertical-align:baseline;
+}
+.intro .word{clip-path:none;opacity:calc((.23 + .77 * var(--show)) * (1 - var(--leave,0) * .7));transform:translateY(calc((1 - var(--show)) * .23em))}
+.aperture{overflow:hidden;clip-path:inset(0 var(--cut,0%) round var(--corner,0%) var(--corner,0%) 0 0);opacity:var(--exposure,1)}
+.aperture>img{transform:translateY(var(--pan,0%)) scale(var(--magnify,1))}
+.aperture:focus-visible{outline-offset:-5px}
+.crop .view{left:var(--px,50%);top:var(--py,50%)}
+.lift{opacity:calc(.18 + .82 * var(--lift,1));clip-path:inset(-12px -12px calc((1 - var(--lift,1)) * 90% - 12px) -12px)}
+.caption,.next-project a,.footline>.lift{transform:translateY(calc((1 - var(--lift,1)) * 30px))}
+.ruled{position:relative;border-top-color:transparent}
+.ruled:before{content:"";position:absolute;top:-1px;left:0;width:100%;height:1px;background:var(--rule);transform-origin:left;transform:scaleX(var(--rule-progress,1));pointer-events:none}
+.footline.ruled:before,.footbase.ruled:before{background:#fff5;transform-origin:center}
+.next-project.ruled:before{transform-origin:center}
+label.ruled:before{top:auto;bottom:0}
+label.ruled :is(input,select){border-bottom-color:transparent}
+label.ruled:focus-within:before{background:var(--ink);transform:none}
+.service.ruled i{scale:calc(.65 + var(--rule-progress,1) * .35)}
+.flourish{display:flex;align-items:center;justify-content:center;gap:1vw}
+.flourish .flower{margin:0;width:clamp(80px,8vw,155px)}
+.branch{width:min(25vw,320px);opacity:.8}
+.branch:first-child{transform:scaleX(-1)}
+.flourish path{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw,1))}
+.flourish .branch path{stroke-dashoffset:calc(1 - var(--grow,1))}
+.flourish .branch path+path{stroke-dashoffset:clamp(0,calc(1.55 - var(--grow,1) * 1.55),1)}
+.closing.contact{padding-block:clamp(56px,5vw,105px)}
+.closing.contact h2{font-size:clamp(50px,6vw,115px);margin-bottom:0}
+@media(max-width:767px){
+ .branch{width:29vw;stroke-width:1.8}
+ .closing h2 em{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+ .word,.intro .word,.lift{transform:none!important;clip-path:none!important}
+ .aperture>img{transform:none}
+ .service.ruled i{transform:none}
+}
+@media print{
+ .word,.intro .word,.lift,.aperture,.hero-copy,.hero-base,.scenery{opacity:1!important;clip-path:none!important;transform:none!important}
+ .flourish path{stroke-dashoffset:0!important}
+}

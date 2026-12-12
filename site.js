@@ -48,21 +48,6 @@ window.addEventListener('pageshow',()=>setMenu(false))
 
 const hero = $('.hero')
 if (hero) {
-  const landscape = $('.panorama')
-  let last = -1
-  function revealLandscape(){
-    const progress = Math.max(0,Math.min(1,(innerHeight-landscape.getBoundingClientRect().top)/(innerHeight*.75)))
-    const open = fullMotion()?progress*progress*(3-2*progress):1
-    if(open===last)return
-    last=open
-    const narrow=innerWidth<768
-    landscape.style.setProperty('--side',(1-open)*(narrow?14:26)+'%')
-    landscape.style.setProperty('--arch',(1-open)*46+'%')
-    landscape.style.setProperty('--zoom',1+(1-open)*.18)
-    landscape.style.setProperty('--visible',Math.max(0,open*4-3))
-  }
-  revealLandscape()
-  motion.addEventListener('click',revealLandscape)
   const first = $('.frame img')
   const signature = $('.signature')
   if(root.classList.contains('opening')){
@@ -83,21 +68,6 @@ if (hero) {
       window.addEventListener(event,skip,{once:true,passive:true})
     }
   }
-  let scheduled=false
-  function parallax(){
-    if(scheduled) return
-    scheduled=true
-    requestAnimationFrame(()=>{
-      scheduled=false
-      const y=scrollY
-      revealLandscape()
-      if (y<=hero.clientHeight+120) hero.style.setProperty('--shift', (fullMotion()?y*.23:0)+'px')
-    })
-  }
-  window.addEventListener('scroll',parallax,{passive:true})
-  window.addEventListener('resize',parallax)
-  reduced.addEventListener('change',parallax)
-  motion.addEventListener('click',parallax)
   const frames=all('.frame')
   let current=0
   let wipe
@@ -353,19 +323,4 @@ function reloadSaved(){
 }
 window.addEventListener('pageshow',e=>{if(e.persisted) reloadSaved()})
 window.addEventListener('storage',e=>{if(!e.key||e.key===savedKey)reloadSaved()})
-
-if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-      if(!isIntersecting) continue
-      target.classList.add('seen')
-      observer.unobserve(target)
-    }
-  },{rootMargin:'0px 0px -4% 0px'})
-  all('[data-rise]').forEach(item=>{
-    if(item.getBoundingClientRect().bottom<0)item.classList.add('seen')
-    else observer.observe(item)
-  })
-  root.classList.add('ready')
-}
 })()

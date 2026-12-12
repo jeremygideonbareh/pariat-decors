@@ -18,23 +18,29 @@ if(false && !location.hash && !el.classList.contains('still')){
  setTimeout(()=>el.classList.remove('opening'),3500)
 }
 </script>
-<link href="../style.css?v=2" rel="stylesheet">
-<script src="../site.js?v=2" defer></script>
+<link href="../style.css?v=3" rel="stylesheet">
+<script src="../site.js?v=3" defer></script>
+<script src="../scroll.js?v=3" defer></script>
 </head>
 <body id="top" class="inner">
 <a href="#main" class="skip">Skip to content</a>
 <header>
-<a class="brand" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/monogram.svg" alt="" ></a>
+<a class="brand" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/monogram.svg" alt=""  ></a>
 <nav aria-label="Main" id="nav"><a  href="../work/index.html">Work</a><a  href="../services/index.html">Services</a><a aria-current="page" href="../about/index.html">About</a></nav>
 <a class="enquire pill" href="../inquiry/index.html" >Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
 <button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main id="main" tabindex="-1">
-<section class="about"><div data-rise><small>Meghalaya, India</small><h1>In Shillong<br><em>since 1998.</em></h1>
+<section class="about"><div><small>Meghalaya, India</small><h1>In Shillong<br><em>since 1998.</em></h1>
 <p>Our work often begins with a place. A clearing among the pines in Jowai. A terrace looking out over the hills of Shillong. A hall ready for a wedding dinner.</p><p>At Pariat Decors, we bring the plans for the day, the pandal, the flowers and the food together. Some families come to us for a single backdrop. Others ask us to plan the whole celebration.</p><a class="line-link" href="../services/index.html" >Our services<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
-<figure data-rise><img src="../assets/engagement-setting.webp" alt="The engagement of Pratik and Shalini in the hills of Shillong" ><figcaption>Pratik & Shalini, Shillong</figcaption></figure></section></main>
+<figure><div class="landscape"><img src="../assets/engagement-setting.webp" alt="The engagement of Pratik and Shalini in the hills of Shillong" width="1496" height="992" ></div><figcaption>Pratik & Shalini, Shillong</figcaption></figure></section></main>
 <footer>
-<div class="closing" data-rise><svg class="flower" viewBox="0 0 130 98" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<div class="closing">
+<div class="flourish"><svg class="branch" viewBox="0 0 320 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M0 63C61 1 94 69 155 48S243 19 317 53M23 44Q62 26 94 49M133 53Q163 44 184 19M213 33Q245 24 259 10M170 44C198 37 212 64 254 51M57 36Q87 14 120 36"/>
+<path pathLength="1" d="M40 38Q48 14 67 13Q56 32 40 38ZM60 36Q71 41 82 61Q65 57 60 36ZM83 28Q97 16 106 20Q95 29 83 28ZM103 50Q133 67 146 56Q122 54 103 50ZM155 43Q153 25 161 16Q166 31 155 43ZM181 23Q182 11 202 5Q197 18 181 23ZM212 33Q212 14 227 7Q226 24 212 33ZM203 48Q209 66 232 70Q226 53 203 48ZM237 54Q257 60 275 42Q258 43 237 54ZM247 36Q266 19 291 31Q263 31 247 36Z"/>
+<path pathLength="1" d="M16 50Q36 42 53 58Q32 61 16 50ZM125 53Q133 33 120 21Q113 39 125 53ZM174 42Q192 38 203 63Q186 55 174 42ZM94 49Q113 42 107 36T94 49ZM278 41Q298 42 285 62Q286 49 278 41Z"/>
+</svg><svg class="flower" viewBox="0 0 130 98" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path pathLength="1" d="M69 95C61 78 77 62 60 47M65 94C70 83 91 74 98 63M66 83C57 68 32 73 18 55"/>
 <path pathLength="1" d="M67 86C55 72 36 81 25 69C48 68 57 70 67 86ZM56 71C41 64 30 74 14 51Q22 55 27 55C44 55 43 63 56 71ZM52 69C47 58 32 53 32 42C41 48 51 50 52 69Z"/>
 <path pathLength="1" d="M69 86C74 77 86 75 89 73C100 70 108 63 112 56C107 57 97 56 93 59C77 65 81 76 69 86ZM72 87C86 79 102 86 111 71Q108 73 99 73C90 73 81 78 72 87ZM73 81C78 74 71 69 85 54C84 69 81 73 73 81Z"/>
@@ -43,8 +49,14 @@ if(false && !location.hash && !el.classList.contains('still')){
 <path pathLength="1" d="M45 39C51 39 65 39 67 54C57 52 48 46 45 39ZM68 54Q66 42 77 35Q84 31 85 28M81 42Q73 44 68 54M39 25Q48 33 57 32Q63 33 67 46M85 21Q73 21 65 38M45 20C57 18 59 25 65 35M77 20C69 14 61 20 59 24M51 13Q57 14 60 20Q69 7 81 17M47 24C49 30 58 28 63 35M73 23Q66 22 64 29M57 42C61 47 65 47 66 53"/>
 <path pathLength="1" d="M64 72C60 61 52 60 56 55Q60 65 64 72ZM77 77Q89 63 101 61M44 75L32 72M25 58L43 65M85 81L101 77M94 46L100 40M51 32Q56 35 61 36M70 44Q73 41 78 39"/>
 </svg>
-<h2>Tell us about <em>your day.</em></h2><a href="../inquiry/index.html" class="pill">Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
-<div class="footline"><a class="wordmark" href="../index.html"><img src="../assets/pariat-decors-logo.svg" alt="Pariat Decors" loading="lazy"></a>
+<svg class="branch" viewBox="0 0 320 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M0 63C61 1 94 69 155 48S243 19 317 53M23 44Q62 26 94 49M133 53Q163 44 184 19M213 33Q245 24 259 10M170 44C198 37 212 64 254 51M57 36Q87 14 120 36"/>
+<path pathLength="1" d="M40 38Q48 14 67 13Q56 32 40 38ZM60 36Q71 41 82 61Q65 57 60 36ZM83 28Q97 16 106 20Q95 29 83 28ZM103 50Q133 67 146 56Q122 54 103 50ZM155 43Q153 25 161 16Q166 31 155 43ZM181 23Q182 11 202 5Q197 18 181 23ZM212 33Q212 14 227 7Q226 24 212 33ZM203 48Q209 66 232 70Q226 53 203 48ZM237 54Q257 60 275 42Q258 43 237 54ZM247 36Q266 19 291 31Q263 31 247 36Z"/>
+<path pathLength="1" d="M16 50Q36 42 53 58Q32 61 16 50ZM125 53Q133 33 120 21Q113 39 125 53ZM174 42Q192 38 203 63Q186 55 174 42ZM94 49Q113 42 107 36T94 49ZM278 41Q298 42 285 62Q286 49 278 41Z"/>
+</svg></div>
+<h2>Tell us about <em>your day.</em></h2><a href="../inquiry/index.html" class="pill">Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
+</div>
+<div class="footline"><a class="wordmark" href="../index.html"><img src="../assets/pariat-decors-logo.svg" alt="Pariat Decors"  loading="lazy"></a>
 <div><a href="tel:+919863022551">+91 98630 22551</a><a href="https://www.instagram.com/pariatdecors/" target="_blank" rel="noopener noreferrer">@pariatdecors <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
 <nav aria-label="Footer"><a  href="../work/index.html">Work</a><a  href="../services/index.html">Services</a><a aria-current="page" href="../about/index.html">About</a><a href="../inquiry/index.html">Enquire</a></nav></div>
 <div class="footbase"><span>© Pariat Decors</span><button id="motion">Motion on</button><a href="#top">Back to top <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-90deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
