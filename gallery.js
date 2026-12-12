@@ -2,7 +2,7 @@
   'use strict'
   const $ = (selector, node = document) => node.querySelector(selector)
   const all = (selector, node = document) => Array.from(node.querySelectorAll(selector))
-  const full = () => !document.documentElement.classList.contains('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  const full = () => !document.documentElement.matches('.still,.gentle')
   const ease = 'cubic-bezier(.19,.78,.21,1)'
   const animate = (node, frames, duration, delay = 0) => {
     if (full()) node.animate(frames, {duration, delay, easing:ease, fill:'backwards'})

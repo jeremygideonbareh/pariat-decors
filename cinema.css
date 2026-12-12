@@ -1,0 +1,116 @@
+/* Motion is an enhancement. Without the animation code the entire page flows normally. */
+html.lenis{scroll-behavior:auto}
+#enable-motion{
+  position:fixed;z-index:12;right:var(--pad);bottom:78px;padding:12px 18px;
+  border-radius:100px;font-size:12px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);
+  box-shadow:0 5px 18px #101f191f
+}
+.passage-prints{display:none}
+.overture{background:var(--paper)}
+.film .overture{height:258svh;position:relative}
+.film .overture .hero{
+  position:sticky;top:0;min-height:0;overflow:clip;background:#17271f;
+  --shift:0px!important;--part:0!important;--dissolve:1!important
+}
+.film .scenery{clip-path:none;transform-origin:50% 54%}
+.hero h1 b{display:inline-block;font-weight:inherit}
+.film .hero .hero-copy h1 :is(span,em){animation:none!important}
+.film .passage-prints{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:4;
+  pointer-events:none;overflow:hidden;visibility:hidden
+}
+.air-print,.centre-print{position:absolute;background:var(--cream);box-shadow:0 2vh 6vh #020d0852;opacity:0;transition:opacity .25s}
+.passage-prints .developed{opacity:1}
+.air-print{width:min(25vw,39svh);aspect-ratio:4/5;overflow:hidden;border:clamp(4px,.54vw,11px) solid var(--cream)}
+.air-print img,.centre-print img{height:100%;width:100%}
+.air-print img{scale:1.08}
+.centre-print{
+  inset:0;overflow:hidden;clip-path:inset(18% 34% 18% 34%);
+  background:#25352a;box-shadow:none
+}
+.centre-print img{object-position:50% 22%}
+.centre-print:after{
+  position:absolute;inset:0;content:"";
+  background:linear-gradient(0deg,#081509ac,transparent 40%)
+}
+.hero-event{
+  position:absolute;left:var(--pad);bottom:clamp(42px,6svh,88px);
+  color:var(--cream);z-index:5;visibility:hidden
+}
+.hero-event span{display:block;font:400 clamp(50px,6.4vw,113px)/1.12 var(--serif);letter-spacing:-.048em;margin-top:9px}
+.hero-event .arrow{height:.62em;width:.62em;margin-left:12px}
+.hero-event:hover .arrow{translate:4px -4px}
+.hero:not(.in-frame) .frame.active:after,.hero:not(.in-frame) .scroll .arrow,.hero:not(.in-frame) .sound i{animation-play-state:paused!important}
+.film .service-story{position:relative}
+.film .service-story.run{height:244svh;background:#e7ebe2}
+.film .service-story.run .services{position:sticky;top:0;min-height:100svh;padding-block:6svh;overflow:clip;clip-path:none}
+.run .changing{height:76svh;aspect-ratio:auto;align-self:center}
+.run .service button{font-size:clamp(30px,min(3.2vw,5.1svh),70px);padding:.46em 0}
+.run .offer h2{font-size:clamp(46px,min(6.3vw,10svh),130px);margin-bottom:.44em}
+.run .services .seam{top:5svh}
+.run .service{position:relative}
+.run .service:after{
+  position:absolute;top:-1px;width:100%;height:2px;content:"";left:0;
+  background:var(--ink);transform-origin:left;transform:scaleX(var(--track,0))
+}
+.run .changing img{transition:none;opacity:0}
+.run .changing img.active,.run .changing img.retiring{opacity:1}
+.run .changing img.active{z-index:1}
+.run .changing img.retiring{z-index:0}
+.film .service-story.run:has(.full){background:var(--paper)}
+.film .service-story.run .full{min-height:100svh}
+.film .album-intro{isolation:isolate}
+.film .fan button{transition:scale .45s var(--ease),translate .45s var(--ease)}
+.film .fan button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.film .wall .tile,.film .collection:not(.index) .project{position:relative}
+.film .tile>span,.film .project .crop{backface-visibility:hidden}
+.film .wall .mosaic{overflow:clip;overflow-clip-margin:8px}
+.film .wall .gallery-bar,.film .archive .filters{
+  box-shadow:0 10px 22px -16px rgb(16 35 22 / calc(.27 * var(--rule-strength,0)))
+}
+.film .collection:not(.index) .crop,.film .story-grid .aperture,.film .mosaic .tile>span{
+  transform-origin:50% 62%;
+  transform:translate3d(calc(var(--direction,1) * (var(--drift,0) - var(--pass,0)) * 14%),calc(var(--drift,0) * 13%),0)
+    rotate(calc(var(--direction,1) * (var(--drift,0) - var(--pass,0)) * 12deg))
+    scale(calc(1 - .23 * var(--drift,0) - .15 * var(--pass,0)))
+}
+.film .mosaic .tile>span{
+  clip-path:inset(calc(26% * var(--drift,0)) calc(17% * var(--drift,0)) 0 round calc(48% * var(--drift,0)) calc(48% * var(--drift,0)) 0 0)
+}
+.film .story-grid .aperture:focus-visible,.film .mosaic .tile:focus-visible>span{
+  transform:none;clip-path:none
+}
+.film .wall .tile:focus-visible,.film .project:focus-within{translate:none!important;rotate:none!important}
+.film footer{position:relative;isolation:isolate;overflow:hidden}
+.film .wordmark{transform-origin:left bottom}
+.film .story .portrait,.film .story-grid,.film .landscape{isolation:isolate}
+.film .closing .flourish{transform-origin:center bottom}
+@media(prefers-color-scheme:dark){
+  .film .service-story.run{background:#26372c}
+  .air-print{background:var(--paper)}
+}
+@media(max-width:767px){
+  .air-print{width:min(42vw,31svh)}
+  .hero-event span{font-size:min(12vw,72px)}
+  .hero-event small{font-size:10px}
+  .hero-event .arrow{margin-left:5px}
+  .centre-print img{object-position:49% 43%}
+  .film .service-story.run .services{
+    display:flex;justify-content:center;flex-direction:column;gap:3svh;
+    padding:4svh var(--pad);height:100svh
+  }
+  .run .offer{width:100%}
+  .run .offer h1,.run .offer h2{font-size:clamp(39px,6.1svh,58px);margin-bottom:2svh}
+  .run .changing{height:33svh;flex-shrink:1;width:100%;min-height:15svh}
+  .run .changing [data-service=planning]{object-position:50% 39%}
+  .run .service button{font-size:clamp(26px,3.75svh,35px);padding:.36em 0}
+  .run .service p{font-size:14px;line-height:1.44}
+  .run .service a{margin:2px 0 9px}
+  .run .services .seam{display:none}
+  .film .wordmark{transform-origin:center}
+}
+@media print{
+ .film .overture,.film .service-story.run{height:auto}
+ .film .overture .hero,.film .service-story.run .services{position:relative}
+ .film .passage-prints,.film .hero-event,#enable-motion{display:none}
+}

@@ -338,9 +338,9 @@ fieldset input[type=checkbox]{height:16px;width:16px}
  header .brand{width:43px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after,::view-transition-new(root),::view-transition-old(root){scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ html:not(.explicit-motion),html:not(.explicit-motion) *,html:not(.explicit-motion) *:before,html:not(.explicit-motion) *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
  .opening .frame img{transform:scale(1.015)}
- .unfold .curtain{display:none}
+ .unfold:not(.explicit-motion) .curtain{display:none}
 }
 @keyframes softFade{from{opacity:0}to{opacity:1}}
 .still,.still *,.still *:before,.still *:after,.still::view-transition-new(root),.still::view-transition-old(root){scroll-behavior:auto!important;transition:none!important;animation:none!important}
@@ -390,8 +390,8 @@ label.ruled:focus-within:before{background:var(--ink);transform:none}
  .closing h2 em{white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){
- .word,.intro .word,.lift{transform:none!important;clip-path:none!important}
- .aperture>img{transform:none}
+ html:not(.explicit-motion) :is(.word,.intro .word,.lift){transform:none!important;clip-path:none!important}
+ html:not(.explicit-motion) .aperture>img{transform:none}
  .service.ruled i{transform:none}
 }
 @media print{

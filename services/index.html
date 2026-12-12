@@ -12,20 +12,30 @@
 <script>
 const el=document.documentElement
 el.classList.add('js')
-try{if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')}catch{}
+try{
+ if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')
+ if(localStorage.getItem('pariat.motion.v2')==='full') el.classList.add('explicit-motion')
+}catch{}
+el.classList.toggle('gentle',matchMedia('(prefers-reduced-motion:reduce)').matches&&!el.classList.contains('explicit-motion'))
 if(!el.classList.contains('still')){
  el.classList.add('opening')
  window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
-<link href="../style.css?v=5" rel="stylesheet">
-<link href="../gallery.css?v=5" rel="stylesheet">
-<link href="../motion.css?v=5" rel="stylesheet">
-<link href="../prints.css?v=5" rel="stylesheet">
-<script src="../site.js?v=5" defer></script>
-<script src="../prints.js?v=5" defer></script>
-<script src="../scroll.js?v=5" defer></script>
-<script src="../gallery.js?v=5" defer></script>
+<link href="../vendor/lenis.css" rel="stylesheet">
+<link href="../style.css?v=6" rel="stylesheet">
+<link href="../gallery.css?v=6" rel="stylesheet">
+<link href="../motion.css?v=6" rel="stylesheet">
+<link href="../prints.css?v=6" rel="stylesheet">
+<link href="../cinema.css?v=6" rel="stylesheet">
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
+<script src="../vendor/lenis.min.js" defer></script>
+<script src="../site.js?v=6" defer></script>
+<script src="../prints.js?v=6" defer></script>
+<script src="../scroll.js?v=6" defer></script>
+<script src="../gallery.js?v=6" defer></script>
+<script src="../cinema.js?v=6" defer></script>
 </head>
 <body id="top" class="inner">
 <div class="passage" aria-hidden="true">
@@ -58,17 +68,18 @@ if(!el.classList.contains('still')){
   </div>
 </div>
 <a href="#main" class="skip">Skip to content</a>
+<button id="enable-motion" hidden>Enable full motion</button>
 <header>
 <a class="brand" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/monogram.svg" alt=""  ></a>
 <nav aria-label="Main" id="nav"><a  href="../work/index.html">Events</a><a  href="../gallery/index.html">Gallery</a><a aria-current="page" href="../services/index.html">Services</a><a  href="../about/index.html">About</a></nav>
 <a class="enquire pill" href="../inquiry/index.html" >Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
 <button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 </header>
-<main id="main" tabindex="-1"><section class="services full">
+<main id="main" tabindex="-1"><div class="service-story"><section class="services full">
 <div class="changing"><img src="../assets/engagement-rings.webp" alt="Pratik and Shalini exchanging rings" width="940" height="1590" class="active" data-service="planning"><img src="../assets/roses.jpg" alt="A cascade of pink and white flowers"  class="" data-service="decor"><img src="../assets/dinner.webp" alt="An imagined outdoor dinner beneath paper lanterns"  class="" data-service="catering"></div>
 <div class="offer"><h1>Our <em>services</em></h1>
 <div class="service" id="planning"><button aria-expanded="true" aria-controls="planning-text">Event Planning<i></i></button><div id="planning-text"><div><p>From the first guest’s arrival to the last toast, we plan the timing and layout around your venue and guest list.</p><a class="line-link" href="../inquiry/index.html?service=planning" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="decor"><button aria-expanded="false" aria-controls="decor-text">Pandal & Décor<i></i></button><div id="decor-text"><div><p>We design the pandal, lighting and floral arrangements to suit the setting, from a garden aisle to a banquet hall.</p><a class="line-link" href="../inquiry/index.html?service=decor" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="catering"><button aria-expanded="false" aria-controls="catering-text">Catering<i></i></button><div id="catering-text"><div><p>Tell us who’s coming and how you’d like to serve the meal. We’ll help you plan the menu, portions and dietary options.</p><a class="line-link" href="../inquiry/index.html?service=catering" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div>
-</div></section></main>
+</div></section></div></main>
 
 <footer>
 <div class="closing">

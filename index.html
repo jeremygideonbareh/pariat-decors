@@ -12,20 +12,30 @@
 <script>
 const el=document.documentElement
 el.classList.add('js')
-try{if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')}catch{}
+try{
+ if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')
+ if(localStorage.getItem('pariat.motion.v2')==='full') el.classList.add('explicit-motion')
+}catch{}
+el.classList.toggle('gentle',matchMedia('(prefers-reduced-motion:reduce)').matches&&!el.classList.contains('explicit-motion'))
 if(!el.classList.contains('still')){
  el.classList.add('opening')
  window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
-<link href="style.css?v=5" rel="stylesheet">
-<link href="gallery.css?v=5" rel="stylesheet">
-<link href="motion.css?v=5" rel="stylesheet">
-<link href="prints.css?v=5" rel="stylesheet">
-<script src="site.js?v=5" defer></script>
-<script src="prints.js?v=5" defer></script>
-<script src="scroll.js?v=5" defer></script>
-<script src="gallery.js?v=5" defer></script>
+<link href="vendor/lenis.css" rel="stylesheet">
+<link href="style.css?v=6" rel="stylesheet">
+<link href="gallery.css?v=6" rel="stylesheet">
+<link href="motion.css?v=6" rel="stylesheet">
+<link href="prints.css?v=6" rel="stylesheet">
+<link href="cinema.css?v=6" rel="stylesheet">
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="site.js?v=6" defer></script>
+<script src="prints.js?v=6" defer></script>
+<script src="scroll.js?v=6" defer></script>
+<script src="gallery.js?v=6" defer></script>
+<script src="cinema.js?v=6" defer></script>
 </head>
 <body id="top" class="home">
 <div class="passage" aria-hidden="true">
@@ -58,13 +68,14 @@ if(!el.classList.contains('still')){
   </div>
 </div>
 <a href="#main" class="skip">Skip to content</a>
+<button id="enable-motion" hidden>Enable full motion</button>
 <header>
 <a class="brand" href="index.html" aria-label="Pariat Decors home"><img src="assets/monogram.svg" alt=""  ></a>
 <nav aria-label="Main" id="nav"><a  href="work/index.html">Events</a><a  href="gallery/index.html">Gallery</a><a  href="services/index.html">Services</a><a  href="about/index.html">About</a></nav>
 <a class="enquire pill" href="inquiry/index.html" >Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
 <button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 </header>
-<main id="main" tabindex="-1"><section class="hero" aria-label="Pariat Decors">
+<main id="main" tabindex="-1"><div class="overture"><section class="hero" aria-label="Pariat Decors">
 <div class="scenery">
 <div class="frame active" aria-hidden="false"><img src="assets/garden.webp" alt="Garden ceremony concept with flowing drapery and a white flower arch"  fetchpriority="high"></div><div class="frame " aria-hidden="true"><img src="assets/engagement-table.webp" alt="Pratik and Shalini’s engagement table in Shillong" width="1280" height="918" fetchpriority="low"></div><div class="frame " aria-hidden="true"><img src="assets/dinner.webp" alt="Woodland dinner concept with lanterns and flowers"  fetchpriority="low"></div>
 </div>
@@ -89,7 +100,13 @@ if(!el.classList.contains('still')){
 <button class="round prev" aria-label="Previous photograph"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:180deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></button>
 <button class="round next" aria-label="Next photograph"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:0deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></button></div>
 <span class="sr" id="announcement" aria-live="polite"></span>
-</div></section>
+</div>
+<div class="passage-prints" aria-hidden="true">
+<div class="air-print"><img src="assets/gallery/De__rb6ATSB-04-sm.webp" alt="" width="1440" height="1800" decoding="sync"></div><div class="air-print"><img src="assets/gallery/De__rb6ATSB-07-sm.webp" alt="" width="1440" height="1800" decoding="sync"></div><div class="air-print"><img src="assets/gallery/De__rb6ATSB-08-sm.webp" alt="" width="1440" height="1800" decoding="sync"></div><div class="air-print"><img src="assets/gallery/De__rb6ATSB-16-sm.webp" alt="" width="1440" height="1800" decoding="sync"></div>
+<div class="centre-print"><img src="assets/gallery/De__rb6ATSB-15.webp" alt="" width="1440" height="1800" decoding="sync"></div>
+</div>
+<a class="hero-event" href="work/pratik-and-shalini/index.html" hidden><small>Engagement &nbsp; / &nbsp; Shillong</small><span>Pratik &amp; <em>Shalini</em> <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></span></a>
+</section></div>
 <section id="featured" class="intro">
 <small>Shillong, Meghalaya &nbsp; / &nbsp; Est. 1998</small>
 <h2>From the arch at the end of the aisle to the flowers on your table, we design the spaces where you <em>celebrate.</em></h2>
@@ -119,11 +136,11 @@ if(!el.classList.contains('still')){
 <span class="ev-index" aria-live="polite" aria-atomic="true">01</span><div class="ev-rule"></div><span>05</span>
 <button class="round" aria-controls="event-prints" aria-label="Next event"><svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:0deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></button>
 </div>
-</div></section><section class="services ">
+</div></section><div class="service-story"><section class="services ">
 <div class="changing"><img src="assets/engagement-rings.webp" alt="Pratik and Shalini exchanging rings" width="940" height="1590" class="active" data-service="planning"><img src="assets/roses.jpg" alt="A cascade of pink and white flowers"  class="" data-service="decor"><img src="assets/dinner.webp" alt="An imagined outdoor dinner beneath paper lanterns"  class="" data-service="catering"></div>
 <div class="offer"><h2>Our <em>services</em></h2>
 <div class="service" id="planning"><button aria-expanded="true" aria-controls="planning-text">Event Planning<i></i></button><div id="planning-text"><div><p>From the first guest’s arrival to the last toast, we plan the timing and layout around your venue and guest list.</p><a class="line-link" href="inquiry/index.html?service=planning" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="decor"><button aria-expanded="false" aria-controls="decor-text">Pandal & Décor<i></i></button><div id="decor-text"><div><p>We design the pandal, lighting and floral arrangements to suit the setting, from a garden aisle to a banquet hall.</p><a class="line-link" href="inquiry/index.html?service=decor" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="catering"><button aria-expanded="false" aria-controls="catering-text">Catering<i></i></button><div id="catering-text"><div><p>Tell us who’s coming and how you’d like to serve the meal. We’ll help you plan the menu, portions and dietary options.</p><a class="line-link" href="inquiry/index.html?service=catering" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div>
-</div></section>
+</div></section></div>
 <section class="album-intro" id="photos">
 <h2>Photo <em>gallery</em></h2>
 <div class="fan"><button data-slot="0" style="--slot:-2;z-index:1"><img src="assets/gallery/DgEkpj0J9_P-01-sm.webp" alt="White seating beneath layers of drapery" width="720" height="1280" loading="lazy"></button><button data-slot="1" style="--slot:-1;z-index:2"><img src="assets/gallery/De__rb6ATSB-01-sm.webp" alt="Pratik and Shalini under a blue sky" width="1440" height="1800" loading="lazy"></button><button data-slot="2" style="--slot:0;z-index:3"><img src="assets/gallery/DfOu6laEvdl-03-sm.webp" alt="A canopy of lights above Tracy and Marvin" width="1440" height="1800" loading="lazy"></button><button data-slot="3" style="--slot:1;z-index:2"><img src="assets/gallery/De42g2lS3IH-01-sm.webp" alt="Blush roses over the engagement table" width="1560" height="1560" loading="lazy"></button><button data-slot="4" style="--slot:2;z-index:1"><img src="assets/gallery/DfOu6laEvdl-09-sm.webp" alt="The couple beside their floral welcome sign" width="1440" height="1800" loading="lazy"></button></div>

@@ -59,20 +59,30 @@ ${home?'<link rel="preload" as="image" href="assets/garden.webp" fetchpriority="
 <script>
 const el=document.documentElement
 el.classList.add('js')
-try{if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')}catch{}
+try{
+ if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')
+ if(localStorage.getItem('pariat.motion.v2')==='full') el.classList.add('explicit-motion')
+}catch{}
+el.classList.toggle('gentle',matchMedia('(prefers-reduced-motion:reduce)').matches&&!el.classList.contains('explicit-motion'))
 if(!el.classList.contains('still')){
  el.classList.add('opening')
  window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
-<link href="${root}style.css?v=5" rel="stylesheet">
-<link href="${root}gallery.css?v=5" rel="stylesheet">
-<link href="${root}motion.css?v=5" rel="stylesheet">
-<link href="${root}prints.css?v=5" rel="stylesheet">
-<script src="${root}site.js?v=5" defer></script>
-<script src="${root}prints.js?v=5" defer></script>
-<script src="${root}scroll.js?v=5" defer></script>
-<script src="${root}gallery.js?v=5" defer></script>
+<link href="${root}vendor/lenis.css" rel="stylesheet">
+<link href="${root}style.css?v=6" rel="stylesheet">
+<link href="${root}gallery.css?v=6" rel="stylesheet">
+<link href="${root}motion.css?v=6" rel="stylesheet">
+<link href="${root}prints.css?v=6" rel="stylesheet">
+<link href="${root}cinema.css?v=6" rel="stylesheet">
+<script src="${root}vendor/gsap.min.js" defer></script>
+<script src="${root}vendor/ScrollTrigger.min.js" defer></script>
+<script src="${root}vendor/lenis.min.js" defer></script>
+<script src="${root}site.js?v=6" defer></script>
+<script src="${root}prints.js?v=6" defer></script>
+<script src="${root}scroll.js?v=6" defer></script>
+<script src="${root}gallery.js?v=6" defer></script>
+<script src="${root}cinema.js?v=6" defer></script>
 </head>
 <body id="top" class="${home?'home':'inner'}">
 <div class="passage" aria-hidden="true">
@@ -88,6 +98,7 @@ if(!el.classList.contains('still')){
   </div>
 </div>
 <a href="#main" class="skip">Skip to content</a>
+<button id="enable-motion" hidden>Enable full motion</button>
 <header>
 <a class="brand" href="${root}index.html" aria-label="Pariat Decors home">${photo('monogram.svg','','')}</a>
 <nav aria-label="Main" id="nav">${links}</nav>
@@ -116,7 +127,7 @@ const branch=`<svg class="branch" viewBox="0 0 320 84" fill="none" stroke="curre
 <path pathLength="1" d="M16 50Q36 42 53 58Q32 61 16 50ZM125 53Q133 33 120 21Q113 39 125 53ZM174 42Q192 38 203 63Q186 55 174 42ZM94 49Q113 42 107 36T94 49ZM278 41Q298 42 285 62Q286 49 278 41Z"/>
 </svg>`
 function hero(){
- return `<section class="hero" aria-label="Pariat Decors">
+ return `<div class="overture"><section class="hero" aria-label="Pariat Decors">
 <div class="scenery">
 ${[['garden.webp','Garden ceremony concept with flowing drapery and a white flower arch'],['engagement-table.webp','Pratik and Shalini’s engagement table in Shillong'],['dinner.webp','Woodland dinner concept with lanterns and flowers']].map(([src,alt],i)=>`<div class="frame ${i?'':'active'}" aria-hidden="${!!i}">${photo(src,alt,i?'fetchpriority="low"':'fetchpriority="high"')}</div>`).join('')}
 </div>
@@ -132,7 +143,13 @@ ${[['garden.webp','Garden ceremony concept with flowing drapery and a white flow
 <button class="round prev" aria-label="Previous photograph">${arrow(180)}</button>
 <button class="round next" aria-label="Next photograph">${arrow(0)}</button></div>
 <span class="sr" id="announcement" aria-live="polite"></span>
-</div></section>`
+</div>
+<div class="passage-prints" aria-hidden="true">
+${[4,7,8,16].map(id=>`<div class="air-print">${photo(thumb(getShot(id)),'','decoding="sync"')}</div>`).join('')}
+<div class="centre-print">${photo(getShot(15).file,'','decoding="sync"')}</div>
+</div>
+<a class="hero-event" href="work/pratik-and-shalini/index.html" hidden><small>Engagement &nbsp; / &nbsp; Shillong</small><span>Pratik &amp; <em>Shalini</em> ${arrow()}</span></a>
+</section></div>`
 }
 function card(p,i,archive=false){
  const shots=related(p.id)
@@ -143,11 +160,11 @@ function card(p,i,archive=false){
 <div class="caption"><small>${p.type} / ${p.location}</small><h3>${p.title}</h3></div></a>${save(p)}${archive&&shots.length?`<a class="browse" href="${root}gallery/index.html?event=${p.id}">View ${shots.length} ${shots.length===1?'image':'images'} ${arrow()}</a>`:''}</article>`
 }
 function serviceList(full){
- return `<section class="services ${full?'full':''}">
+ return `<div class="service-story"><section class="services ${full?'full':''}">
 <div class="changing">${services.map(([id,name,txt,img,alt],i)=>photo(img,alt,`class="${i?'':'active'}" data-service="${id}"`)).join('')}</div>
 <div class="offer">${full?'<h1>Our <em>services</em></h1>':'<h2>Our <em>services</em></h2>'}
 ${services.map(([id,name,txt],i)=>`<div class="service" id="${id}"><button aria-expanded="${!i}" aria-controls="${id}-text">${name}<i></i></button><div id="${id}-text"><div><p>${txt}</p>${link(root+'inquiry/index.html?service='+id,'Enquire')}</div></div></div>`).join('')}
-</div></section>`
+</div></section></div>`
 }
 page('','Home','Wedding and event planning, pandal, décor and catering in Shillong, Meghalaya. Explore the work of Pariat Decors, established in 1998.',()=>hero()+`
 <section id="featured" class="intro">

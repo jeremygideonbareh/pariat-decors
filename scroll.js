@@ -4,7 +4,7 @@
   const doc = document.documentElement
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   const enabled = () => !doc.classList.contains('still')
-  const full = () => enabled() && !reduce.matches
+  const full = () => enabled() && !doc.classList.contains('gentle')
   const find = selector => [...document.querySelectorAll(selector)]
   const cap = p => Math.max(0, Math.min(1, p))
   const smooth = p => p * p * (3 - 2 * p)
@@ -25,6 +25,7 @@
 
   // A staggered mask on each word keeps the line breaks responsive.
   function composeHeading(heading) {
+    if(!heading.hasAttribute('aria-label'))heading.setAttribute('aria-label',heading.innerText.replace(/\s+/g,' ').trim())
     const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
     const nodes = []
     while (walker.nextNode()) nodes.push(walker.currentNode)
@@ -36,6 +37,7 @@
         else {
           const word = document.createElement('span')
           word.className = 'word'
+          word.setAttribute('aria-hidden','true')
           word.textContent = part
           fragment.append(word)
           words.push(word)
@@ -66,7 +68,7 @@
   // A smaller version of the entrance seal opens locally at each chapter.
   // Its progress is independent of the text below it, including on the return trip.
   const seal=document.querySelector('.seal')
-  const chapterNodes=find('main > section, .panorama, .story-grid, .event-strip, .next-project, .closing')
+  const chapterNodes=find('main > section, .hero, .services, .panorama, .story-grid, .event-strip, .next-project, .closing')
   chapterNodes.forEach(node=>{
     node.classList.add('chapter')
     const decorate=node.matches('.intro, .selection, .services:not(.full), .album-intro, .panorama, .story-grid, .event-strip, .next-project')
@@ -204,12 +206,12 @@
     const elapsed=Math.max(1,time-previousTime)
     previousTime=time
     // Ease only the artwork. Native wheel, touch and keyboard scroll are untouched.
-    if(!full() || prints?.direct() || elapsed>210 || Math.abs(y-follow)>vh*.6 || Math.abs(y-follow)<.45)follow=y
+    if(!full() || doc.classList.contains('lenis') || prints?.direct() || elapsed>210 || Math.abs(y-follow)>vh*.6 || Math.abs(y-follow)<.45)follow=y
     else follow += (y-follow)*(1-Math.exp(-elapsed/72))
     const offset=y-follow
     if(offset)queue()
     const remaining = Math.max(0, doc.scrollHeight - vh - follow)
-    const motion = enabled()
+    const motion = full()
     const reelBounds=prints?.measure()
     const boxes = tracks.map(({node}) => node.getBoundingClientRect())
     if (galleryBar && mosaic) {
@@ -237,7 +239,7 @@
   }
   const introAnimations = []
   function start() {
-    if (!enabled() || scrollY > 5 || (location.hash && location.hash!=='#top')) return
+    if (!full() || scrollY > 5 || (location.hash && location.hash!=='#top')) return
     introAnimations.splice(0).forEach(animation=>animation.cancel())
     for (const [node, delay, type] of initial) {
       if (node.getBoundingClientRect().top > innerHeight * .93) continue
