@@ -356,7 +356,14 @@ fieldset input[type=checkbox]{height:16px;width:16px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after,::view-transition-new(root),::view-transition-old(root){scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .opening .signature{transform:none}
+ .opening .signature path{animation:ink .9s ease-out both!important}
+ .opening .frame img{transform:scale(1.015)}
+ .unfold .curtain{display:none}
+ .unfold .scenery,.unfold .hero-copy h1,.unfold .hero-copy p,.unfold header,.unfold .hero-base{animation:softFade .5s ease both!important}
+ .js.ready [data-rise]{translate:none!important;clip-path:none!important;transition:opacity .4s ease!important}
 }
+@keyframes softFade{from{opacity:0}to{opacity:1}}
 .still,.still *,.still *:before,.still *:after,.still::view-transition-new(root),.still::view-transition-old(root){scroll-behavior:auto!important;transition:none!important;animation:none!important}
 .still .scenery{transform:none}
 .still [data-rise]{opacity:1!important;translate:none!important;clip-path:none!important}

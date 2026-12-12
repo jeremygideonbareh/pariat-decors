@@ -4,20 +4,26 @@ const $ = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
 const root = document.documentElement
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const moving = () => !reduced.matches && !root.classList.contains('still')
+const moving = () => !root.classList.contains('still')
+const fullMotion = () => moving() && !reduced.matches
 const delay = ms => new Promise(done => setTimeout(done,ms))
 const motion = $('#motion')
 const refreshMotion = () => {
-  motion.textContent = reduced.matches ? 'Reduced motion' : 'Motion ' + (moving()?'on':'off')
-  motion.disabled = reduced.matches
+  motion.textContent = 'Motion ' + (moving()?'on':'off')
   motion.setAttribute('aria-pressed', String(moving()))
   if (!moving()) root.classList.remove('opening','unfold')
 }
 motion.onclick = () => {
   root.classList.toggle('still')
   refreshMotion()
-  try {localStorage.setItem('pariat.motion',moving()?'on':'off')} catch {}
+  try {localStorage.setItem('pariat.motion.v2',moving()?'on':'off')} catch {}
 }
+function readMotion(){
+  try {root.classList.toggle('still',localStorage.getItem('pariat.motion.v2')==='off')}catch{}
+  refreshMotion()
+}
+window.addEventListener('pageshow',event=>{if(event.persisted)readMotion()})
+window.addEventListener('storage',event=>{if(event.key==='pariat.motion.v2')readMotion()})
 reduced.addEventListener('change',refreshMotion)
 refreshMotion()
 
@@ -46,7 +52,7 @@ if (hero) {
   let last = -1
   function revealLandscape(){
     const progress = Math.max(0,Math.min(1,(innerHeight-landscape.getBoundingClientRect().top)/(innerHeight*.75)))
-    const open = moving()?progress*progress*(3-2*progress):1
+    const open = fullMotion()?progress*progress*(3-2*progress):1
     if(open===last)return
     last=open
     const narrow=innerWidth<768
@@ -85,12 +91,13 @@ if (hero) {
       scheduled=false
       const y=scrollY
       revealLandscape()
-      if (y<=hero.clientHeight+120) hero.style.setProperty('--shift', (moving()?y*.23:0)+'px')
+      if (y<=hero.clientHeight+120) hero.style.setProperty('--shift', (fullMotion()?y*.23:0)+'px')
     })
   }
   window.addEventListener('scroll',parallax,{passive:true})
   window.addEventListener('resize',parallax)
   reduced.addEventListener('change',parallax)
+  motion.addEventListener('click',parallax)
   const frames=all('.frame')
   let current=0
   let wipe
@@ -108,6 +115,11 @@ if (hero) {
     $('.counter').style.setProperty('--count', current*100+'%')
     $('#announcement').textContent=$('img',next).alt
     if(!moving()){old.classList.remove('leaving');return}
+    if(reduced.matches){
+      wipe=next.animate([{opacity:0},{opacity:1}],{duration:320})
+      wipe.onfinish=()=>old.classList.remove('leaving')
+      return
+    }
     wipe=next.animate([
       {clipPath:step>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},
       {clipPath:'inset(0 0 0 0)'}
@@ -223,7 +235,7 @@ all('[data-save]').forEach(btn=>btn.onclick=()=>{
     saved.has(id)?saved.delete(id):saved.add(id)
   }
   sync()
-  if(moving()) $('svg',btn).animate([{scale:'1'},{scale:'1.28'},{scale:'1'}],{duration:320})
+  if(fullMotion()) $('svg',btn).animate([{scale:'1'},{scale:'1.28'},{scale:'1'}],{duration:320})
 })
 if(filters){
   filters.addEventListener('input',filter)
@@ -236,7 +248,7 @@ if(filters){
   modes.forEach((btn,i)=>btn.onclick=()=>{
     modes.forEach(other=>other.setAttribute('aria-pressed',String(other===btn)))
     $('.collection').classList.toggle('index',!!i)
-    if(moving()) $('.collection').animate([{opacity:.35,translate:'0 12px'},{opacity:1,translate:'none'}],{duration:480})
+    if(fullMotion()) $('.collection').animate([{opacity:.35,translate:'0 12px'},{opacity:1,translate:'none'}],{duration:480})
   })
 }
 
@@ -261,7 +273,7 @@ if(dialog){
     const img=$('img',dialog)
     img.src=images[i].src
     img.alt=images[i].alt
-    if(moving()) img.animate([{opacity:.3,scale:'.98'},{opacity:1,scale:'1'}],{duration:440})
+    if(fullMotion()) img.animate([{opacity:.3,scale:'.98'},{opacity:1,scale:'1'}],{duration:440})
   }
   images.forEach((img,index)=>img.parentElement.onclick=()=>{
     i=index
@@ -342,7 +354,7 @@ function reloadSaved(){
 window.addEventListener('pageshow',e=>{if(e.persisted) reloadSaved()})
 window.addEventListener('storage',e=>{if(!e.key||e.key===savedKey)reloadSaved()})
 
-if(moving() && 'IntersectionObserver' in window){
+if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries){
       if(!isIntersecting) continue

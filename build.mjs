@@ -41,14 +41,14 @@ ${home?'<link rel="preload" as="image" href="assets/garden.webp" fetchpriority="
 <script>
 const el=document.documentElement
 el.classList.add('js')
-try{if(localStorage.getItem('pariat.motion')==='off') el.classList.add('still')}catch{}
-if(${home} && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !el.classList.contains('still')){
+try{if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')}catch{}
+if(${home} && !location.hash && !el.classList.contains('still')){
  el.classList.add('opening')
  setTimeout(()=>el.classList.remove('opening'),3500)
 }
 </script>
-<link href="${root}style.css" rel="stylesheet">
-<script src="${root}site.js" defer></script>
+<link href="${root}style.css?v=2" rel="stylesheet">
+<script src="${root}site.js?v=2" defer></script>
 </head>
 <body id="top" class="${home?'home':'inner'}">
 <a href="#main" class="skip">Skip to content</a>
