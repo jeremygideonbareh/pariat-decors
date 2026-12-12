@@ -1,103 +1,53 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Event planning, pandal and décor, and catering for celebrations in Shillong.">
-  <title>Services — Pariat Decors</title>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      let enabled = true;
-      try { enabled = localStorage.getItem('pariat.motion') !== 'off'; } catch {}
-      root.dataset.motion = enabled ? 'on' : 'off';
-      if (false && enabled && !location.hash && (history.state?.pariatScrollY ?? 0) < 12) {
-        root.dataset.opening = String(performance.now());
-        requestAnimationFrame(() => setTimeout(() => { delete root.dataset.opening; }, 2210));
-      }
-    })();
-  </script>
-  <link rel="preload" href="../assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17271f">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>Services | Pariat Decors</title>
+<meta name="description" content="Explore planning, pandal and décor, and catering for your event in Meghalaya.">
+<link rel="icon" href="../assets/monogram.svg">
 
-  <link rel="stylesheet" href="../assets/site.css?v=c9bfade19ae4">
-  <link rel="stylesheet" href="../assets/vendor/lenis.css">
-  <script defer src="../assets/vendor/gsap.min.js"></script>
-  <script defer src="../assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer src="../assets/vendor/lenis.min.js"></script>
-  <script defer src="../assets/site.js?v=203fb765c55a"></script>
-
+<script>
+const el=document.documentElement
+el.classList.add('js')
+try{if(localStorage.getItem('pariat.motion')==='off') el.classList.add('still')}catch{}
+if(false && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !el.classList.contains('still')){
+ el.classList.add('opening')
+ setTimeout(()=>el.classList.remove('opening'),3500)
+}
+</script>
+<link href="../style.css" rel="stylesheet">
+<script src="../site.js" defer></script>
 </head>
-<body id="top">
-  <div class="reading-progress" aria-hidden="true"></div>
-
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header site-width">
-    <a class="wordmark" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/media/pariat-decors-logo.svg" width="150" height="54" alt=""></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a href="../work/index.html">Work</a><a href="../services/index.html" aria-current="page">Services</a><a href="../about/index.html">About</a></nav>
-    <div class="header-actions">
-      <a class="button button-outline header-enquire" href="../inquiry/index.html">Enquire <span class="arrow" aria-hidden="true">↗</span></a>
-      <details class="mobile-menu">
-        <summary aria-label="Navigation menu"><span></span><span></span></summary>
-        <nav aria-label="Mobile navigation"><a href="../work/index.html">Work</a><a href="../services/index.html" aria-current="page">Services</a><a href="../about/index.html">About</a></nav>
-      </details>
-    </div>
-  </header>
-  <main id="main" tabindex="-1"><section class="page-intro site-width"><p class="eyebrow"><span aria-hidden="true"></span>Pariat Decors</p>
-    <h1>Services for <em>your occasion.</em></h1>
-    <p>Explore event planning, pandal and décor, and catering. Get in touch about the parts of your event you’d like help with.</p>
-    <nav class="section-links" aria-label="On this page"><a class="text-link" href="#planning">Event Planning <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="#decor">Pandal &amp; Décor <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="#catering">Catering <span class="arrow" aria-hidden="true">↗</span></a></nav>
-  </section><section class="services" aria-labelledby="services-heading"><div class="site-width">
-    <div class="section-header">
-      <div><p class="eyebrow"><span aria-hidden="true"></span>Planning, décor and food</p><h2 id="services-heading">How we can <em>help.</em></h2></div>
-
-    </div>
-    <div class="service-list"><article class="service-row" id="planning">
-      <div class="service-media">
-        <figure class="service-lead"><div class="crop scroll-crop"><img src="../assets/media/lamsuk-dawanmi-wedding.webp" alt="Welcome sign for Lamsuk and Dawanmi, framed by drapery and flowers" width="640" height="1136" decoding="async" loading="lazy"></div><figcaption class="image-credit">Pariat Decors · Instagram</figcaption></figure>
-      </div>
-      <div class="service-copy">
-        <h3 data-service-enter aria-label="Event Planning"><span class="service-word" aria-hidden="true">Event</span> <span class="service-word" aria-hidden="true">Planning</span></h3>
-        <p data-service-enter>Bring the venue, guest count and order of the day into one plan. Start with your date, location and what you’re celebrating.</p>
-        <a class="text-link" href="../inquiry/index.html?service=planning">Enquire about event planning <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </article><article class="service-row" id="decor">
-      <div class="service-media has-inset">
-        <figure class="service-lead"><div class="crop scroll-crop"><img src="../assets/media/engagement-floral-detail.webp" alt="Cream draping and cascading flowers framing an engagement table" width="900" height="900" decoding="async" loading="lazy"></div><figcaption class="image-credit">Pariat Decors · Instagram</figcaption></figure>
-        <figure class="service-inset"><div class="crop scroll-crop"><img src="../assets/media/engagement-table.webp" alt="The couple’s lace-covered engagement table surrounded by white flowers" width="1280" height="918" decoding="async" loading="lazy"></div><figcaption class="image-credit">Pariat Decors · Instagram</figcaption></figure>
-      </div>
-      <div class="service-copy">
-        <h3 data-service-enter aria-label="Pandal &amp; Décor"><span class="service-word" aria-hidden="true">Pandal</span> <span class="service-word" aria-hidden="true">&amp;</span> <span class="service-word" aria-hidden="true">Décor</span></h3>
-        <p data-service-enter>Set the scene with a pandal and décor suited to the venue and the occasion. Share the setting and the atmosphere you want to create.</p>
-        <a class="text-link" href="../inquiry/index.html?service=decor">Enquire about pandal &amp; décor <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </article><article class="service-row service-text" id="catering">
-
-      <div class="service-copy">
-        <h3 data-service-enter aria-label="Catering"><span class="service-word" aria-hidden="true">Catering</span></h3>
-        <p data-service-enter>Plan food for your gathering. Tell us how many guests you expect, the service you have in mind and any dietary needs.</p>
-        <a class="text-link" href="../inquiry/index.html?service=catering">Enquire about catering <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </article></div>
-  </div></section><section class="contact" aria-labelledby="contact-heading"><div class="site-width contact-grid">
-    <div class="contact-heading">
-      <p class="eyebrow"><span aria-hidden="true"></span>Get in touch</p>
-      <h2 id="contact-heading">Let’s talk about<br><em>your occasion.</em></h2>
-      <p data-inquiry-intro>Tell us what you’re celebrating, when and where it will take place, and how many guests you’re expecting.</p>
-    </div>
-    <div class="contact-options">
-      <a class="contact-option" href="tel:+919863022551"><span><small>Call Pariat Decors</small><strong>+91 98630 22551</strong></span><span class="round-arrow" aria-hidden="true">↗</span></a>
-      <a class="contact-option" href="https://www.instagram.com/pariatdecors/" target="_blank" rel="noopener"><span><small>Message on Instagram</small><strong>@pariatdecors</strong></span><span class="round-arrow" aria-hidden="true">↗</span></a>
-      <a class="text-link" href="../inquiry/index.html">Inquiry details <span class="arrow" aria-hidden="true">↗</span></a>
-    </div>
-  </div></section></main>
-  <footer class="footer"><div class="site-width">
-    <div class="footer-main">
-      <a class="wordmark" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/media/pariat-decors-logo.svg" width="150" height="54" alt=""></a>
-      <p>Event planning, pandal & décor, and catering<br>Shillong, Meghalaya</p>
-      <nav aria-label="Footer navigation"><a href="../work/index.html">Work</a><a href="../services/index.html">Services</a><a href="../about/index.html">About</a><a href="../inquiry/index.html">Inquiry</a></nav>
-    </div>
-    <div class="footer-end"><span>© Pariat Decors</span><button class="motion-control" aria-label="Motion" aria-pressed="false" hidden>Motion <strong>off</strong></button><a href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
-  </div></footer>
-</body>
-</html>
+<body id="top" class="inner">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+<a class="brand" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/monogram.svg" alt="" ></a>
+<nav aria-label="Main" id="nav"><a  href="../work/index.html">Work</a><a aria-current="page" href="../services/index.html">Services</a><a  href="../about/index.html">About</a></nav>
+<a class="enquire pill" href="../inquiry/index.html" >Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
+<button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main id="main" tabindex="-1"><section class="services full">
+<div class="changing" data-rise><img src="../assets/engagement-rings.webp" alt="Pratik and Shalini exchanging rings" class="active" data-service="planning"><img src="../assets/roses.jpg" alt="A cascade of pink and white flowers" class="" data-service="decor"><img src="../assets/dinner.webp" alt="An imagined outdoor dinner beneath paper lanterns" class="" data-service="catering"></div>
+<div class="offer" data-rise><h1>Our <em>services</em></h1>
+<div class="service" id="planning"><button aria-expanded="true" aria-controls="planning-text">Event Planning<i></i></button><div id="planning-text"><div><p>From the first guest’s arrival to the last toast, we plan the timing and layout around your venue and guest list.</p><a class="line-link" href="../inquiry/index.html?service=planning" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="decor"><button aria-expanded="false" aria-controls="decor-text">Pandal & Décor<i></i></button><div id="decor-text"><div><p>We design the pandal, lighting and floral arrangements to suit the setting, from a garden aisle to a banquet hall.</p><a class="line-link" href="../inquiry/index.html?service=decor" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div><div class="service" id="catering"><button aria-expanded="false" aria-controls="catering-text">Catering<i></i></button><div id="catering-text"><div><p>Tell us who’s coming and how you’d like to serve the meal. We’ll help you plan the menu, portions and dietary options.</p><a class="line-link" href="../inquiry/index.html?service=catering" >Enquire<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div></div></div>
+</div></section></main>
+<footer>
+<div class="closing" data-rise><svg class="flower" viewBox="0 0 130 98" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path pathLength="1" d="M69 95C61 78 77 62 60 47M65 94C70 83 91 74 98 63M66 83C57 68 32 73 18 55"/>
+<path pathLength="1" d="M67 86C55 72 36 81 25 69C48 68 57 70 67 86ZM56 71C41 64 30 74 14 51Q22 55 27 55C44 55 43 63 56 71ZM52 69C47 58 32 53 32 42C41 48 51 50 52 69Z"/>
+<path pathLength="1" d="M69 86C74 77 86 75 89 73C100 70 108 63 112 56C107 57 97 56 93 59C77 65 81 76 69 86ZM72 87C86 79 102 86 111 71Q108 73 99 73C90 73 81 78 72 87ZM73 81C78 74 71 69 85 54C84 69 81 73 73 81Z"/>
+<path pathLength="1" d="M71 69Q88 51 97 44M93 47C95 39 101 39 104 33C106 41 99 45 93 47ZM89 51Q99 46 112 47Q100 54 89 51ZM86 54Q86 44 91 38Q92 45 86 54ZM43 58Q24 44 26 31Q31 44 36 50M24 36Q14 30 22 24Q28 27 24 36M28 41Q19 42 13 34Q23 34 28 41Z"/>
+<path pathLength="1" d="M66 55C52 55 47 48 45 39C41 36 35 33 38 26Q40 21 44 20Q41 12 52 12Q59 4 66 10C71 8 82 9 82 16Q93 20 85 30Q90 35 81 42Q76 53 66 55Z"/>
+<path pathLength="1" d="M45 39C51 39 65 39 67 54C57 52 48 46 45 39ZM68 54Q66 42 77 35Q84 31 85 28M81 42Q73 44 68 54M39 25Q48 33 57 32Q63 33 67 46M85 21Q73 21 65 38M45 20C57 18 59 25 65 35M77 20C69 14 61 20 59 24M51 13Q57 14 60 20Q69 7 81 17M47 24C49 30 58 28 63 35M73 23Q66 22 64 29M57 42C61 47 65 47 66 53"/>
+<path pathLength="1" d="M64 72C60 61 52 60 56 55Q60 65 64 72ZM77 77Q89 63 101 61M44 75L32 72M25 58L43 65M85 81L101 77M94 46L100 40M51 32Q56 35 61 36M70 44Q73 41 78 39"/>
+</svg>
+<h2>Tell us about <em>your day.</em></h2><a href="../inquiry/index.html" class="pill">Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
+<div class="footline"><a class="wordmark" href="../index.html"><img src="../assets/pariat-decors-logo.svg" alt="Pariat Decors" loading="lazy"></a>
+<div><a href="tel:+919863022551">+91 98630 22551</a><a href="https://www.instagram.com/pariatdecors/" target="_blank" rel="noopener noreferrer">@pariatdecors <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
+<nav aria-label="Footer"><a  href="../work/index.html">Work</a><a aria-current="page" href="../services/index.html">Services</a><a  href="../about/index.html">About</a><a href="../inquiry/index.html">Enquire</a></nav></div>
+<div class="footbase"><span>© Pariat Decors</span><button id="motion">Motion on</button><a href="#top">Back to top <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-90deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
+</footer>
+</body></html>

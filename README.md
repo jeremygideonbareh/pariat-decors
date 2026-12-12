@@ -1,15 +1,22 @@
 # Pariat Decors
 
-Static portfolio and inquiry site for Pariat Decors, Shillong. Open `index.html` directly in a browser. Project pages and inquiry links work from the folder and from a static host. The browser uses local copies of the fonts, GSAP and Lenis.
+Open `index.html` to preview the site. All ten pages use relative paths, with local fonts and photographs. No build or package installation is required.
 
-Edit page templates, project details and media metadata in `build.mjs`. Run `node build.mjs` from this directory to regenerate the site. Styles and motion live in `assets/site.css` and `assets/site.js`. The generated pages use relative links so GitHub Pages can serve the site under its repository path.
+## Publishing
 
-Home uses a self-contained CSS logo opening. The opening and scroll animation are on by default at the normal site URL. The Home motion control remembers a visitor’s choice to turn motion off. Turning it on again clears that choice.
+Upload the contents of this folder to a static web host, keeping the folders together. For the existing GitHub Pages site, place them in the publishing directory of the pariat-decors repository. The home, work, services, about, inquiry and individual project paths match the previous site.
 
-Every event photo comes from a post published by Pariat Decors. The engagement sequence and enlarged photos are from [Pratik and Shalini’s engagement](https://www.instagram.com/pariatdecors/p/DfTwQQlCYl5/). The site also features [the Jowai wedding welcome](https://www.instagram.com/pariatdecors/reel/DHiTJbSpezS/) and [an engagement backdrop](https://www.instagram.com/pariatdecors/p/De42g2lS3IH/). The NIT Meghalaya and Oak stories retain their source links as text records.
+Use HTTPS for clipboard sharing and a consistent browser storage origin across pages. A direct file preview can have different storage or clipboard permissions in some browsers. Test the telephone and Instagram links before launch.
 
-The SVG in `assets/media/pariat-decors-logo.svg` recreates the studio’s public profile logo. The opening animates the leaves, script and descriptor separately. The homepage gallery links vertical desktop scrolling to horizontal project travel when its contents fit the viewport. Touch visitors can swipe or use the arrows. The featured photographs open in a keyboard-accessible viewer.
+## Enquiries and privacy
 
-Pages list the source of each featured event. Inquiry links open the published phone number or Instagram profile. [Business listing](https://www.google.com/travel/hotels/entity/CgsIgKGsjYq1hb2EARAB)
+Visitors can mark favourites in Work and include those projects in a message. Favourites and saved drafts stay in the visitor's browser. The enquiry builder supports copying and downloading text. Visitors send the message themselves on Instagram or call the studio. There is no server, tracking script or automatic submission.
 
-The package includes GSAP and ScrollTrigger 3.15.1 under GreenSock’s Standard License, and Lenis 1.3.30 under the MIT license. The Lenis notice is in `assets/vendor/`, and font notices are in `assets/fonts/`. [GSAP license](https://gsap.com/standard-license)
+## Visual credits and editing
+
+- The project photographs come from [Pariat Decors](https://www.instagram.com/pariatdecors/) and [the earlier website](https://jeremygideonbareh.github.io/pariat-decors/). Original post and venue links are on the relevant project pages.
+- The floral crop comes from [the engagement post](https://www.instagram.com/pariatdecors/p/De42g2lS3IH/). The reel covers come from [the Jowai wedding](https://www.instagram.com/pariatdecors/reel/DHiTJbSpezS/) and [The Oak](https://www.instagram.com/theoak_shillong_/reel/DgkTugBSHb3/).
+- The garden aisle and lantern dinner in `assets/garden.webp` and `assets/dinner.webp` are AI-generated design concepts. They are separate from the project archive. Replace them with wide photographs of your own for an entirely documentary presentation.
+- The site uses an original PD monogram and line drawing alongside the studio’s original wordmark in the footer. Cormorant and Manrope licenses are in `fonts/`.
+- Edit the templates in `build.mjs` and the flower in `assets/flower.svg`, then run `node build.mjs` to regenerate all HTML files. The shared layout and motion styles are in `style.css`. The gallery, sound, saved projects, filters and enquiry builder are in `site.js`. The audio is generated on demand and starts only after a visitor turns it on.
+- The original media, scripts and license files remain under `assets/` for compatibility with older links.
