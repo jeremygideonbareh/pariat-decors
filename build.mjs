@@ -4,6 +4,10 @@ import { fileURLToPath } from 'node:url'
 const base = path.dirname(fileURLToPath(import.meta.url))
 const flower = fs.readFileSync(path.join(base,'assets/flower.svg'),'utf8').replace(/<path /g,'<path pathLength="1" ')
 const ig='https://www.instagram.com/pariatdecors/'
+const album=JSON.parse(fs.readFileSync(path.join(base,'gallery.json'),'utf8'))
+const getShot=id=>album.find(item=>item.id===id)
+const thumb=image=>image.file.replace('.webp','-sm.webp')
+const related=id=>album.filter(image=>image.event===id)
 const distant=' target="_blank" rel="noopener noreferrer"'
 const arrow=(angle=-45)=>`<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:${angle}deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg>`
 const bookmark='<svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z" stroke="currentColor" stroke-width="1.4"/></svg>'
@@ -14,6 +18,18 @@ const projects=[
  {id:'wedding-at-the-oak',title:'A wedding at The Oak',type:'Wedding',location:'Shillong',img:'oak.jpg',alt:'G and P dancing under strings of lights at The Oak',link:'https://www.instagram.com/theoak_shillong_/reel/DgkTugBSHb3/',text:'G and P held their wedding reception at The Oak Banquet Hall in Shillong. The venue captured their first dance under the lights in a short film.',video:'oak.jpg'},
  {id:'nit-meghalaya-convocation',title:'NIT Meghalaya’s 8th Convocation',type:'Institutional',location:'Laitumkhrah',text:'For its eighth convocation on 1 October 2021, NIT Meghalaya held an online ceremony at the Bijni Complex in Shillong. We furnished and decorated the auditorium and provided lighting and sound.',link:'https://nitm.ac.in/convocation2021/index.html'}
 ]
+function feature(id,title,type,location,text,photos=[]){
+ const image=getShot(id)
+ return {id:image.event,title,type,location,img:image.file,alt:image.alt,text,link:image.source,reel:image.reel,photos:photos.length?photos.map(key=>[getShot(key).file,getShot(key).alt]):null}
+}
+projects.splice(1,0,
+ feature(29,'Tracy & Marvin','Wedding','Nohsngithiang','The welcome sign greeted guests at the entrance. Inside, strands of lights followed the folds of the canopy and formed a bright backdrop for the couple’s portraits.',[25,23,28]),
+ feature(36,'Meban & Lapyn','Wedding','Pandal décor','Layers of fabric gathered into circles around the chandeliers. Rows of white chairs led the eye to the far end of the pandal.'))
+projects.splice(4,0,feature(31,'Ezra & Dawn','Wedding','Church & home','A white runner marked the centre of the church. Small arrangements of flowers and greenery traced the aisle from the entrance to the altar. The celebration continued at the bride’s home.'))
+projects.splice(-1,0,feature(39,'A church wedding','Wedding','Ceremony','The twin towers and tall windows of the church rise above the steps. Watch the ceremony in the film Pariat shared for @corriheheh and @joeljames.'))
+const oak=projects.find(p=>p.id==='wedding-at-the-oak')
+Object.assign(oak,{title:'Garry & Phinda',img:getShot(35).file,alt:getShot(35).alt,link:getShot(35).source,video:null,reel:true,photos:[37,38].map(i=>[getShot(i).file,getShot(i).alt]),text:'At The Oak Banquet Hall, strands of lights stretched above the dance floor. Garry and Phinda stepped into a low cloud of mist for their first dance.'})
+const eventFor=shot=>projects.find(event=>event.id===shot.event)
 const services=[
  ['planning','Event Planning','From the first guest’s arrival to the last toast, we plan the timing and layout around your venue and guest list.','engagement-rings.webp','Pratik and Shalini exchanging rings'],
  ['decor','Pandal & Décor','We design the pandal, lighting and floral arrangements to suit the setting, from a garden aisle to a banquet hall.','roses.jpg','A cascade of pink and white flowers'],
@@ -22,11 +38,12 @@ const services=[
 let root=''
 const link=(url,label,extra='')=>`<a class="line-link" href="${url}" ${extra}>${label}${arrow()}</a>`
 const sizes={'bows.jpg':[360,640],'oak.jpg':[360,640],'engagement-setting.webp':[1496,992],'engagement-rings.webp':[940,1590],'engagement-table.webp':[1280,918],'engagement-floral-detail.webp':[900,900]}
+for(const image of album){sizes[image.file]=sizes[thumb(image)]=[image.w,image.h]}
 const photo=(src,alt,opts='loading="lazy"')=>`<img src="${root}assets/${src}" alt="${alt}" ${sizes[src]?`width="${sizes[src][0]}" height="${sizes[src][1]}"`:''} ${opts}>`
 const save=p=>`<button data-save="${p.id}" aria-label="Save ${p.title}" title="Save project" aria-pressed="false">${bookmark}<span>Save project</span></button>`
 function page(slug,title,desc,content){
  root='../'.repeat(slug.split('/').filter(Boolean).length)
- const links=['Work','Services','About'].map(x=>`<a ${slug.startsWith(x.toLowerCase())?'aria-current="page"':''} href="${root+x.toLowerCase()}/index.html">${x}</a>`).join('')
+ const links=['work','gallery','services','about'].map(x=>`<a ${slug.startsWith(x)?'aria-current="page"':''} href="${root+x}/index.html">${x==='work'?'Events':x[0].toUpperCase()+x.slice(1)}</a>`).join('')
  const home=!slug, inquiry=slug==='inquiry'
  const html=`<!doctype html>
 <html lang="en">
@@ -51,6 +68,8 @@ if(${home} && !location.hash && !el.classList.contains('still')){
 <link href="${root}style.css?v=3" rel="stylesheet">
 <script src="${root}site.js?v=3" defer></script>
 <script src="${root}scroll.js?v=3" defer></script>
+<link href="${root}gallery.css?v=3" rel="stylesheet">
+<script src="${root}gallery.js?v=3" defer></script>
 </head>
 <body id="top" class="${home?'home':'inner'}">
 <a href="#main" class="skip">Skip to content</a>
@@ -61,6 +80,7 @@ if(${home} && !location.hash && !el.classList.contains('still')){
 <button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 </header>
 <main id="main" tabindex="-1">${content()}</main>
+${home||slug==='gallery'?viewer():''}
 <footer>
 <div class="closing${inquiry?' contact':''}">
 <div class="flourish">${branch}${flower}${branch}</div>
@@ -101,10 +121,12 @@ ${[['garden.webp','Garden ceremony concept with flowing drapery and a white flow
 </div></section>`
 }
 function card(p,i,archive=false){
- return `<article class="project ${!p.img?'note':''}" data-type="${p.type}">
+ const shots=related(p.id)
+ const cover=album.find(s=>s.file===p.img)
+ return `<article class="project ${!p.img?'note':''}" data-type="${p.type}" data-id="${p.id}">
 <a href="${root}work/${p.id}/index.html">
-<div class="crop" style="view-transition-name:photo-${p.id}">${p.img?photo(p.img,p.alt,archive&&i<2?'':'loading="lazy"'):'<div class="print" aria-hidden="true"><small>NIT Meghalaya</small><b>VIII</b><small>Convocation 2021</small></div>'}<span class="view">${arrow()}</span></div>
-<div class="caption"><small>${p.type} / ${p.location}</small><h3>${p.title}</h3></div></a>${save(p)}</article>`
+<div class="crop" style="view-transition-name:photo-${p.id}">${p.img?photo(cover?thumb(cover):p.img,p.alt,archive&&i<3?'':'loading="lazy"'):'<div class="print" aria-hidden="true"><small>NIT Meghalaya</small><b>VIII</b><small>Convocation 2021</small></div>'}${shots.length>1?photo(thumb(shots.find(s=>s.file!==p.img&&s.id!==1)),'','class="alternate" loading="lazy"'):''}<span class="view">${arrow()}</span></div>
+<div class="caption"><small>${p.type} / ${p.location}</small><h3>${p.title}</h3></div></a>${save(p)}${archive&&shots.length?`<a class="browse" href="${root}gallery/index.html?event=${p.id}">View ${shots.length} ${shots.length===1?'image':'images'} ${arrow()}</a>`:''}</article>`
 }
 function serviceList(full){
  return `<section class="services ${full?'full':''}">
@@ -118,9 +140,14 @@ page('','Home','Wedding and event planning, pandal, décor and catering in Shill
 <small>Shillong, Meghalaya &nbsp; / &nbsp; Est. 1998</small>
 <h2>From the arch at the end of the aisle to the flowers on your table, we design the spaces where you <em>celebrate.</em></h2>
 ${link('about/index.html','About the studio')}</section>
-<section class="selection"><h2>Selected <em>work</em></h2>
+<section class="selection"><h2>Selected <em>events</em></h2>
 <div class="folio">${projects.slice(0,3).map((p,i)=>card(p,i)).join('')}</div>
-${link('work/index.html','All work')}</section>`+serviceList(false)+`
+${link('work/index.html','All events')}</section>`+serviceList(false)+`
+<section class="album-intro">
+<h2>Photo <em>gallery</em></h2>
+<div class="fan">${[0,1,2,3,4].map(i=>`<button data-slot="${i}" style="--slot:${i-2};z-index:${3-Math.abs(i-2)}">${photo(thumb(album[i]),album[i].alt)}</button>`).join('')}</div>
+<div class="fan-nav"><button class="round" aria-label="Previous set of images">${arrow(180)}</button>${link('gallery/index.html','Full gallery')}<button class="round" aria-label="Next set of images">${arrow(0)}</button></div>
+</section>
 <a class="panorama" href="work/pratik-and-shalini/index.html">
   <picture><source media="(max-width: 520px)" srcset="assets/engagement-setting-sm.webp">
   ${photo('engagement-setting.webp','Pratik and Shalini with the hills of Shillong behind them')}</picture>
@@ -131,15 +158,34 @@ page('about','About','Meet the Shillong event studio behind Pariat Decors, estab
 <section class="about"><div><small>Meghalaya, India</small><h1>In Shillong<br><em>since 1998.</em></h1>
 <p>Our work often begins with a place. A clearing among the pines in Jowai. A terrace looking out over the hills of Shillong. A hall ready for a wedding dinner.</p><p>At Pariat Decors, we bring the plans for the day, the pandal, the flowers and the food together. Some families come to us for a single backdrop. Others ask us to plan the whole celebration.</p>${link(root+'services/index.html','Our services')}</div>
 <figure><div class="landscape">${photo('engagement-setting.webp','The engagement of Pratik and Shalini in the hills of Shillong','')}</div><figcaption>Pratik & Shalini, Shillong</figcaption></figure></section>`)
-page('work','Selected work','Browse weddings, engagements and institutional events in Shillong and Jowai. Save your favourite projects for an enquiry.',()=>`
+function viewer(){
+ return `<dialog class="viewer" aria-label="Photo gallery">
+ <div class="viewer-head"><span class="position" aria-live="polite"></span><a class="event-name"></a><button class="close round" aria-label="Close gallery">×</button></div>
+ <div class="stage"><button class="round back" aria-label="Previous image">${arrow(180)}</button><button class="inspect" aria-label="Zoom image" aria-pressed="false"><img alt=""></button><button class="round forward" aria-label="Next image">${arrow(0)}</button></div>
+ <div class="credits"><a class="source"${distant}></a><button class="autoplay">Play slideshow</button></div>
+ <div class="thumbnails" aria-label="Choose image"></div>
+ </dialog><script type="application/json" id="album-data">${JSON.stringify(album.map(image=>({...image, title:eventFor(image).title})))}</script>`
+}
+page('gallery','Photo gallery','Explore photographs, ceremony details and films from Pariat Decors and collaborating photographers.',()=>`
+<section class="wall">
+<h1>Photo <em>gallery</em></h1>
+<div class="gallery-bar">
+<select id="by-event" aria-label="Filter photos by event"><option value="">All events</option>${projects.filter(p=>related(p.id).length).map(p=>`<option value="${p.id}">${p.title}</option>`).join('')}</select>
+<span class="count" aria-live="polite"></span>
+<div class="density"><button aria-pressed="true">Editorial</button><button aria-pressed="false">Grid</button></div>
+<button class="play-all">Slideshow <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1L11 7L1 13Z" stroke="currentColor" fill="none"/></svg></button>
+</div>
+<div class="mosaic">${album.map((item,i)=>`<button class="tile" data-item="${item.id}" data-event="${item.event}" aria-label="Enlarge ${item.alt}"><span>${photo(thumb(item),item.alt,i<4?'':'loading="lazy"')}<i>${arrow()}</i></span><small>${eventFor(item).title}</small></button>`).join('')}</div>
+</section>`)
+page('work','Events','Browse weddings, engagements and institutional events in Shillong and Jowai. Save your favourite projects for an enquiry.',()=>`
 <section class="archive">
-<h1>Selected <em>work</em></h1>
+<h1>Our <em>events</em></h1>
 <div class="filters">
 <input type="search" placeholder="Search projects" aria-label="Search projects">
 <select aria-label="Occasion"><option value="">All occasions</option><option>Wedding</option><option>Engagement</option><option>Institutional</option></select>
 <label><input type="checkbox" id="saved"> Saved only</label>
 <button class="reset">Reset filters</button>
-<div class="layouts"><button aria-pressed="true">Gallery</button><button aria-pressed="false">Index</button></div>
+<div class="layouts"><button aria-pressed="true">Grid</button><button aria-pressed="false">Index</button></div>
 </div>
 <p class="empty" role="status" hidden>No matching projects. Try another search or reset the filters.</p>
 <div class="collection">${projects.map((p,i)=>card(p,i,true)).join('')}</div>
@@ -147,14 +193,17 @@ ${link(root+'inquiry/index.html','Plan with saved projects')}</section>`)
 projects.forEach((p,i)=>page('work/'+p.id,p.title,p.text,()=>{
  const next=projects[(i+1)%projects.length]
  const filmed=p.video===p.img&&!!p.img
- return `<section class="story"><div><a class="return" href="../index.html">${arrow(180)} All work</a>
+ const pictures=related(p.id)
+ return `<section class="story"><div><a class="return" href="../index.html">${arrow(180)} All events</a>
 <small>${p.type} / ${p.location}</small><h1>${p.title}</h1><p>${p.text}</p>
-${link(p.link,p.video?(filmed?'Watch The Oak’s reel':'Watch Pariat’s reel'):p.img?'Original Instagram post':'Convocation programme',distant)}
+${link(p.link,p.video||p.reel?'Watch the reel':p.img?'Original Instagram post':'Convocation programme',distant)}
+${pictures.length?link(root+'gallery/index.html?event='+p.id,'Event gallery'):''}
 ${!p.img?link('https://nitm.ac.in/nitmeghalaya/ckfinder/userfiles/files/Purchase%20Record%20FY%202021-22.pdf#page=3','Purchase record',distant):''}
 <div class="actions">${save(p)}<button id="copy">Copy project link</button></div><p class="status" role="status"></p></div>
 ${!p.img?'<div class="print" aria-hidden="true"><small>NIT Meghalaya</small><b>VIII</b><small>Convocation 2021</small></div>':filmed?`<a class="portrait" href="${p.link}"${distant}>${photo(p.img,p.alt,'')}</a>`:`<button class="portrait zoom" style="view-transition-name:photo-${p.id}">${photo(p.img,p.alt,'')}</button>`}</section>
 ${p.photos||!filmed&&p.video?`<div class="story-grid">${p.video?`<a href="${p.link}"${distant}>${photo(p.video,'Play the wedding reel on Instagram')}</a>`:p.photos.map(([src,alt])=>`<button class="zoom">${photo(src,alt)}</button>`).join('')}</div>`:''}
-<div class="next-project"><small>Next project</small><a href="../${next.id}/index.html">${next.title} ${arrow()}</a></div>
+${pictures.length>1?`<div class="event-strip">${pictures.slice(0,6).map(shot=>`<a href="${root}gallery/index.html?event=${p.id}&photo=${shot.id}">${photo(thumb(shot),shot.alt)}</a>`).join('')}</div>`:''}
+<div class="next-project"><small>Next event</small><a href="../${next.id}/index.html">${next.title} ${arrow()}</a></div>
 <dialog aria-label="Enlarged photo"><button class="close round" aria-label="Close image">×</button><img alt=""><button class="prev round" aria-label="Previous photograph">${arrow(180)}</button><button class="next round" aria-label="Next photograph">${arrow(0)}</button></dialog>`
 }))
 page('inquiry','Enquire','Prepare an event enquiry for Pariat Decors. Call the studio or send your brief on Instagram.',()=>`

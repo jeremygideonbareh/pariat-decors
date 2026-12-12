@@ -21,12 +21,14 @@ if(false && !location.hash && !el.classList.contains('still')){
 <link href="../style.css?v=3" rel="stylesheet">
 <script src="../site.js?v=3" defer></script>
 <script src="../scroll.js?v=3" defer></script>
+<link href="../gallery.css?v=3" rel="stylesheet">
+<script src="../gallery.js?v=3" defer></script>
 </head>
 <body id="top" class="inner">
 <a href="#main" class="skip">Skip to content</a>
 <header>
 <a class="brand" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/monogram.svg" alt=""  ></a>
-<nav aria-label="Main" id="nav"><a  href="../work/index.html">Work</a><a  href="../services/index.html">Services</a><a  href="../about/index.html">About</a></nav>
+<nav aria-label="Main" id="nav"><a  href="../work/index.html">Events</a><a  href="../gallery/index.html">Gallery</a><a  href="../services/index.html">Services</a><a  href="../about/index.html">About</a></nav>
 <a class="enquire pill" href="../inquiry/index.html" aria-current="page">Enquire <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a>
 <button class="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 </header>
@@ -42,11 +44,12 @@ if(false && !location.hash && !el.classList.contains('still')){
 <label>Approximate guests<input type="number" min="1" name="guests" placeholder="Guest count"></label>
 <label>Preferred date<input name="eventDate" type="date"></label>
 <label>Other details<input name="notes" maxlength="600" placeholder="Colours, dietary needs…"></label>
-<fieldset hidden><legend>Include saved projects</legend><label><input type="checkbox" name="inspiration" value="pratik-and-shalini" checked> Pratik & Shalini</label><label><input type="checkbox" name="inspiration" value="lamsuk-and-dawanmi" checked> Lamsuk & Dawanmi</label><label><input type="checkbox" name="inspiration" value="engagement-florals" checked> An engagement in bloom</label><label><input type="checkbox" name="inspiration" value="wedding-at-the-oak" checked> A wedding at The Oak</label><label><input type="checkbox" name="inspiration" value="nit-meghalaya-convocation" checked> NIT Meghalaya’s 8th Convocation</label></fieldset>
+<fieldset hidden><legend>Include saved projects</legend><label><input type="checkbox" name="inspiration" value="pratik-and-shalini" checked> Pratik & Shalini</label><label><input type="checkbox" name="inspiration" value="tracy-and-marvin" checked> Tracy & Marvin</label><label><input type="checkbox" name="inspiration" value="meban-and-lapyn" checked> Meban & Lapyn</label><label><input type="checkbox" name="inspiration" value="lamsuk-and-dawanmi" checked> Lamsuk & Dawanmi</label><label><input type="checkbox" name="inspiration" value="ezra-and-dawn" checked> Ezra & Dawn</label><label><input type="checkbox" name="inspiration" value="engagement-florals" checked> An engagement in bloom</label><label><input type="checkbox" name="inspiration" value="wedding-at-the-oak" checked> Garry & Phinda</label><label><input type="checkbox" name="inspiration" value="church-wedding" checked> A church wedding</label><label><input type="checkbox" name="inspiration" value="nit-meghalaya-convocation" checked> NIT Meghalaya’s 8th Convocation</label></fieldset>
 <label class="message">Your message<textarea rows="6" name="message" readonly></textarea></label>
 <div class="form-buttons"><button class="pill" type="submit">Copy enquiry</button><a class="line-link" href="https://www.instagram.com/pariatdecors/"  target="_blank" rel="noopener noreferrer">Open Instagram<svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
 <div class="form-buttons"><button type="button" id="save-draft">Save draft on device</button><button type="button" id="forget" hidden>Delete saved draft</button><button type="button" id="download">Download text</button></div>
 <p class="status" role="status"></p></form></section></main>
+
 <footer>
 <div class="closing contact">
 <div class="flourish"><svg class="branch" viewBox="0 0 320 84" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -71,7 +74,7 @@ if(false && !location.hash && !el.classList.contains('still')){
 </div>
 <div class="footline"><a class="wordmark" href="../index.html"><img src="../assets/pariat-decors-logo.svg" alt="Pariat Decors"  loading="lazy"></a>
 <div><a href="tel:+919863022551">+91 98630 22551</a><a href="https://www.instagram.com/pariatdecors/" target="_blank" rel="noopener noreferrer">@pariatdecors <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-45deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
-<nav aria-label="Footer"><a  href="../work/index.html">Work</a><a  href="../services/index.html">Services</a><a  href="../about/index.html">About</a><a href="../inquiry/index.html">Enquire</a></nav></div>
+<nav aria-label="Footer"><a  href="../work/index.html">Events</a><a  href="../gallery/index.html">Gallery</a><a  href="../services/index.html">Services</a><a  href="../about/index.html">About</a><a href="../inquiry/index.html">Enquire</a></nav></div>
 <div class="footbase"><span>© Pariat Decors</span><button id="motion">Motion on</button><a href="#top">Back to top <svg class="arrow" aria-hidden="true" viewBox="0 0 26 26" style="--rotate:-90deg"><path d="M2 13H24M15 4L24 13L15 22" stroke="currentColor" stroke-width="1.35" fill="none"/></svg></a></div>
 </footer>
 </body></html>

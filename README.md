@@ -1,6 +1,12 @@
 # Pariat Decors
 
-Open `index.html` to preview the site. All ten pages use relative paths, with local fonts and photographs. No build or package installation is required.
+Open `index.html` to preview the site. All 15 pages use relative paths, with local fonts and photographs. No build or package installation is required.
+
+## Gallery and events
+
+The gallery has 31 still images and 7 reel covers from the public [Pariat Decors profile](https://www.instagram.com/pariatdecors/), including shared posts. The image viewer links to each source. The original photographers for the two larger sets are [Chandan Bora Photography](https://www.instagram.com/chandanboraphotography/p/De__rb6ATSB/) and [Christopher Pathaw](https://www.instagram.com/christopher_pathaw/p/DfOu6laEvdl/), whose post also credits Erison Warjri. The Oak and Velvet Sky Booth contributed reel covers. Photo ownership stays with the respective creators.
+
+The event index is at `work/index.html` and the gallery is at `gallery/index.html`. Edit the photo order, credits and event references in `gallery.json`, then run `node build.mjs`. Use a regular WebP and a matching `-sm.webp` preview in `assets/gallery/` for each entry. The gallery script and styles are in `gallery.js` and `gallery.css`.
 
 ## Publishing
 

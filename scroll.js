@@ -52,7 +52,9 @@
       set(heading, 'leave', number(leave))
     })
   }
-  find('.inner main h1, .intro h2, .selection h2, .offer h2, .closing h2').forEach(composeHeading)
+  find('.inner main h1, .intro h2, .selection h2, .album-intro h2, .offer h2, .closing h2').forEach(composeHeading)
+  const fan = document.querySelector('.fan')
+  if(fan) at(fan,({enter})=>set(fan,'spread',full()?number(smooth(enter(.72,1))):1))
 
   if (hero) {
     at(hero, ({top, height}) => {

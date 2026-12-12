@@ -234,7 +234,7 @@ async function copy(text,success){
   }
 }
 if($('#copy')) $('#copy').onclick=()=>copy(location.protocol==='file:'?'https://jeremygideonbareh.github.io/pariat-decors/work/'+$('[data-save]').dataset.save+'/':location.href,'Project link copied.')
-const dialog=$('dialog')
+const dialog=$('dialog:not(.viewer)')
 if(dialog){
   const images=all('.zoom img')
   let i=0
