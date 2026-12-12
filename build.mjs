@@ -61,28 +61,26 @@ const el=document.documentElement
 el.classList.add('js')
 try{
  if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')
- if(localStorage.getItem('pariat.motion.v2')==='full') el.classList.add('explicit-motion')
 }catch{}
-el.classList.toggle('gentle',matchMedia('(prefers-reduced-motion:reduce)').matches&&!el.classList.contains('explicit-motion'))
 if(!el.classList.contains('still')){
  el.classList.add('opening')
  window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
 <link href="${root}vendor/lenis.css" rel="stylesheet">
-<link href="${root}style.css?v=6" rel="stylesheet">
-<link href="${root}gallery.css?v=6" rel="stylesheet">
-<link href="${root}motion.css?v=6" rel="stylesheet">
-<link href="${root}prints.css?v=6" rel="stylesheet">
-<link href="${root}cinema.css?v=6" rel="stylesheet">
+<link href="${root}style.css?v=7" rel="stylesheet">
+<link href="${root}gallery.css?v=7" rel="stylesheet">
+<link href="${root}motion.css?v=7" rel="stylesheet">
+<link href="${root}prints.css?v=7" rel="stylesheet">
+<link href="${root}cinema.css?v=7" rel="stylesheet">
 <script src="${root}vendor/gsap.min.js" defer></script>
 <script src="${root}vendor/ScrollTrigger.min.js" defer></script>
 <script src="${root}vendor/lenis.min.js" defer></script>
-<script src="${root}site.js?v=6" defer></script>
-<script src="${root}prints.js?v=6" defer></script>
-<script src="${root}scroll.js?v=6" defer></script>
-<script src="${root}gallery.js?v=6" defer></script>
-<script src="${root}cinema.js?v=6" defer></script>
+<script src="${root}site.js?v=7" defer></script>
+<script src="${root}prints.js?v=7" defer></script>
+<script src="${root}scroll.js?v=7" defer></script>
+<script src="${root}gallery.js?v=7" defer></script>
+<script src="${root}cinema.js?v=7" defer></script>
 </head>
 <body id="top" class="${home?'home':'inner'}">
 <div class="passage" aria-hidden="true">
@@ -98,7 +96,6 @@ if(!el.classList.contains('still')){
   </div>
 </div>
 <a href="#main" class="skip">Skip to content</a>
-<button id="enable-motion" hidden>Enable full motion</button>
 <header>
 <a class="brand" href="${root}index.html" aria-label="Pariat Decors home">${photo('monogram.svg','','')}</a>
 <nav aria-label="Main" id="nav">${links}</nav>

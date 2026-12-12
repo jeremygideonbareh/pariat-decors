@@ -3,44 +3,29 @@
 const $ = (selector, parent=document) => parent.querySelector(selector)
 const all = (selector, parent=document) => [...parent.querySelectorAll(selector)]
 const root = document.documentElement
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const moving = () => !root.classList.contains('still')
-const fullMotion = () => moving() && !root.classList.contains('gentle')
 const delay = ms => new Promise(done => setTimeout(done,ms))
 const motion = $('#motion')
-const enableMotion = $('#enable-motion')
 const refreshMotion = () => {
-  root.classList.toggle('gentle',reduced.matches&&!root.classList.contains('explicit-motion'))
-  motion.textContent = 'Motion ' + (!moving()?'off':fullMotion()?'on':'reduced')
+  motion.textContent = 'Motion ' + (moving()?'on':'off')
   motion.setAttribute('aria-pressed', String(moving()))
-  enableMotion.hidden=fullMotion()
   if (!moving()) root.classList.remove('opening','unfold')
   window.dispatchEvent(new Event('pariat:motion'))
 }
-enableMotion.onclick=()=>{
-  root.classList.remove('still')
-  root.classList.add('explicit-motion')
-  try {localStorage.setItem('pariat.motion.v2','full')} catch {}
-  refreshMotion()
-  openPassage()
-}
 motion.onclick = () => {
   root.classList.toggle('still')
-  root.classList.toggle('explicit-motion',moving()&&reduced.matches)
   refreshMotion()
-  try {localStorage.setItem('pariat.motion.v2',moving()?(reduced.matches?'full':'on'):'off')} catch {}
+  try {localStorage.setItem('pariat.motion.v2',moving()?'on':'off')} catch {}
 }
 function readMotion(){
   try {
     const value=localStorage.getItem('pariat.motion.v2')
     root.classList.toggle('still',value==='off')
-    root.classList.toggle('explicit-motion',value==='full')
   }catch{}
   refreshMotion()
 }
 window.addEventListener('pageshow',event=>{if(event.persisted)readMotion()})
 window.addEventListener('storage',event=>{if(event.key==='pariat.motion.v2')readMotion()})
-reduced.addEventListener('change',refreshMotion)
 refreshMotion()
 
 const header = $('header')
@@ -90,7 +75,7 @@ async function openPassage(short=false){
   root.classList.add('opening')
   window.openingGuard=setTimeout(finishPassage,3800)
   const cover=hero?$('.frame.active img'):$('main img:not([loading="lazy"])')
-  const hold = !fullMotion() ? 390 : short ? 470 : hero ? 1110 : 760
+  const hold = short ? 470 : hero ? 1110 : 760
   const prepared = short ? Promise.resolve() : Promise.all([
     document.fonts.ready,
     cover?.decode?.().catch(()=>{})
@@ -100,7 +85,7 @@ async function openPassage(short=false){
   root.classList.toggle('at-top',scrollY<12)
   root.classList.replace('opening','unfold')
   window.dispatchEvent(new Event('pariat:reveal'))
-  await delay(!fullMotion()?330:short?840:hero?1830:1380)
+  await delay(short?840:hero?1830:1380)
   if(run===sequence)finishPassage()
 }
 openPassage()
@@ -141,11 +126,6 @@ if (hero) {
     $('.counter').style.setProperty('--count', current*100+'%')
     $('#announcement').textContent=$('img',next).alt
     if(!moving()){old.classList.remove('leaving');return}
-    if(!fullMotion()){
-      wipe=next.animate([{opacity:0},{opacity:1}],{duration:320})
-      wipe.onfinish=()=>old.classList.remove('leaving')
-      return
-    }
     wipe=next.animate([
       {clipPath:step>0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},
       {clipPath:'inset(0 0 0 0)'}
@@ -261,7 +241,7 @@ all('[data-save]').forEach(btn=>btn.onclick=()=>{
     saved.has(id)?saved.delete(id):saved.add(id)
   }
   sync()
-  if(fullMotion()) $('svg',btn).animate([{scale:'1'},{scale:'1.28'},{scale:'1'}],{duration:320})
+  if(moving()) $('svg',btn).animate([{scale:'1'},{scale:'1.28'},{scale:'1'}],{duration:320})
 })
 if(filters){
   filters.addEventListener('input',filter)
@@ -274,7 +254,7 @@ if(filters){
   modes.forEach((btn,i)=>btn.onclick=()=>{
     modes.forEach(other=>other.setAttribute('aria-pressed',String(other===btn)))
     $('.collection').classList.toggle('index',!!i)
-    if(fullMotion()) $('.collection').animate([{opacity:.35,translate:'0 12px'},{opacity:1,translate:'none'}],{duration:480})
+    if(moving()) $('.collection').animate([{opacity:.35,translate:'0 12px'},{opacity:1,translate:'none'}],{duration:480})
   })
 }
 
@@ -299,7 +279,7 @@ if(dialog){
     const img=$('img',dialog)
     img.src=images[i].src
     img.alt=images[i].alt
-    if(fullMotion()) img.animate([{opacity:.3,scale:'.98'},{opacity:1,scale:'1'}],{duration:440})
+    if(moving()) img.animate([{opacity:.3,scale:'.98'},{opacity:1,scale:'1'}],{duration:440})
   }
   images.forEach((img,index)=>img.parentElement.onclick=()=>{
     i=index

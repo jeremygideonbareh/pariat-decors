@@ -83,7 +83,7 @@ function createPrints({full,queue,cap,set,number,smooth}){
     const cards=[...track.children], last=cards.length-1
     const [prev,next]=stage.querySelectorAll('.ev-controls button')
     const count=stage.querySelector('.ev-index')
-    const roomy=matchMedia('screen and (min-height:560px) and (min-width:320px)')
+    const roomy=matchMedia('screen')
     let enabled=false,selected=-1,drag=null,suppress=false,destination=null,previous=''
     function mode(){
       const active=full()&&roomy.matches

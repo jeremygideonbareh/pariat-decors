@@ -14,28 +14,26 @@ const el=document.documentElement
 el.classList.add('js')
 try{
  if(localStorage.getItem('pariat.motion.v2')==='off') el.classList.add('still')
- if(localStorage.getItem('pariat.motion.v2')==='full') el.classList.add('explicit-motion')
 }catch{}
-el.classList.toggle('gentle',matchMedia('(prefers-reduced-motion:reduce)').matches&&!el.classList.contains('explicit-motion'))
 if(!el.classList.contains('still')){
  el.classList.add('opening')
  window.openingGuard=setTimeout(()=>el.classList.remove('opening'),4000)
 }
 </script>
 <link href="../vendor/lenis.css" rel="stylesheet">
-<link href="../style.css?v=6" rel="stylesheet">
-<link href="../gallery.css?v=6" rel="stylesheet">
-<link href="../motion.css?v=6" rel="stylesheet">
-<link href="../prints.css?v=6" rel="stylesheet">
-<link href="../cinema.css?v=6" rel="stylesheet">
+<link href="../style.css?v=7" rel="stylesheet">
+<link href="../gallery.css?v=7" rel="stylesheet">
+<link href="../motion.css?v=7" rel="stylesheet">
+<link href="../prints.css?v=7" rel="stylesheet">
+<link href="../cinema.css?v=7" rel="stylesheet">
 <script src="../vendor/gsap.min.js" defer></script>
 <script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../vendor/lenis.min.js" defer></script>
-<script src="../site.js?v=6" defer></script>
-<script src="../prints.js?v=6" defer></script>
-<script src="../scroll.js?v=6" defer></script>
-<script src="../gallery.js?v=6" defer></script>
-<script src="../cinema.js?v=6" defer></script>
+<script src="../site.js?v=7" defer></script>
+<script src="../prints.js?v=7" defer></script>
+<script src="../scroll.js?v=7" defer></script>
+<script src="../gallery.js?v=7" defer></script>
+<script src="../cinema.js?v=7" defer></script>
 </head>
 <body id="top" class="inner">
 <div class="passage" aria-hidden="true">
@@ -68,7 +66,6 @@ if(!el.classList.contains('still')){
   </div>
 </div>
 <a href="#main" class="skip">Skip to content</a>
-<button id="enable-motion" hidden>Enable full motion</button>
 <header>
 <a class="brand" href="../index.html" aria-label="Pariat Decors home"><img src="../assets/monogram.svg" alt=""  ></a>
 <nav aria-label="Main" id="nav"><a  href="../work/index.html">Events</a><a  href="../gallery/index.html">Gallery</a><a  href="../services/index.html">Services</a><a  href="../about/index.html">About</a></nav>

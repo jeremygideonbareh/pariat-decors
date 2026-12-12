@@ -10,13 +10,13 @@ The event index is at `work/index.html` and the gallery is at `gallery/index.htm
 
 ## Motion
 
-The floral opening plays by default on each page load. Section links and history navigation replay a shorter version. A tap, Escape or Tab skips the opening. While scrolling, each section draws its own details and visitors keep control of the scroll position. The footer switch remembers a visitor’s motion preference. Devices requesting reduced motion use shorter fades and line drawing.
+The floral opening plays by default on each page load. Section links and history navigation replay a shorter version. A tap, Escape or Tab skips the opening. While scrolling, each section draws its own details and visitors keep control of the scroll position. The footer switch remembers a visitor’s motion preference. Full motion starts on desktop and mobile, including devices that request reduced motion. Only an explicit opt-out in the site footer disables it.
 
-The entrance timing and navigation events are in `site.js`. The curtain, seal and section styling are in `motion.css`. The scroll progress for individual elements is in `scroll.js`. The optional **Enable full motion** control appears when animations are reduced or switched off. The footer button can turn motion off again.
+The entrance timing and navigation events are in `site.js`. The curtain, seal and section styling are in `motion.css`. The scroll progress for individual elements is in `scroll.js`. The footer switch can also restore motion.
 
 `cinema.js` and `cinema.css` control the garden-to-engagement opening, service changes, print fan, page headings and closing sequence. The opening uses five photographs from the Pratik and Shalini set. The page uses local copies of GSAP 3.13.0 with ScrollTrigger and Lenis 1.3.11 in `vendor/`. Lenis handles wheel smoothing and touch scrolling stays native. The GSAP files retain their licence notices. Lenis includes its MIT licence.
 
-On the homepage, the five prints in Selected events move across the page as you scroll. Drag sideways, use the arrow buttons or press the arrow keys to browse them. Home and End reach the first and last photographs. Short windows and reduced motion use a grid. The closing sequence combines two details and a wide view of the same engagement.
+On the homepage, the five prints in Selected events move across the page as you scroll. Drag sideways, use the arrow buttons or press the arrow keys to browse them. Home and End reach the first and last photographs. When motion is switched off, the same photographs appear in a grid. The closing sequence combines two details and a wide view of the same engagement.
 
 `prints.js` and `prints.css` handle the event reel and the interactive surfaces on project and gallery photographs. They share the scroll clock and inherit the existing Cormorant and Manrope fonts. The prints fill their parent with up to 6px of lift on hover. The four `--pp-` properties control the horizontal and vertical tilt, light and press. Adjust the reel dimensions with `--ev-w`, `--ev-h` and `--ev-gap`. There are no additional runtime dependencies.
 

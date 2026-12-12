@@ -49,11 +49,6 @@
     animation-delay:.19s;animation-duration:.59s
   }
 }
-@media(prefers-reduced-motion:reduce){
-  .opening:not(.explicit-motion) .seal :is(ellipse,path){animation:ink .38s ease-out both!important}
-  .unfold:not(.explicit-motion) .passage{background:#14271f;animation:dissolve .31s linear both!important}
-}
-@keyframes dissolve{to{opacity:0}}
 @media(max-height:480px){
   .seal{--diam:86px}
   .seal strong{top:calc(50% + 57px);font-size:25px}
@@ -88,12 +83,12 @@
 
 /* The aperture follows the aisle, with slower light and fabric at its edges. */
 @media screen{
-  html:not(.still,.gentle) .scenery .frame.active img{
+  html:not(.still) .scenery .frame.active img{
     scale:calc(1.025 + .095 * var(--part,0));
     translate:calc(var(--look-x,0) * -2.7%) calc(var(--look-y,0) * -2.7%);
     transition:translate 1.45s var(--ease),transform 3s var(--ease)
   }
-  html:not(.still,.gentle) .frame.active:after{
+  html:not(.still) .frame.active:after{
     content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
     background:radial-gradient(ellipse 26% 69% at 18% 16%,#f6fff530,transparent 85%);
     animation:light-shift 13s ease-in-out infinite alternate
@@ -182,9 +177,9 @@
 
 /* Frames from the same engagement part around an expanding arch. */
 .panorama .wing{display:none}
-@media screen and (min-height:560px){
-  html:not(.still,.gentle) .portrait-stage.triptych{height:192svh;background:var(--paper)}
-  html:not(.still,.gentle) .triptych .panorama{
+@media screen{
+  html:not(.still) .portrait-stage.triptych{height:192svh;background:var(--paper)}
+  html:not(.still) .triptych .panorama{
     position:sticky;top:0;height:100svh;min-height:0;isolation:isolate;background:var(--paper);
     --closed:calc(1 - var(--open,1));--rim:calc(30% * var(--closed));
     --rim-y:calc(11% * var(--closed));--arc:calc(22vw * var(--closed));
@@ -208,10 +203,10 @@
   .triptych .wing img{transform:scale(calc(1.1 + .22 * var(--fly) + .1 * var(--depart)))}
   .triptych .wing-left img{scale:1.29}
   .triptych .panorama .seam{top:50%;color:var(--cream)}
-  :is(.still,.gentle) .triptych .wing{display:none}
+  .still .triptych .wing{display:none}
 }
-@media screen and (min-height:560px) and (max-aspect-ratio:1/1){
-  html:not(.still,.gentle) .triptych .panorama{
+@media screen and (max-aspect-ratio:1/1){
+  html:not(.still) .triptych .panorama{
     --rim:calc(20% * var(--closed));--rim-y:calc(18% * var(--closed));--arc:calc(32vw * var(--closed))
   }
   .triptych .panorama .wing{width:30%;height:42%;top:29%}

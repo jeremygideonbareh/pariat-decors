@@ -5,8 +5,7 @@
   const root=document.documentElement
   const one=(s,el=document)=>el.querySelector(s)
   const all=(s,el=document)=>Array.from(el.querySelectorAll(s))
-  const enabled=()=>!root.matches('.gentle,.still')
-  const media=matchMedia('(min-height:650px) and (min-width:768px), (min-height:700px) and (max-width:767px)')
+  const enabled=()=>!root.classList.contains('still')
   const hero=one('.hero')
   const stage=one('.overture')
   for(const img of all('.passage-prints img')){
@@ -49,7 +48,7 @@
     const prints=all('.air-print')
     const link=one('.hero-event')
     link.hidden=false
-    const thin=()=>innerWidth<768
+    const thin=()=>innerWidth<768 && innerHeight>=innerWidth
     const air=one('.passage-prints')
     const length=()=>'+='+Math.max(1,stage.offsetHeight-hero.offsetHeight)
     const reveal=scene('garden-to-engagement',stage,'top top',length)
@@ -129,11 +128,6 @@
       if(button?.ariaExpanded==='true')display(rows.indexOf(button.closest('.service')),false)
     }
     trigger.addEventListener('click',serviceChange)
-    if(!media.matches){
-      scene('service-photo',trigger,'top bottom','bottom top')
-        .fromTo('.changing img',{yPercent:-6},{yPercent:6,duration:1})
-      return
-    }
     serviceStage.classList.add('run')
     const tl=scene('service-details',serviceStage,'top top',()=>'+='+Math.max(1,serviceStage.offsetHeight-trigger.offsetHeight))
     rows.forEach((row,i)=>{
@@ -253,7 +247,6 @@
     window.dispatchEvent(new Event('pariat:explore'))
     smooth.scrollTo(one('#featured'),{duration:3.85,easing:t=>t*t*(3-2*t)})
   })
-  media.addEventListener('change',()=>{stop();update()})
   window.addEventListener('pariat:motion',update)
   window.addEventListener('pagehide',stop)
   window.addEventListener('pageshow',e=>{if(e.persisted)update()})

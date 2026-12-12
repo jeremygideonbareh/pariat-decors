@@ -128,7 +128,3 @@
  .credits{min-height:32px}
  .thumbnails{display:none}
 }
-@media(prefers-reduced-motion:reduce){
- .fan button:is(:hover,:focus-visible){translate:none;scale:1}
- .tile:hover img,.event-strip a:hover img{scale:1}
-}

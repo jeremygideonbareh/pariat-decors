@@ -2,9 +2,7 @@
 ;(() => {
   'use strict'
   const doc = document.documentElement
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-  const enabled = () => !doc.classList.contains('still')
-  const full = () => enabled() && !doc.classList.contains('gentle')
+  const full = () => !doc.classList.contains('still')
   const find = selector => [...document.querySelectorAll(selector)]
   const cap = p => Math.max(0, Math.min(1, p))
   const smooth = p => p * p * (3 - 2 * p)
@@ -131,7 +129,7 @@
 
   if (hero) {
     at(hero, ({top, height}) => {
-      const exit = enabled() ? cap(-top / height) : 0
+      const exit = full() ? cap(-top / height) : 0
       const travel = full() ? smooth(cap(exit * 1.25)) : 0
       set(hero, 'shift', number(travel * height * .24) + 'px')
       set(hero, 'part', number(travel))
@@ -270,7 +268,6 @@
   document.addEventListener('focusin',queue)
   document.addEventListener('focusout',queue)
   document.fonts.ready.then(queue)
-  reduce.addEventListener('change', refresh)
   new MutationObserver(refresh).observe(doc, {attributes:true,attributeFilter:['class']})
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(queue)

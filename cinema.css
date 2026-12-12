@@ -1,10 +1,5 @@
 /* Motion is an enhancement. Without the animation code the entire page flows normally. */
 html.lenis{scroll-behavior:auto}
-#enable-motion{
-  position:fixed;z-index:12;right:var(--pad);bottom:78px;padding:12px 18px;
-  border-radius:100px;font-size:12px;background:var(--paper);color:var(--ink);border:1px solid var(--rule);
-  box-shadow:0 5px 18px #101f191f
-}
 .passage-prints{display:none}
 .overture{background:var(--paper)}
 .film .overture{height:258svh;position:relative}
@@ -94,7 +89,6 @@ html.lenis{scroll-behavior:auto}
   .hero-event span{font-size:min(12vw,72px)}
   .hero-event small{font-size:10px}
   .hero-event .arrow{margin-left:5px}
-  .centre-print img{object-position:49% 43%}
   .film .service-story.run .services{
     display:flex;justify-content:center;flex-direction:column;gap:3svh;
     padding:4svh var(--pad);height:100svh
@@ -109,8 +103,30 @@ html.lenis{scroll-behavior:auto}
   .run .services .seam{display:none}
   .film .wordmark{transform-origin:center}
 }
+@media(max-width:767px) and (orientation:portrait){
+  .centre-print img{object-position:49% 43%}
+}
+/* Keep the complete service sequence in view on a phone turned sideways. */
+@media(max-height:649px) and (min-width:480px){
+  .film .service-story.run .services{
+    display:grid;grid-template-columns:38% minmax(0,1fr);gap:5vw;
+    height:100svh;padding:3svh var(--pad);align-items:center
+  }
+  .run .services.full .changing,.run .changing{grid-row:1;height:81svh;width:100%}
+  .run .offer h1,.run .offer h2{font-size:clamp(29px,8.4svh,50px);margin-bottom:2svh}
+  .run .service button{font-size:clamp(20px,5.6svh,30px);padding:.3em 0}
+  .run .service p{font-size:clamp(12px,3.2svh,15px);line-height:1.35}
+  .run .service a{margin:2px 0 5px;padding-block:8px}
+  .run .services .seam{display:none}
+}
+@media(max-width:479px) and (max-height:600px){
+  .film .service-story.run .services{padding-block:2svh;gap:2svh}
+  .run .offer h1,.run .offer h2{font-size:32px;margin-bottom:1.5svh}
+  .run .service button{font-size:23px;padding:.27em 0}
+  .run .service p{font-size:13px;line-height:1.4}
+}
 @media print{
  .film .overture,.film .service-story.run{height:auto}
  .film .overture .hero,.film .service-story.run .services{position:relative}
- .film .passage-prints,.film .hero-event,#enable-motion{display:none}
+ .film .passage-prints,.film .hero-event{display:none}
 }

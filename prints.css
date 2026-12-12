@@ -1,5 +1,4 @@
-/* The heading and the print rail remain in normal reading order on short
-   screens, in print, without scripts, and when motion is switched off. */
+/* The heading and the print rail remain in normal reading order in print, without scripts, and when motion is switched off. */
 .ev-controls{display:none}
 .ev-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:4vw}
 .ev-heading .line-link{flex:none}
@@ -71,7 +70,7 @@
   .ev-running .caption small{font-size:10px}
   .ev-running h3{font-size:clamp(25px,7.1vw,42px)}
 }
-@media(max-height:700px) and (min-height:560px){
+@media(max-height:700px){
   .ev-running.selection{--ev-h:46svh}
   .ev-running .ev-pin{padding-block:3svh}
   .ev-running .ev-heading{gap:0}
@@ -80,6 +79,19 @@
 }
 @media(min-aspect-ratio:21/10){
   .ev-running.selection{--ev-w:30vw;--ev-h:50svh;--ev-gap:3vw}
+}
+
+@media(max-height:559px){
+  .ev-running .ev-pin{padding-block:2svh}
+  .ev-running .ev-heading{flex-direction:row}
+  .ev-running #events-title{font-size:min(7vw,8.5svh)}
+  .ev-running .ev-heading .line-link{font-size:9px;gap:6px;padding:8px 0}
+  .ev-running.selection{--ev-h:47svh;--ev-w:clamp(200px,34vw,66svh);--ev-gap:4vw}
+  .ev-running .caption{padding-top:5px}
+  .ev-running .caption small{display:none}
+  .ev-running h3{font-size:clamp(19px,5.5svh,26px)}
+  .ev-running .project [data-save]{height:32px;width:32px;bottom:-3px}
+  .ev-controls .round{width:36px;height:36px}
 }
 
 /* A spring acts on the face of a print. The link and its focus ring stay put. */
